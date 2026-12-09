@@ -109,3 +109,15 @@ def test_miniatura_embebida_es_un_jpeg_chico(monkeypatch):
     assert uri.startswith("data:image/jpeg;base64,")
     im = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1])))
     assert max(im.size) == mod.ANCHO_MINIATURA
+
+
+def test_el_resaltado_del_h1_no_pega_palabras():
+    """9-dic: «Pebble Rubble FabricSofa» / «WalnutConsole» en la página de revisión."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "landing_evaluacion", RAIZ / "tools" / "landing_evaluacion.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = mod.resaltar_agregado("Pebble Rubble Fabric Sofa by Moroso", "Pebble Rubble Sofa")
+    assert "<em>Fabric</em> Sofa" in out
+    assert "<em>by Moroso</em>" in out

@@ -203,7 +203,10 @@ def resaltar_agregado(h1_nuevo: str, h1_original: str) -> str:
             buffer.append(pieza)
         else:
             if buffer:
-                salida.append(f"<em>{esc(''.join(buffer).strip())}</em>")
+                # el espacio que sigue al agregado va FUERA del resaltado («Fabric Sofa»,
+                # no «FabricSofa»: 9-dic, se veía «WalnutConsole»)
+                junto = "".join(buffer)
+                salida.append(f"<em>{esc(junto.strip())}</em>{esc(junto[len(junto.rstrip()):])}")
                 buffer = []
             salida.append(esc(pieza))
     if buffer:
@@ -270,6 +273,8 @@ def main() -> int:
     ap.add_argument("--titulo", default="Evaluación de una tanda en seco")
     ap.add_argument("--env", default="prod")
     ap.add_argument("--fotos", action="store_true")
+    ap.add_argument("--solo-fichas", action="store_true",
+                    help="solo el título y las fichas: sin resumen, pestañas, explicación ni pie")
     ap.add_argument("--fotos-embebidas", action="store_true",
                     help="como --fotos, pero las fotos van dentro de la página (base64)")
     a = ap.parse_args()
@@ -479,8 +484,15 @@ def main() -> int:
   </table></div>
 </div></section>""")
 
-    E.append("</main>")
-    E.append("""<footer><div class="wrap">Soma · agente SEO para Cassoni · página generada por
+    if a.solo_fichas:
+        # 9-dic: la página para Alex lleva solo las fichas (título arriba y nada más)
+        E = [f"""<header class="top"><div class="wrap"><div class="hero">
+  <h1>{esc(a.titulo)}</h1></div></div></header>""",
+             '<main class="wrap"><section id="fichas"><div class="grid">',
+             "".join(cuerpo), "</div></section></main>"]
+    else:
+        E.append("</main>")
+        E.append("""<footer><div class="wrap">Soma · agente SEO para Cassoni · página generada por
 <span class="mono">tools/landing_evaluacion.py</span> a partir del JSON de la corrida. Sin datos de clientes:
 todo sale de fichas públicas de cassoni.com.</div></footer>""")
 
@@ -502,7 +514,7 @@ todo sale de fichas públicas de cassoni.com.</div></footer>""")
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>{CSS}</style></head><body>
 {''.join(E)}
-<script>{JS}</script></body></html>"""
+{'' if a.solo_fichas else f'<script>{JS}</script>'}</body></html>"""
 
     salida = Path(a.out)
     salida.parent.mkdir(parents=True, exist_ok=True)
