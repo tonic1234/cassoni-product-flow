@@ -1,0 +1,223 @@
+# -*- coding: utf-8 -*-
+"""Que cada keyword sea de ESTE producto (9-dic, revisión de las 100 fichas de Alex).
+
+En las 100 salieron keywords de otra cosa: «crystal light» (una bebida) en una lámpara,
+«ceiling light» en una lámpara de pie, «oak console» en una consola de nogal de la marca
+OAK, «velvet sectional sofas» en el sofá Velvet (que es de tela o cuero), «italian
+stand» en un mueble de TV, «painted feet» en un sofá. Cuatro filtros, del más barato
+al más completo:
+
+1. `motivo_no_relacionada`: reglas en código, gratis. La keyword nombra el producto
+   (modelo o marca) o su tipo; no habla de otro tipo de producto; cada material que
+   dice está en la ficha (sin contar el nombre de la marca o del modelo).
+2. El tipo sale de la categoría de la tienda cuando el nombre engaña (en `h1.tipo_ee_uu`).
+3. `revisar_con_llm`: una pregunta corta a DeepSeek por ficha, para lo que las reglas no
+   pueden saber (que «crystal light» es una bebida).
+4. `prohibidas`: un archivo que mantienen Alex y el equipo (config/keywords-prohibidas.txt).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Iterable, Optional
+
+from .investigacion import _COMPUESTOS, _MATERIALES, _TIPOS, _plano
+
+log = logging.getLogger(__name__)
+
+RUTA_PROHIBIDAS = Path(__file__).resolve().parent.parent / "config" / "keywords-prohibidas.txt"
+
+# palabras que no cambian de qué producto se habla
+_NEUTRAS = frozenset({
+    "italian", "italy", "luxury", "modern", "contemporary", "designer", "design", "furniture",
+    "high", "end", "collection", "made", "in", "and", "with", "for", "the", "of", "by", "a",
+    "&", "to", "buy", "shop", "best", "new", "home", "living", "room", "unique", "custom",
+    "style", "styled", "piece", "pieces"})
+# el mismo tipo dicho de otra forma (EE. UU.)
+_EQUIVALENTES = {"side": {"end"}, "end": {"side"}, "coffee": {"cocktail"},
+                 "suspension": {"pendant"}, "pendant": {"suspension", "hanging"},
+                 "sofa": {"couch"}, "couch": {"sofa"}, "sectional": {"sofa", "couch"},
+                 "lamp": {"light", "lighting"}, "light": {"lamp", "lighting"}, "chandelier": {"light", "lamp", "pendant"},
+                 "console": {"entry", "foyer", "entryway"}, "stool": {"counter", "bar"},
+                 "desk": {"office", "writing"}, "mirror": {"wall"}, "sconce": {"wall", "light"}}
+# cabezas que solas no dicen qué producto es («italian stand»)
+_CABEZAS_AMBIGUAS = frozenset({"stand", "unit", "set", "base", "top", "system"})
+_MADERAS = {"wood", "wooden", "walnut", "oak", "ash", "teak", "ebony", "rosewood", "mahogany",
+            "plywood", "beech", "cherry", "maple", "zebrano", "eucalyptus", "canaletto"}
+_VIDRIOS = {"glass", "crystal", "murano"}
+# palabras que comparten muchas marcas («Glas Italia», «MDF Italia»): solas no son la marca
+_MARCA_COMUN = frozenset({"italia", "home", "design", "collection", "studio", "group", "casa"})
+_MATERIAL_SUELTO = {m for m in _MATERIALES if " " not in m} | {"wooden"}
+
+
+def _sing(w: str) -> str:
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("es") and w[:-2].endswith(("ss", "sh", "ch", "x")):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
+def _palabras(s: str) -> list[str]:
+    return [_sing(w) for w in re.split(r"[^a-z0-9&]+", _plano(s or "")) if w]
+
+
+@dataclass
+class Producto:
+    """Lo que la ficha dice de sí misma, en palabras sueltas."""
+    slug: str = ""
+    modelo: set = field(default_factory=set)
+    marca: set = field(default_factory=set)
+    tipo: set = field(default_factory=set)        # tipo, categoría y su forma en EE. UU.
+    estructura: set = field(default_factory=set)  # valores de atributos (wall-mounted, ...)
+    texto: set = field(default_factory=set)       # atributos y descripción, sin marca ni modelo
+    resumen: str = ""
+
+    @classmethod
+    def de_ficha(cls, *, nombre: str, marca: str, tipo: str, categorias: Iterable[str],
+                 atributos: Iterable[str], descripcion: str, slug: str = "",
+                 modelo: str = "") -> "Producto":
+        from .h1 import modelo_de, sin_codigos
+        modelo = modelo or modelo_de(nombre, marca)
+        mod_w = set(_palabras(sin_codigos(modelo)))
+        mar_w = set(_palabras(marca))
+        atributos = list(atributos)
+        nom_w = _palabras(sin_codigos(nombre))
+        tipo_w = set(_palabras(tipo))
+        for c in categorias:
+            tipo_w |= set(_palabras(c)) - _NEUTRAS
+        # el tipo que dice el nombre («Sofa Chaise Lounge», «TV Mirror»)
+        # (solo sustantivos de tipo: «ceiling» en «Floor to Ceiling Lamp» no hace de techo)
+        tipo_w |= {w for w in nom_w if w in _TIPOS} - mod_w
+        for w in list(tipo_w):
+            tipo_w |= _EQUIVALENTES.get(w, set())
+        estructura = set()
+        for a in atributos:
+            valor = a.split(":", 1)[-1]
+            estructura |= set(_palabras(valor))
+        texto = set(_palabras(" ".join([*atributos, re.sub(r"<[^>]+>", " ", descripcion or "")])))
+        resumen = (f"{nombre} by {marca}. Tipo: {tipo}. Categorías: {', '.join(categorias)}. "
+                   f"Atributos: {'; '.join(atributos)[:600]}. "
+                   f"Descripción: {re.sub(r'<[^>]+>', ' ', descripcion or '')[:900]}")
+        return cls(slug=slug, modelo=mod_w, marca=mar_w, tipo=tipo_w, estructura=estructura,
+                   texto=texto - mod_w - mar_w, resumen=re.sub(r"\s+", " ", resumen))
+
+
+def _material_respaldado(m: str, p: Producto) -> bool:
+    if m in p.texto:
+        return True
+    if m in ("wood", "wooden"):
+        return bool(_MADERAS & p.texto)
+    if m == "glass":
+        return bool(_VIDRIOS & p.texto)
+    return False
+
+
+def motivo_no_relacionada(kw: str, p: Producto, prohibidas: Optional[dict] = None) -> str:
+    """Por qué la keyword no es de este producto, o "" si lo es."""
+    k = " ".join(_plano(kw).split())
+    if prohibidas:
+        alcance = prohibidas.get(k)
+        if alcance is not None and (not alcance or any(s in p.slug for s in alcance)):
+            return "está en la lista de keywords prohibidas"
+    W = _palabras(kw)
+    if not W:
+        return "vacía"
+    con_modelo = bool(set(W) & p.modelo)
+    con_marca = bool((set(W) & p.marca) - _MARCA_COMUN)
+    tipos = set(W) & p.tipo
+    if not (con_modelo or con_marca or tipos):
+        return "no nombra el producto ni su tipo"
+    if con_marca and not con_modelo and not tipos:
+        return "nombra la marca pero no este producto ni su tipo"
+    ajenos = [w for w in W if (w in _TIPOS or w in _COMPUESTOS) and w not in p.tipo
+              and w not in p.estructura and w not in p.modelo and w not in p.marca]
+    if ajenos:
+        return f"habla de otro tipo de producto («{', '.join(ajenos)}»)"
+    if tipos and tipos <= _CABEZAS_AMBIGUAS and not con_modelo:
+        return f"el tipo recortado («{' '.join(sorted(tipos))}») no dice qué producto es"
+    for w in W:
+        # «dv home velvet sectional»: con la marca al lado, «velvet» es el modelo, no la tela
+        if (w in p.modelo and con_marca) or (w in p.marca and con_modelo):
+            continue
+        if w in _MATERIAL_SUELTO and not _material_respaldado(w, p):
+            de_nombre = " (es parte del nombre de la marca o del modelo)" if (
+                w in p.marca or w in p.modelo) else ""
+            return f"dice «{w}» y la ficha no lo tiene como material{de_nombre}"
+    return ""
+
+
+def cargar_prohibidas(ruta: Path | str = RUTA_PROHIBIDAS) -> dict[str, list[str]]:
+    """{keyword: [slugs]} — lista vacía = en todas las fichas. Formato, una por línea:
+        crystal light
+        oak console @ lexington          (solo en fichas cuyo slug contiene «lexington»)
+        # comentario"""
+    out: dict[str, list[str]] = {}
+    try:
+        lineas = Path(ruta).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return out
+    for linea in lineas:
+        linea = linea.split("#", 1)[0].strip()
+        if not linea:
+            continue
+        kw, _, alcance = linea.partition("@")
+        kw = " ".join(_plano(kw).split())
+        slugs = [s.strip().lower() for s in alcance.split(",") if s.strip()]
+        if kw in out and (not out[kw] or not slugs):
+            out[kw] = []
+        else:
+            out.setdefault(kw, []).extend(slugs)
+    return out
+
+
+def filtrar(candidatas: list[dict], p: Producto, prohibidas: Optional[dict] = None
+            ) -> tuple[list[dict], list[dict]]:
+    """(las que son de este producto, [{keyword, motivo}] descartadas)."""
+    ok, fuera = [], []
+    for c in candidatas or []:
+        motivo = motivo_no_relacionada(c.get("keyword", ""), p, prohibidas)
+        if motivo:
+            fuera.append({"keyword": c.get("keyword", ""), "motivo": motivo})
+        else:
+            ok.append(c)
+    return ok, fuera
+
+
+CONTROL_LLM = """Sos un especialista en SEO de una tienda de muebles de diseño italiano en
+EE. UU. Te paso un producto y keywords candidatas para su ficha. Para cada keyword
+decidí si quien la busca en Google quiere comprar o conocer ESTE producto (o uno igual:
+mismo tipo, mismo material, misma marca o modelo).
+
+Rechazala si la búsqueda es mayormente de OTRA cosa: otro tipo de producto, una marca o
+un producto de otro rubro con el mismo nombre (una bebida, un auto, una película), un
+material o rasgo que este producto no tiene, o una frase que nadie usaría para buscarlo.
+No rechaces una keyword solo por ser genérica («marble table», «pendant light») si el
+producto la cumple: esas sirven."""
+
+
+def revisar_con_llm(llm, model: str, p: Producto, keywords: list[str]) -> dict[str, str]:
+    """{keyword: motivo} de las que no son de este producto. Si DeepSeek falla, {} (las
+    reglas en código ya filtraron; no se frena la ficha por esto)."""
+    if not keywords or llm is None:
+        return {}
+    user = (f"Producto: {p.resumen}\n\nKeywords: {json.dumps(keywords, ensure_ascii=False)}\n\n"
+            'Respondé con JSON: {"rechazadas": [{"keyword": "...", "motivo": "<breve, en '
+            'español>"}]} (lista vacía si todas sirven).')
+    try:
+        out = llm.complete_json(CONTROL_LLM, user, model=model, max_tokens=4000)
+    except Exception as exc:                     # noqa: BLE001
+        log.warning("Control de keywords con el LLM no disponible (%s)", exc)
+        return {}
+    pedidas = {" ".join(_plano(k).split()): k for k in keywords}
+    res = {}
+    for r in (out or {}).get("rechazadas") or []:
+        k = pedidas.get(" ".join(_plano(str((r or {}).get("keyword", ""))).split()))
+        if k:
+            res[k] = str(r.get("motivo") or "no es de este producto")
+    return res

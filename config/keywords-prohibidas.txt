@@ -1,0 +1,9 @@
+# Keywords que el agente no usa nunca (filtro 4, 9-dic). Las mantienen Alex y el equipo.
+# Una por línea. Con «@ texto» solo se prohíbe en las fichas cuyo slug contiene ese texto.
+# Las búsquedas se comparan en minúsculas y sin acentos.
+
+crystal light          # la bebida Crystal Light, no una lámpara de cristal
+painted feet           # no es una búsqueda de muebles
+italian stand          # «stand» solo no dice qué producto es
+moroso fabrics         # catálogo de telas, no un sofá
+oak console @ lexington   # OAK es la marca; la Lexington es de nogal

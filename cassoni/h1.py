@@ -99,7 +99,7 @@ _TIPOS = ("sofa", "couch", "sectional", "loveseat", "chair", "armchair", "stool"
 _PREFIJOS = {"coffee", "side", "dining", "console", "wall", "floor", "lounge", "bar",
              "accent", "bedside", "writing", "ceiling", "pendant", "desk", "office",
              "sun", "chaise", "counter", "end", "night", "table", "suspension",
-             "valet", "coat", "foosball", "pool", "billiard", "bathroom", "bath"}
+             "valet", "coat", "foosball", "pool", "billiard", "bathroom", "bath", "tv"}
 # ('club' no: en 'Club Sofa' es el nombre del modelo, no un tipo)
 # hoja de categoría (slug) → tipo, para fichas cuyo nombre no lo dice ('Anamon')
 _TIPO_POR_CATEGORIA = {
@@ -191,6 +191,14 @@ def tipo_ee_uu(nombre: str, ruta_categorias: Iterable[str] = (),
     if not tipo:
         return ""
     tipo = _TERMINO_EE_UU.get(tipo, tipo)
+    # 9-dic: en lámparas manda la categoría: «Mami Floor to Ceiling Lamp» está en
+    # floor-lamps y es una lámpara de pie, no de techo («ceiling light» era otra cosa)
+    if tipo.split()[-1] in ("lamp", "light"):
+        for slug in reversed(ruta):
+            de_cat = _TIPO_POR_CATEGORIA.get(slug, "")
+            if de_cat in ("floor lamp", "table lamp") and de_cat != tipo:
+                tipo = de_cat
+                break
     if tipo.endswith("lamp") and any("wall-lamps" in r for r in ruta):
         tipo = "wall sconce"
     base = tipo.split()[-1]

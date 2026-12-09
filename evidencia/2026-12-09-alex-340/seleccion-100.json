@@ -8,25 +8,25 @@
   "paralelo": 5,
   "relleno": "marca_modelo (< 1)",
   "costos": {
-   "dfs_usd": 10.01496,
-   "usd": 1.29370053,
-   "tokens_in": 772878,
-   "tokens_out": 1006917,
-   "cache_hit": 498176,
-   "llamadas": 279,
-   "cache_miss": 274702,
+   "dfs_usd": 10.11708,
+   "usd": 1.45724307,
+   "tokens_in": 879600,
+   "tokens_out": 1137000,
+   "cache_hit": 581760,
+   "llamadas": 329,
+   "cache_miss": 297840,
    "dfs_por_tipo": {
     "volumen": {
-     "pedidos": 115,
-     "usd": 9.99
+     "pedidos": 116,
+     "usd": 10.08
     },
     "sugerencias": {
-     "pedidos": 2,
-     "usd": 0.02496
+     "pedidos": 3,
+     "usd": 0.03708
     }
    }
   },
-  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic)"
+  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic); 12 rehechas con los filtros de relación de keywords (9-dic)"
  },
  "fichas": [
   {
@@ -622,25 +622,15 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Auto-Reverse Sofa",
-   "h1": "Auto-Reverse Leather and Fabric Sofa by Arketipo",
-   "descripcion": "<p>The Arketipo Auto Reverse is a leather and fabric sofa designed by Giuseppe Viganò. Its two-sided cover is leather on one side and fabric on the other, zipped around all four sides of the cushions. Made in Italy.</p>\n<h2>THE TWO-SIDED COVER</h2>\n<p>The thin frame wraps the seat, back and arms, and flounces along the perimeter soften the line.</p>\n<h2>FOUR WIDTHS</h2>\n<p>This Arketipo sofa is 40 1/2\" D with a 17\" seat height in every version. The 87\" W Auto sofa suits a smaller living room; the 124 3/8\" W one fills a long wall. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "h1": "Auto-Reverse Leather Sofa by Arketipo",
+   "descripcion": "<p>The Arketipo Auto Reverse sofa is a leather sofa by Giuseppe Viganò, with a two-sided cover: one face in leather, one in fabric. Made in Italy.</p>\n<h2>TWO-SIDED COVER</h2>\n<p>This Arketipo sofa has a zip on all four sides of the cushions. Thin metal feet support the frame.</p>\n<h2>WIDTHS AND DEPTH</h2>\n<ul><li>87\" W x 40 1/2\" D x 31 7/8\" H (SH:17\" , AH:23 5/8\")</li><li>124 3/8\" W x 40 1/2\" D x 31 7/8\" H (SH:17\" , AH:23 5/8\")</li></ul>\n<p>At 40 1/2\" deep, check the room depth before choosing. Pick the 87\" width for a smaller room or the 124 3/8\" for a large one. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas</a>.</p>",
    "descripcion_original": "<p>The Italian luxury Auto-reverse Sofa, is versatile piece with a strong personality. The thin structure, elegant and discreet, enwraps and contains the seat cushions, the back and the arms, emphasized by flounces all around the perimeter which grant a definite movement to the line and add a tactile and visual softness to the sofa. The important zip, applied to the four sides of the cushions, fastens the two-sided cover, one in leather and one in fabric, giving rigor to the sofa and underlining its peculiar design. This Italian designer Contemporary furniture is a high-end sofa in which the softness and warmth of the fabric coexists with the elegance of leather. A peculiar mix of high-end materials to create different chromatic combinations and sophisticated matches. The structure seems to float above the ground thanks to the thin, minimal feet made of square section metal.</p>\n<p>Made in Italy.</p>\n",
    "keywords": [
-    "auto sofa",
     "arketipo auto reverse",
-    "arketipo sofa"
+    "arketipo sofa",
+    "arketipo auto reverse sofa"
    ],
    "keywords_detalle": [
-    {
-     "keyword": "auto sofa",
-     "origen": "gsc",
-     "impresiones": 29,
-     "posicion": 3.9,
-     "volumen": 1900,
-     "por_que": "ya aparece en Google (29 impresiones)",
-     "volume": 1900,
-     "impressions": 29
-    },
     {
      "keyword": "arketipo auto reverse",
      "origen": "gsc",
@@ -658,13 +648,24 @@
      "por_que": "marca + tipo (30/mes)",
      "volume": 30,
      "impressions": null
+    },
+    {
+     "keyword": "arketipo auto reverse sofa",
+     "origen": "gsc",
+     "impresiones": 18,
+     "posicion": 7.7,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (18 impresiones)"
     }
    ],
-   "seleccion": "elegidas: auto sofa (gsc, vol 1900), arketipo auto reverse (gsc, vol 10), arketipo sofa (generica, vol 30) | descartadas: arketipo auto reverse sofa (ya hay dos de Search Console); arketipo sofa (ya hay dos de Search Console); backwards couch (pocas impresiones); couch backwards (pocas impresiones); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: arketipo auto reverse (gsc, vol 10), arketipo sofa (generica, vol 30) | descartadas: arketipo auto reverse sofa (ya hay dos de Search Console); arketipo sofa (ya hay dos de Search Console); backwards couch (pocas impresiones); couch backwards (pocas impresiones); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador Giuseppe Viganò, funda de dos caras piel/tela con cremallera en los cuatro lados, estructura fina con volantes, 40 1/2\" de fondo y 17\" de altura de asiento en todas las versiones, cuatro anchos incluyendo 87\" y 124 3/8\", Made in Italy) provienen de la ficha. El H1 identifica el producto por su rasgo distintivo (piel y tela) y marca. Las keywords se integran con sentido y sin contradicciones.",
+    "razon": "El H1 identifica el producto (sofá, marca Arketipo, material cuero) y la descripción se limita a datos de la ficha: cubierta de dos caras (cuero/tela), cremallera en los cuatro lados de los cojines, patas finas de metal, Made in Italy, diseñador Giuseppe Viganò y medidas exactas. Las keywords aparecen con sentido natural y sin relleno.",
+    "reservas_usadas": [
+     "arketipo auto reverse sofa"
+    ],
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sofa",
@@ -672,7 +673,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 2,
-   "segundos": 74.6,
+   "segundos": 122.0,
    "dfs_sin_presupuesto": false
   },
   {
@@ -879,13 +880,12 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Bali Sofa",
-   "h1": "Bali Pocket Spring Sofa by Presotto",
-   "descripcion": "<p>The Bali sofa is an Italian sofa by Presotto, designed by Nicola Cacco, with a multilayer wood frame, pocket steel springs and a cover in fabric or leather. Made in Italy.</p><h2>TWO WIDTHS</h2><p>At 40 1/2\" deep, it comes in 90 1/2\" or 102 3/8\" wide. Pick the narrower size for a smaller living room and the wider one when you need more seating. Back cushions 25 5/8\" x 25 5/8\" are recommended and overlap.</p><h2>COVER AND FEET</h2><ul><li><strong>Fabric:</strong> removable cover.</li><li><strong>Leather:</strong> fixed cover.</li><li>Every version has four Peltro painted feet; decorative cushions are offered on request.</li></ul><p>Compare it with other <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas</a> if you need a different depth.</p>",
+   "h1": "Bali Sofa with Peltro Feet by Presotto",
+   "descripcion": "<p>The Bali sofa by Presotto is a straight Italian sofa designed by Nicola Cacco, with a multilayer wooden frame and seats on pocket steel springs. Made in Italy.</p><h2>TWO WIDTHS</h2><p>The Bali sofa comes in 90 1/2\" or 102 3/8\" wide, both 40 1/2\" deep. Measure the wall before you choose between them.</p><h2>FABRIC OR LEATHER</h2><ul><li>Fabric: removable cover.</li><li>Leather: fixed cover.</li><li>4 Peltro painted feet on every version.</li></ul><p>Back cushions of 25 5/8\" × 25 5/8\" are recommended and overlap one another; decorative cushions are available on request. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
    "descripcion_original": "<p>Characterized by elegant details that recall Italian craftsmanship, here is the luxury Bali sofa available in two sizes.</p>\n<p>It features differentiated density polyurethane foam padding combined with a multilayer wooden structure and seats with pocket steel springs to ensure maximum comfort and adequate lumbar support. This sophisticated Italian piece comes with removable cover in fabric or fixed in leather and 4 refined Peltro painted feet.</p>\n<p>Also decorative cushions are offered upon request. A Contemporary sofa with a sinuous design and great personality. Designed by Presotto. Made in Italy.</p>\n<p>Note: for this sofa, 25”5/8 x 25”5/8 back cushions are recommended, which increase seating comfort and have the characteristic of overlapping one another.</p>\n",
    "keywords": [
     "italian sofa",
-    "bali sofa",
-    "painted feet"
+    "bali sofa"
    ],
    "keywords_detalle": [
     {
@@ -905,23 +905,13 @@
      "por_que": "ya aparece en Google (7 impresiones; para llegar al mínimo de 3)",
      "volume": 30,
      "impressions": 7
-    },
-    {
-     "keyword": "painted feet",
-     "origen": "gsc",
-     "impresiones": 2,
-     "posicion": 9,
-     "volumen": 170,
-     "por_que": "ya aparece en Google (2 impresiones; para llegar al mínimo de 3)",
-     "volume": 170,
-     "impressions": 2
     }
    ],
-   "seleccion": "elegidas: italian sofa (generica, vol 1900), bali sofa (gsc, vol 30), painted feet (gsc, vol 170) | descartadas: sofa bali (orden invertido (tipo antes del modelo): no entra natural); best material for sofa (la ficha no dice 'best', 'material'); best green sofa (pocas impresiones); silver sofa (pocas impresiones); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: italian sofa (generica, vol 1900), bali sofa (gsc, vol 30) | descartadas: sofa bali (orden invertido (tipo antes del modelo): no entra natural); best material for sofa (la ficha no dice 'best', 'material'); best green sofa (pocas impresiones); silver sofa (pocas impresiones); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (medidas, muelles pocket, estructura de madera multicapa, tapizado fijo/desmontable, cuatro pies Peltro, cojines recommandados) provienen de la ficha; keywords usadas con sentido natural y el H1 identifica producto y técnica.",
+    "razon": "Todos los datos (dos anchos y profundidad, diseñador Nicola Cacco, estructura de madera multicapa, muelles de acero, tapizado desmontable en tela y fijo en cuero, 4 pies Peltro, cojines de respaldo 25 5/8 x 25 5/8 y cojines decorativos bajo pedido, Made in Italy) coinciden con la ficha; las keywords 'bali sofa' e 'italian sofa' aparecen de forma natural y el H1 identifica el producto.",
     "omitidas": [],
     "mismo_nombre": [
      {
@@ -937,7 +927,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 2,
-   "segundos": 59.0,
+   "segundos": 84.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -1107,33 +1097,22 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Velvet Sectional",
    "h1": "Velvet Sectional by DV Home Collection",
-   "descripcion": "<p>The Velvet is an Italian sectional by DV Home Collection, with a solid wood frame and non-deformable polyurethane foam in different densities. Cushions come in fabric or leather; back cushions are filled with goose feather. Made in Italy.</p>\n<h2>SIZE AND PLACE</h2>\n<p>Straight, with armrests, at 157 1/2\" W x 74 3/4\" D x 33 1/2\" H. Compare velvet sectional sofas and measure your wall first.</p>\n<h2>UPHOLSTERY AND FINISHES</h2>\n<ul>\n<li>Seat and back cushions in fabric or leather.</li>\n<li>Tufted structure; smooth or quilted outside.</li>\n<li>Metal feet, wide range of finishes.</li>\n<li>Square goose feather cushions on request.</li>\n</ul>\n<p>On this luxury velvet sectional sofa, the quilted outside and the metal feet change the look. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "descripcion": "<p>The Velvet is a luxury sectional by DV Home Collection, built on a solid wood frame with non-deformable polyurethane foam of different densities. The structure carries a tufted cover, and the outside comes smooth or quilted. Made in Italy.</p><h2>SIZE AND LAYOUT</h2><p>This Italian sectional measures 157 1/2\" W x 74 3/4\" D x 33 1/2\" H and is a straight piece with armrests. Check the 74 3/4\" depth against the space in front of your coffee table, then compare it with other <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sectionals</a>.</p><h2>UPHOLSTERY AND CUSHIONS</h2><ul><li>Cover in fabric or leather, for both the seat and back cushions.</li><li>Back cushions filled with goose feather.</li><li>Metal feet in a wide range of finishes.</li><li>Square goose feather decorative cushions on request.</li></ul>",
    "descripcion_original": "<p>The exclusive Italian Velvet sectional has a high-end solid wood structure covered with non-deformable polyurethane foam with different density.</p>\n<p>The back cushions are filled in goose feather and the seat and back cushions available in fabric or leather. The structure has a refined tufted cover and the external part can be smooth or quilted.</p>\n<p>Metal feet offered in a wide range of finishes.  Also, goose feather square decorative cushions are offered upon request.</p>\n<p>Here is a beautiful solution to furnish your living area with Glamour. Made in Italy.</p>\n",
    "keywords": [
-    "velvet sectional sofas",
-    "luxury velvet sectional sofa",
+    "luxury sectional",
     "italian sectional"
    ],
    "keywords_detalle": [
     {
-     "keyword": "velvet sectional sofas",
+     "keyword": "luxury sectional",
      "origen": "gsc",
-     "impresiones": 159,
-     "posicion": 11.5,
-     "volumen": 1900,
-     "por_que": "ya aparece en Google (159 impresiones)",
-     "volume": 1900,
-     "impressions": 159
-    },
-    {
-     "keyword": "luxury velvet sectional sofa",
-     "origen": "gsc",
-     "impresiones": 70,
-     "posicion": 11.4,
-     "volumen": 170,
-     "por_que": "ya aparece en Google (70 impresiones)",
-     "volume": 170,
-     "impressions": 70
+     "impresiones": 19,
+     "posicion": 12.2,
+     "volumen": 210,
+     "por_que": "ya aparece en Google (19 impresiones)",
+     "volume": 210,
+     "impressions": 19
     },
     {
      "keyword": "italian sectional",
@@ -1144,11 +1123,11 @@
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: velvet sectional sofas (gsc, vol 1900), luxury velvet sectional sofa (gsc, vol 170), italian sectional (generica, vol 70) | descartadas: velvet sectional (ya lo dice el H1 o es solo el modelo); velvet sectional sofa (repite otra elegida); black velvet sectional (la ficha no dice 'black'); luxury velvet sectional sofas (ya hay dos de Search Console); velvet sectionals (ya hay dos de Search Console); velvet sectional couch (ya hay dos de Search Console); sectional velvet (orden invertido (tipo antes del modelo): no entra natural); sectional sofa velvet (orden invertido (tipo antes del modelo): no entra natural)",
+   "seleccion": "elegidas: luxury sectional (gsc, vol 210), italian sectional (generica, vol 70) | descartadas: velour sectional sofa supplier (pocas impresiones); sectional (no cumple las reglas del SEO); leather sectional (no cumple las reglas del SEO); fabric sectional (no cumple las reglas del SEO); wood sectional (no cumple las reglas del SEO); leather and fabric sectional (no cumple las reglas del SEO); fabric and leather sectional (no cumple las reglas del SEO); quilted sectional (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (madera maciza, espuma de poliuretano no deformable, cojines de plumas de ganso, tapizado fabric/leather, estructura tufted, exterior smooth o quilted, patas metálicas, medidas, recto con apoyabrazos, Made in Italy) provienen de la ficha; las keywords se insertan en oraciones con sentido práctico y no hay contradicciones ni datos inventados.",
+    "razon": "Todos los datos (estructura de madera maciza, espuma de poliuretano no deformable de distintas densidades, cubierta acolchada con exterior liso o quilted, patas metálicas, cojines de pluma de ganso, cojines decorativos bajo pedido, tapizado en tela o cuero, medidas, forma recta con apoyabrazos y Made in Italy) coinciden con la ficha. Las keywords 'luxury sectional' e 'italian sectional' aparecen de forma natural y sin forzar, y el tono es descriptivo, sin relleno ni repeticiones.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sectional",
@@ -1156,7 +1135,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 51.4,
+   "segundos": 70.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -1325,12 +1304,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "M.a.s.s.a.s Sectional",
    "h1": "M.a.s.s.a.s Fabric Sectional by Moroso",
-   "descripcion": "<p>The M.a.s.s.a.s is a fabric sectional sofa designed by Patricia Urquiola for Moroso, with a wooden seat structure padded in differentiated-density polyurethane foam and polyester fiber. Made in Italy.</p><h2>SIZE AND CONFIGURATION</h2><p>All compositions are 27 1/2\" H, from 41 3/8\" deep (A20) to 143\" deep (D10). Choose straight, L-shaped or U-shaped, left- or right-hand, with armrests or armless.</p><h2>FABRIC AND COVERS</h2><ul><li>Removable covers in Moroso fabrics bonded with polyester fiber and polyurethane.</li><li>Side pockets on A20, A30, B10, C10, C20, C40, C50, C60 and D10.</li></ul><p>A Moroso couch this deep needs an open plan: the C and D compositions start at 103 1/8\" deep. Browse all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sectional sofas</a>.</p>",
+   "descripcion": "<p>The M.a.s.s.a.s is a Patricia Urquiola fabric sectional for Moroso, with seats in differentiated-density polyurethane foam and armrests on an internal steel frame. This Moroso sofa is made in Italy.</p>\n<h2>SIZE AND CONFIGURATION</h2>\n<p>A20 is the shallowest at 41 3/8\" deep, so this italian sectional fits a narrow room; D10 is the deepest at 143\". All stand 27 1/2\" high, so our <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sectionals</a> differ mainly in width and depth.</p>\n<h2>COVERS AND POCKETS</h2>\n<p>The fabric covers are removable on this Moroso couch. Nine compositions include at least one side pocket, and left- and right-hand versions are available.</p>",
    "descripcion_original": "<p>Part of the exclusive M.a.s.s.a.s collection, this designer sectional features seats with wooden structure covered with polyurethane foam in differentiated densities and polyester fiber. Armrests in cold injected polyurethane with an internal steel frame. The M.A.S.S.A.S. collection fabric covers are removable. The fabrics used for this collection are bonded with polyester fiber and polyurethane to provide special support to the upholstery. The compositions A20, A30, B10, C10, C20, C40, C50, C60 and D10 have at least one side pocket.</p>\n<p>Blunt blocks rounded and smoothed by some imaginary blade. Geometric order is broken, swept away by a movement, a line which follows the contour. The different faces reveal veins formed by stitching, at times as visible as tacking, at others disappearing. The outer shape seems to be independent from the inner frame and padding. Made in Italy.</p>\n",
    "keywords": [
     "moroso couch",
-    "moroso fabrics",
-    "sectional sofa"
+    "moroso sofa",
+    "italian sectional"
    ],
    "keywords_detalle": [
     {
@@ -1344,37 +1323,37 @@
      "impressions": 5
     },
     {
-     "keyword": "moroso fabrics",
+     "keyword": "moroso sofa",
      "origen": "gsc",
      "impresiones": 2,
-     "posicion": 5.5,
-     "volumen": 20,
+     "posicion": 20.5,
+     "volumen": 170,
      "por_que": "ya aparece en Google (2 impresiones)",
-     "volume": 20,
+     "volume": 170,
      "impressions": 2
     },
     {
-     "keyword": "sectional sofa",
+     "keyword": "italian sectional",
      "origen": "generica",
-     "volumen": 90500,
-     "por_que": "el tipo de producto (90500/mes)",
-     "volume": 90500,
+     "volumen": 70,
+     "por_que": "el tipo de producto (70/mes)",
+     "volume": 70,
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: moroso couch (gsc, vol 170), moroso fabrics (gsc, vol 20), sectional sofa (generica, vol 90500) | descartadas: moroso sofa (ya hay dos de Search Console); sectional (no cumple las reglas del SEO); modern sectional (no cumple las reglas del SEO); fabric sectional (no cumple las reglas del SEO); wood sectional (no cumple las reglas del SEO); italian sectional (no cumple las reglas del SEO); steel sectional (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: moroso couch (gsc, vol 170), moroso sofa (gsc, vol 170), italian sectional (generica, vol 70) | descartadas: sectional (no cumple las reglas del SEO); modern sectional (no cumple las reglas del SEO); fabric sectional (no cumple las reglas del SEO); wood sectional (no cumple las reglas del SEO); steel sectional (no cumple las reglas del SEO); moroso fabrics (está en la lista de keywords prohibidas)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador, estructura de madera, espuma de densidad diferenciada, fundas removibles, bolsillos laterales en las composiciones listadas, Made in Italy, altura y rangos de profundidad) coinciden con la ficha. El H1 identifica producto, material y marca; las keywords (moroso couch, moroso fabrics, sectional sofa) están integradas en oraciones con sentido propio.",
+    "razon": "Todos los datos afirmados (diseñador, tapizado fabric, espuma de densidades diferenciadas, armazón de acero en apoyabrazos, Made in Italy, profundidades A20/D10, altura 27 1/2\", las nueve composiciones con bolsillo y las versiones izquierda/derecha) coinciden con la ficha; el H1 identifica material y tipo, y las keywords se insertan en oraciones con contenido real.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sectional",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
     "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 82.4,
+   "intentos": 2,
+   "segundos": 132.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -2617,11 +2596,10 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Intervallo Foosball Coffee Table",
    "h1": "Intervallo Foosball Wood Coffee Table by Teckell",
-   "descripcion": "<p>The Intervallo is a foosball coffee table by Teckell, designed by Adriano Design. This Italian table pairs a solid milled Canaletto walnut frame with a low iron tempered glass shell.</p>\n<h2>GLASS AND PLAYFIELD</h2>\n<p>The 5/8\" glass shell has hot-bent curved ends, polished with cerium oxide. A 1/2\" tempered crystal playing field speeds up play; anodized aluminum players run on telescopic rods with self-lubricating bearings. Hidden adjustable feet level the wood table.</p>\n<h2>SIZE AND PLACEMENT</h2>\n<p>At 34 1/4\" W x 21 1/4\" D x 17 3/8\" H, it works as a foosball side table between two armchairs or in front of a sofa. See all <a href=\"https://cassoni.com/product-category/entertainment/game-tables/foosball-tables/\">foosball tables</a>.</p>",
+   "descripcion": "<p>The Intervallo Foosball by Teckell is a foosball coffee table designed by Adriano Design, in solid milled Canaletto walnut and low iron tempered glass. Made in Italy.</p><h2>GLASS AND WALNUT</h2><p>The body is solid milled Canaletto walnut under 5/8\" thick low iron tempered glass with hot-bent curved ends. This Italian table has anodized aluminum players and polished stainless steel goals with black nets.</p><h2>HEIGHT AND PLACE</h2><p>At 34 1/4\" W x 21 1/4\" D x 17 3/8\" H, this wood table sits at coffee height in front of a sofa. Hidden adjustable feet keep it level. Browse our <a href=\"https://cassoni.com/product-category/entertainment/game-tables/foosball-tables/\">foosball tables</a> to compare sizes.</p>",
    "descripcion_original": "<p>Teckell® Intervallo is a foosball table that redefines the art of play, merging exquisite Italian craftsmanship with contemporary engineering and a commitment to sustainability. Designed for refined interiors, it embodies elegance and innovation, offering a timeless experience that goes beyond the game.</p>\n<p>Its structure is crafted from solid, milled Canaletto walnut—renowned for its warm tones and durability—paired with 15 mm thick low iron tempered glass for a strikingly transparent effect. The glass shell features curved ends created through a precise hot bending process, with every surface polished using cerium oxide to achieve a flawless finish.</p>\n<p>The playing field, made of 1/2\" thick tempered clear crystal, increases game speed while enhancing the table's minimalist aesthetic. Players are made from anodized aluminum—one team in black, the other in natural finish—combining durability with a refined appearance. Canaletto walnut handles feature a quick-mount system for easy replacement and a perfect fit.</p>\n<p>Function meets form with goals framed in polished stainless steel and completed with handcrafted black nets. Telescopic rods are fitted with self-lubricating bearings and shock-absorbing ends, ensuring silent, smooth, and swift play. Hidden, adjustable feet guarantee perfect leveling on any surface.</p>\n<p>Teckell® Intervallo is a masterclass in balance: between tradition and modernity, design and function, sustainability and luxury. A statement piece made to be cherished across generations.</p>\n<p>Designed for indoor use.</p>\n<p>Made in Italy.</p>\n",
    "keywords": [
     "foosball coffee table",
-    "foosball side table",
     "italian table",
     "wood table"
    ],
@@ -2635,16 +2613,6 @@
      "por_que": "ya aparece en Google (48 impresiones)",
      "volume": 1900,
      "impressions": 48
-    },
-    {
-     "keyword": "foosball side table",
-     "origen": "gsc",
-     "impresiones": 2,
-     "posicion": 6,
-     "volumen": null,
-     "por_que": "ya aparece en Google (2 impresiones)",
-     "volume": null,
-     "impressions": 2
     },
     {
      "keyword": "italian table",
@@ -2662,11 +2630,11 @@
      "por_que": "el material del H1 con el tipo"
     }
    ],
-   "seleccion": "elegidas: foosball coffee table (gsc, vol 1900), foosball side table (gsc, vol s/d), italian table (generica, vol 1600) | descartadas: coffee table foosball (orden invertido (tipo antes del modelo): no entra natural); foosball coffee table with stools (la ficha no dice 'stools'); foosball coffee tables (repite otra elegida); foosball table coffee table (ya hay dos de Search Console); coffee table (no cumple las reglas del SEO); wood coffee table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); stainless steel table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: foosball coffee table (gsc, vol 1900), italian table (generica, vol 1600) | descartadas: coffee table foosball (orden invertido (tipo antes del modelo): no entra natural); foosball coffee tables (repite otra elegida); foosball table coffee table (ya hay dos de Search Console); coffee table (no cumple las reglas del SEO); wood coffee table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); stainless steel table (no cumple las reglas del SEO); walnut coffee table (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción respeta los datos de la ficha: medidas, materiales (nogal Canaletto macizo, vidrio templado de bajo hierro de 5/8\", cristal de 1/2\", jugadores de aluminio anodizado, varillas telescópicas con rodamientos autorlubricantes, patas ocultas regulables), diseñador Adriano Design y origen italiano, todo respaldado por la ficha. El H1 identifica el producto (foosball coffee table de madera de Teckell) y las keywords aparecen con sentido correcto y de forma natural.",
+    "razon": "Todos los datos (Adriano Design, Canaletto walnut, vidrio templado de hierro bajo de 5/8\", jugadores de aluminio anodizado, arcos de acero inoxidable pulido con redes negras, patas ocultas ajustables, medidas y Made in Italy) provienen de la ficha; las keywords 'foosball coffee table' e 'italian table' se integran en oraciones con contenido real y el H1 identifica el producto por tipo y material.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "coffee table",
@@ -2674,7 +2642,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 57.7,
+   "segundos": 125.4,
    "dfs_sin_presupuesto": false
   },
   {
@@ -2993,12 +2961,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Hermes Table",
    "h1": "Hermes Marble and Wood Dining Table by DV Home Collection",
-   "descripcion": "<p>The Hermes dining table by DV Home Collection has a curved or elliptical top on a high-end stainless steel base. Made in Italy.</p><h2>MARBLE, WOOD OR LACQUER</h2><p>You choose the top: a marble and wood table or a lacquered one, since every Hermes marble table uses the same stainless steel base. Lacquer comes in glossy or matt.</p><h2>SIZES AND SHAPES</h2><p>All sizes are 31\" H: the 110 1/4\" W top comes in 47 1/4\" or 51 1/8\" depth, the 94 1/2\" W in 47 1/4\". Check the 51 1/8\" depth against your room, or browse our <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">fixed dining tables</a>.</p>",
+   "descripcion": "<p>The Hermes dining table by DV Home Collection pairs a stainless steel base with a top in marble, wood, or lacquer. Made in Italy.</p><h2>TOP MATERIALS</h2><p>The Hermes marble table version takes a range of marble tops; wood and glossy or matt lacquer are also available.</p><h2>SIZES AND SHAPE</h2><p>The Hermes tables come in two sizes, 94 1/2\" and 110 1/4\" W, all 31\" H, with a curved, elliptical top. Choose the 94 1/2\" for a tighter room and the 110 1/4\" for a longer wall. See all <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">dining tables</a>.</p>",
    "descripcion_original": "<p>Part of the exclusive Hermes collection, this Italian fixed table is composed of a high-end stainless steel base, an elegant top available in a wide range of marble, wood or lacquered options.</p>\n<p>Characterized for its elegance, this Glamour piece of furniture will surely embellish your dining area with sophistication. Made in Italy.</p>\n",
    "keywords": [
     "hermes dining table",
     "hermes marble table",
-    "marble and wood table"
+    "hermes tables"
    ],
    "keywords_detalle": [
     {
@@ -3022,19 +2990,22 @@
      "impressions": 3
     },
     {
-     "keyword": "marble and wood table",
-     "origen": "generica",
-     "volumen": 720,
-     "por_que": "el material del H1 con el tipo (720/mes)",
-     "volume": 720,
-     "impressions": null
+     "keyword": "hermes tables",
+     "origen": "gsc",
+     "impresiones": 3,
+     "posicion": 9.3,
+     "volumen": 110,
+     "por_que": "ya aparece en Google (3 impresiones)"
     }
    ],
-   "seleccion": "elegidas: hermes dining table (gsc, vol 50), hermes marble table (gsc, vol 40), marble and wood table (generica, vol 720) | descartadas: hermes table (es el nombre tal cual (queda de reserva para el mínimo)); table hermes (orden invertido (tipo antes del modelo): no entra natural); hermes coffee table (la ficha no dice 'coffee'); hermes tables (ya hay dos de Search Console); hermes pool table (la ficha no dice 'pool'); dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: hermes dining table (gsc, vol 50), hermes marble table (gsc, vol 40) | descartadas: hermes table (es el nombre tal cual (queda de reserva para el mínimo)); table hermes (orden invertido (tipo antes del modelo): no entra natural); hermes tables (ya hay dos de Search Console); hermes pool table (la ficha no dice 'pool'); dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO); dining table in wood (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción es coherente con la ficha: base de acero inoxidable, tapa curved/elliptical, opciones marble/wood/lacquer (glossy o matt), Made in Italy y las tres medidas (110 1/4\" y 94 1/2\" de ancho, 47 1/4\" y 51 1/8\" de fondo, 31\" de alto) están bien reflejadas. Las keywords aparecen de forma integrada y con el sentido correcto; no hay datos inventados ni contradicciones.",
+    "razon": "La descripción se ajusta a la ficha: base de acero inoxidable, tapa en mármol/madera/laca glossy o matt, alturas de 31\", tapa curva y elíptica y Made in Italy están todos respaldados por los datos. Las keywords (hermes dining table, hermes marble table, hermes tables) aparecen de forma natural y el texto es coherente con el H1. La mención de 'two sizes' se refiere correctamente a los dos anchos disponibles (94 1/2\" y 110 1/4\"), sin inventar materiales ni acabados.",
+    "reservas_usadas": [
+     "hermes tables"
+    ],
     "omitidas": [],
     "mismo_nombre": [
      {
@@ -3050,7 +3021,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 2,
-   "segundos": 128.6,
+   "segundos": 113.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -3727,8 +3698,8 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Jolly Transformable Coffee Table to Dining Table",
-   "h1": "Jolly Transformable Coffee Table to Wood Dining Table by Ozzio Italia",
-   "descripcion": "<p>The Jolly is a coffee to dining table designed by Giulio Manzoni. This Ozzio Italia table is a wood table with a crossed base and a rectangular top in the same finish. Made in Italy.</p><h2>WOOD TOP AND BASE</h2><p>The crossed base and rectangular top of Jolly tables share one wood finish, and the extension hides inside the top. Opened, the leaf takes the table to 69 5/8\".</p><h2>CLOSED AND OPEN</h2><p>Closed, it measures 45 1/4\" W x 30\" D x 13\" H. Check the open length against your room before you order, and browse our <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">fixed dining tables</a>.</p>",
+   "h1": "Jolly Transformable Wood Coffee Table to Dining Table by Ozzio Italia",
+   "descripcion": "<p>Designed by Giulio Manzoni for Ozzio Italia, the Jolly is a wood coffee table that converts from coffee to dining table with an extension hidden in the top. Made in Italy.</p>\n<h2>WOOD TOP AND BASE</h2>\n<p>The top and the crossed base are wood in a matching finish, so this wood table blends into the living area.</p>\n<h2>CLOSED AND OPEN</h2>\n<p>Closed, this Ozzio Italia table measures 45 1/4\" W x 30” D x 13” H, a coffee table height. The extension brings it to 69 5/8\". Jolly tables keep that extra length hidden; if you prefer a fixed top, see our <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">dining tables</a>.</p>",
    "descripcion_original": "<p class=\"p1\">Jolly is a stylish transformable coffee table with a crossed wooden base that blends into the living area thanks to the matching finish of the top. An ideal combination for convivial spaces, also given the ease of opening with extension hidden in the top that allows extension up to 69\"5/8. Made in Italy.</p>\n",
    "keywords": [
     "jolly tables",
@@ -3777,7 +3748,7 @@
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (Giulio Manzoni, base de madera cruzada, tapa rectangular en el mismo acabado, extensión oculta hasta 69 5/8\", medidas cerradas 45 1/4\" x 30\" x 13\", Made in Italy) provienen de la ficha. El H1 identifica el producto por tipo y material, y las keywords (jolly tables, coffee to dining table, ozzio italia table) están integradas con sentido correcto, sin contradicciones ni invenciones.",
+    "razon": "Todos los datos de la descripción (diseñador Giulio Manzoni, base de madera cruzada con acabado a juego, medidas 45 1/4\" W x 30\" D x 13\" H, extensión oculta hasta 69 5/8\", Made in Italy) provienen de la ficha; las tres keywords aparecen de forma natural y el H1 identifica el producto por tipo y material.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "dining table",
@@ -3785,7 +3756,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 58.0,
+   "segundos": 151.7,
    "dfs_sin_presupuesto": false
   },
   {
@@ -4331,11 +4302,11 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Hermes Suspension Lamp",
    "h1": "Hermes Crystal Pendant Light by DV Home Collection",
-   "descripcion": "<p>The Hermes chandelier is a pendant light by DV Home Collection, built on a metal structure and hung with refined natural crystal pendants PB 30%. Made in Italy.</p><h2>CHROME OR 24KT GOLD</h2><ul><li>The chrome light version has a shining chrome finish on the structure.</li><li>The second option is dipped in 24kt gold.</li></ul><p>Both versions carry the same pendants, so the crystal light stays the same.</p><h2>WHERE IT HANGS</h2><p>At 47 1/4\" W x 15 3/4\" D x 24 3/8\" H it is a wide, shallow fixture: measure your table, because it wants a long dining table or a kitchen island. See more <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">chandeliers and suspension lamps</a>.</p>",
+   "descripcion": "<p>The Hermes chandelier by DV Home Collection is a pendant light with a metal structure and refined natural crystal pendants (PB 30%), in a brass shining chrome finish or dipped in 24kt gold. Made in Italy.</p><h2>FINISHES AND CRYSTAL</h2><ul><li>Brass shining chrome finish.</li><li>Dipped in 24kt gold.</li></ul><p>Both carry the same refined natural crystal pendants PB 30%, so choosing a chrome light or a gold one comes down to the metal tone.</p><h2>WIDTH AND PLACEMENT</h2><p>At 47 1/4\" W x 15 3/4\" D x 24 3/8\" H, this Hermes lighting piece needs a broad ceiling span, so measure that before you order. Browse our <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">chandeliers and suspension lamps</a>.</p>",
    "descripcion_original": "<p>The luxury Hermes suspension lamp is created with a high-end metal structure, in brass shining chrome finish or dipped in 24kt gold with refined natural crystal pendants PB 30%.</p>\n<p>The perfect lighting to fit Glamour spaces. Made in Italy.</p>\n",
    "keywords": [
     "hermes chandelier",
-    "crystal light",
+    "hermes lighting",
     "chrome light"
    ],
    "keywords_detalle": [
@@ -4350,13 +4321,14 @@
      "impressions": 57
     },
     {
-     "keyword": "crystal light",
-     "origen": "opcion",
-     "volumen": 33100,
-     "material": "crystal",
-     "por_que": "opción de la ficha (33100/mes)",
-     "volume": 33100,
-     "impressions": null
+     "keyword": "hermes lighting",
+     "origen": "gsc",
+     "impresiones": 10,
+     "posicion": 10.4,
+     "volumen": 140,
+     "por_que": "ya aparece en Google (10 impresiones)",
+     "volume": 140,
+     "impressions": 10
     },
     {
      "keyword": "chrome light",
@@ -4368,19 +4340,19 @@
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: hermes chandelier (gsc, vol 30), crystal light (opcion, vol 33100), chrome light (opcion, vol 1300) | descartadas: hermes lighting (ya hay una de Search Console y las opciones de la ficha); hermes lights (ya hay una de Search Console y las opciones de la ficha); hermes floor lamp (la ficha no dice 'floor'); hermes lamp (ya hay una de Search Console y las opciones de la ficha); hermes halo lamp (la ficha no dice 'halo'); hermes lamps (ya hay una de Search Console y las opciones de la ficha); luxury home lighting (ya hay una de Search Console y las opciones de la ficha); luxury lighting fixtures (pocas impresiones)",
+   "seleccion": "elegidas: hermes chandelier (gsc, vol 30), hermes lighting (gsc, vol 140), chrome light (opcion, vol 1300) | descartadas: hermes lights (ya hay dos de Search Console); hermes lamp (ya hay dos de Search Console); hermes halo lamp (la ficha no dice 'halo'); hermes lamps (ya hay dos de Search Console); luxury home lighting (ya hay dos de Search Console); luxury lighting fixtures (pocas impresiones); high end designer lighting (pocas impresiones); high end lighting fixtures (pocas impresiones)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (estructura metálica, acabado chrome o baño de 24kt gold, pendientes de cristal natural PB 30%, Made in Italy, medidas) provienen de la ficha; el H1 es coherente con los cristales y las opciones de acabado, y las keywords aparecen integradas en oraciones con contenido real (opción chrome y pendientes iguales en ambas versiones). La recomendación de mesa larga/isla se deriva de las medidas (47 1/4\" de ancho) y no inventa atributos.",
+    "razon": "La descripción se ciñe a los datos de la ficha: estructura metálica, acabados brass shining chrome y 24kt gold, cristal natural PB 30%, medidas exactas y Made in Italy. Las keywords (hermes chandelier, hermes lighting, chrome light) aparecen de forma natural y coherente con el H1. La observación sobre el ancho para la instalación es una inferencia razonable de la medida, no un dato inventado de material o certificación.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "pendant light",
     "url_categoria": "https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/",
     "h1_respaldo_usado": false
    },
-   "intentos": 1,
-   "segundos": 72.5,
+   "intentos": 2,
+   "segundos": 128.4,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5361,11 +5333,10 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Lexington Console",
    "h1": "Lexington Wood Console by OAK",
-   "descripcion": "<p>The Lexington console table is a long, light piece by Marco Piva for OAK, with a walnut wood top and rounded corners.</p>\n<h2>WALNUT AND NUBUCK</h2>\n<ul>\n<li>Symmetrical details in nubuck leather.</li>\n<li>Black chrome metal legs.</li>\n<li>Drawers.</li>\n</ul>\n<h2>DEPTH AND LENGTH</h2>\n<p>At 20\" deep, this OAK console leaves room to walk in a foyer or hallway. The Lexington console is 59\" wide and 30 3/8\" high, so it fits a long wall. Browse all <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">consoles</a>.</p>",
+   "descripcion": "<p>Designed by Marco Piva for OAK, the Lexington console pairs a walnut wood top with long black chrome metal legs that cross at the floor. Rounded corners and nubuck leather details complete the top.</p>\n<h2>TOP AND BASE</h2>\n<p>This wood console has a walnut top with symmetrical nubuck leather inserts, black chrome metal legs and drawers.</p>\n<h2>LENGTH AND DEPTH</h2>\n<p>At 20\" D, this Lexington console table fits a hallway or an entry without crowding the passage. The 59\" W length leaves room for a lamp and a tray; browse our <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">consoles</a> if you need a different span.</p>",
    "descripcion_original": "<p>The Lexington console runs long in its delicate and light structure just like the Lexington Avenue. The top is in walnut wood, with rounded corners and symmetrical details in nubuck leather. The long black chrome metal legs cross on the ground just like the immense streets of a large metropolis.</p>\n",
    "keywords": [
     "lexington console table",
-    "oak console",
     "lexington console"
    ],
    "keywords_detalle": [
@@ -5380,14 +5351,6 @@
      "impressions": 65
     },
     {
-     "keyword": "oak console",
-     "origen": "generica",
-     "volumen": 170,
-     "por_que": "marca + tipo (170/mes)",
-     "volume": 170,
-     "impressions": null
-    },
-    {
      "keyword": "lexington console",
      "origen": "gsc",
      "impresiones": 22,
@@ -5398,11 +5361,11 @@
      "impressions": 22
     }
    ],
-   "seleccion": "elegidas: lexington console table (gsc, vol 50), oak console (generica, vol 170), lexington console (gsc, vol 10) | descartadas: console (no cumple las reglas del SEO); wood console (no cumple las reglas del SEO); chrome console (no cumple las reglas del SEO); walnut console (no cumple las reglas del SEO); metal console (no cumple las reglas del SEO); oak consoles (no cumple las reglas del SEO); leather console (no cumple las reglas del SEO); transitional console (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: lexington console table (gsc, vol 50), lexington console (gsc, vol 10) | descartadas: console (no cumple las reglas del SEO); wood console (no cumple las reglas del SEO); chrome console (no cumple las reglas del SEO); walnut console (no cumple las reglas del SEO); metal console (no cumple las reglas del SEO); leather console (no cumple las reglas del SEO); transitional console (no cumple las reglas del SEO); oak console (está en la lista de keywords prohibidas)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (nogal, esquinas redondeadas, nubuck, patas de metal cromado negro, cajones, medidas 59\"x20\"x30 3/8\") provienen de la ficha; el H1 identifica el producto por su material ytipología, y las keywords se integran con sentido sin frases de relleno.",
+    "razon": "La descripción respeta los datos de la ficha: top de nogal, esquinas redondeadas, detalles en nubuck, patas de metal cromado negro cruzadas, cajones y medidas 59\"W x 20\"D. El H1 identifica el producto por material y tipo, y las keywords aparecen de forma natural sin contradicciones ni datos inventados.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "console",
@@ -5410,7 +5373,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 50.5,
+   "segundos": 39.3,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5595,14 +5558,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Mami Floor to Ceiling Lamp",
    "h1": "Mami Floor to Ceiling Lamp by Penta",
-   "descripcion": "<p>The Penta Mami floor lamp is an extendable floor-to-ceiling design by Umberto Asnago for Penta. This ceiling lamp has a metal structure in matt black or brushed bronze and blown white glass shades. Made in Italy.</p><h2>THE LIGHT</h2><p>The ceiling light source is 6x6W or 8x6W, in 2700K or 3000K.</p><h2>SIZES AND HEIGHT</h2><p>The Penta lamp comes in extra small, small and large. Choose by ceiling height: the versions extend from 86 5/8\" to 118 1/8\" high, with 19 5/8\" or 23 5/8\" depth. For other <a href='https://cassoni.com/product-category/lighting/floor-lamps/'>floor lamps</a>, browse the category.</p>",
+   "descripcion": "<p>The Penta Mami floor lamp is an extendable floor-to-ceiling lamp designed by Umberto Asnago for Penta. Its metal structure comes in matt black or brushed bronze, with blown white glass shades; this Penta lamp is made in Italy.</p>\n<h2>THE LIGHT</h2>\n<ul>\n<li>6x6W or 8x6W.</li>\n<li>2700K or 3000K.</li>\n</ul>\n<h2>HEIGHT AND PLACEMENT</h2>\n<p>This Penta Mami comes in three sizes: extra small, small and large. The smallest adjusts from 86 5/8\"min-98 3/8\"maxH; the large from 106 1/4\"min-118 1/8\"maxH. Choose the size by ceiling height, then see <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
    "descripcion_original": "<p>This high-end Mamì extendable floor to ceiling lamp belongs to the luxury Italian Mamì lighting Collection. Matching the rest elements of this elegant collection, it comes with a metal structure in the finishes: matt black or brushed bronze and the refined shades are also in blown white glass. Available in three sizes: extra small, small and large, this Contemporary Italian lamp, with a retro touch, is ideal for sophisticated Interior Design projects. Made in Italy.</p>\n",
    "keywords": [
     "penta mami",
     "penta mami floor lamp",
-    "penta lamp",
-    "ceiling light",
-    "ceiling lamp"
+    "penta lamp"
    ],
    "keywords_detalle": [
     {
@@ -5632,37 +5593,21 @@
      "por_que": "marca + tipo (10/mes)",
      "volume": 10,
      "impressions": null
-    },
-    {
-     "keyword": "ceiling light",
-     "origen": "generica",
-     "volumen": 60500,
-     "por_que": "el tipo de producto (60500/mes)",
-     "volume": 60500,
-     "impressions": null
-    },
-    {
-     "keyword": "ceiling lamp",
-     "origen": "generica",
-     "volumen": 5400,
-     "por_que": "el tipo de producto (5400/mes)",
-     "volume": 5400,
-     "impressions": null
     }
    ],
-   "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10), ceiling light (generica, vol 60500), ceiling lamp (generica, vol 5400) | descartadas: mami penta (ya hay dos de Search Console); floor to ceiling lamp (ya lo dice el H1 o es solo el modelo); mami light (ya hay dos de Search Console); glass lamp (no cumple las reglas del SEO); contemporary ceiling lamp (no cumple las reglas del SEO); bronze lamp (no cumple las reglas del SEO); contemporary lamp (no cumple las reglas del SEO); glass ceiling lamp (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10) | descartadas: mami penta (ya hay dos de Search Console); mami light (ya hay dos de Search Console); floor lamp (no cumple las reglas del SEO); glass lamp (no cumple las reglas del SEO); glass floor lamp (no cumple las reglas del SEO); bronze floor lamp (no cumple las reglas del SEO); contemporary floor lamp (no cumple las reglas del SEO); floor lamp in bronze (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción usa solo datos de la ficha (diseñador Umberto Asnago, estructura metálica en negro mate o bronce cepillado, pantallas de vidrio soplado blanco, Made in Italy, tres tamaños y fuentes 6x6W/8x6W en 2700K/3000K) y los rangos de altura y profundidad coinciden con las medidas. El H1 identifica el producto y las keywords aparecen de forma natural, sin contradicciones ni relleno relevante.",
+    "razon": "La descripción respeta todos los datos de la ficha: diseñador, materiales y acabados, boca de vidrio soplado, tres tamaños con sus medidas reales, fuentes de luz 6x6W/8x6W y 2700K/3000K, y Made in Italy. Las keywords se integran de forma natural, sin contradicciones ni datos inventados.",
     "omitidas": [],
     "mismo_nombre": [],
-    "tipo": "ceiling lamp",
+    "tipo": "floor lamp",
     "url_categoria": "https://cassoni.com/product-category/lighting/floor-lamps/",
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 53.9,
+   "segundos": 44.4,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5800,57 +5745,57 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Totem TV Stand",
-   "h1": "Totem TV Stand by Pacini & Cappellini",
-   "descripcion": "<p>This tv totem stand by Pacini &amp; Cappellini is a wooden column with a panel for a universal TV holder, on a polished super-mirror base. Fabio Rebosio designed it. Made in Italy.</p><h2>PANEL AND SHELF</h2><p>The panel is veneered wood or fiberboard, with a tempered clear glass shelf 3/8\" thick and an optional cable hole.</p><h2>BASE AND WIDTHS</h2><ul><li>Fixed base or 360° swivel; the swivel turns the tv totem toward the sofa or the bed.</li><li>Standard version, or with a white or black plexiglas panel.</li></ul><p>This italian stand comes in two widths, 31 1/2\" and 59\", both 19 5/8\" deep. Measure your wall before you choose among our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
+   "h1": "Totem Wood TV Stand by Pacini & Cappellini",
+   "descripcion": "<p>The Totem tv stand is a Pacini & Cappellini tv stand designed by Fabio Rebosio, with a wood column panel on a fixed or 360° swivel base in polished super-mirror. Made in Italy.</p><h2>PANEL AND SHELF</h2><p>This wood tv stand has a column panel in veneered wood or fiberboard, ready for universal TV holders, with a tempered clear glass shelf, 3/8\" thick.</p><h2>FINISHES AND WIDTHS</h2><ul><li>Mono-color, or with a white or black plexiglas panel.</li><li>Optional cable hole.</li><li>31 1/2\" W or 59\" W, 19 5/8\" D x 57 7/8\" H.</li></ul><p>The 59\" width suits a large screen; at 19 5/8\" deep, this high end tv stand stays close to the wall. Browse <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
    "descripcion_original": "<p>The Italian Totem TV stand comes with a refined wooden column placed on a fixed or 360° swivel base covered with polished super-mirror finish. The column tv panel is made in veneered wood or in fiberboard, ready for universal TV holders. Shelf in tempered clear glass (3/8” thick). Available in the standard version and in the version with white or black plexiglas panel. Ideal for sophisticated living rooms or bedrooms. Made in Italy.</p>\n",
    "keywords": [
-    "tv totem stand",
-    "tv totem",
-    "italian stand"
+    "pacini & cappellini tv stand",
+    "totem tv stand",
+    "high end tv stand"
    ],
    "keywords_detalle": [
     {
-     "keyword": "tv totem stand",
-     "origen": "gsc",
-     "impresiones": 29,
-     "posicion": 1.6,
-     "volumen": 10,
-     "por_que": "ya aparece en Google (29 impresiones)",
-     "volume": 10,
-     "impressions": 29
-    },
-    {
-     "keyword": "tv totem",
-     "origen": "gsc",
-     "impresiones": 25,
-     "posicion": 2.3,
-     "volumen": 30,
-     "por_que": "ya aparece en Google (25 impresiones)",
-     "volume": 30,
-     "impressions": 25
-    },
-    {
-     "keyword": "italian stand",
+     "keyword": "pacini & cappellini tv stand",
      "origen": "generica",
-     "volumen": 1900,
-     "por_que": "el tipo de producto (1900/mes)",
-     "volume": 1900,
+     "volumen": 10,
+     "por_que": "marca + tipo (10/mes)",
+     "volume": 10,
      "impressions": null
+    },
+    {
+     "keyword": "totem tv stand",
+     "origen": "gsc",
+     "impresiones": 110,
+     "posicion": 1.7,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (110 impresiones; para llegar al mínimo de 3)",
+     "volume": 20,
+     "impressions": 110
+    },
+    {
+     "keyword": "high end tv stand",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 27,
+     "volumen": 170,
+     "por_que": "ya aparece en Google (2 impresiones; para llegar al mínimo de 3)",
+     "volume": 170,
+     "impressions": 2
     }
    ],
-   "seleccion": "elegidas: tv totem stand (gsc, vol 10), tv totem (gsc, vol 30), italian stand (generica, vol 1900) | descartadas: totem tv stand (ya lo dice el H1 o es solo el modelo); totem tv (es el nombre recortado); high end tv stand (ya hay dos de Search Console); tv totem vertical (la ficha no dice 'vertical'); stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); glass stand (no cumple las reglas del SEO); swivel stand (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: pacini & cappellini tv stand (generica, vol 10), totem tv stand (gsc, vol 20), high end tv stand (gsc, vol 170) | descartadas: tv totem stand (orden invertido (tipo antes del modelo): no entra natural); totem tv (es el nombre recortado); tv totem (orden invertido (tipo antes del modelo): no entra natural); tv totem vertical (orden invertido (tipo antes del modelo): no entra natural); tv stand (no cumple las reglas del SEO); wood tv stand (no cumple las reglas del SEO); tv stand in wood (no cumple las reglas del SEO); glass tv stand (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador Fabio Rebosio, columna de madera, panel en madera chapeada o fiberboard, estante de vidrio templado 3/8\", base fija o giratoria 360°, paneles de plexiglás blanco o negro, agujero para cables, medidas 31 1/2\" y 59\" de ancho x 19 5/8\" de fondo, Made in Italy) están respaldados por la ficha. No hay contradicciones ni datos inventados; las keywords se insertan en oraciones informativas y el tono es descriptivo, sin relleno repetido.",
+    "razon": "Todos los datos (diseñador Fabio Rebosio, columna de madera o fibra, base fija o giratoria 360° con acabado super-mirror, repisa de vidrio templado de 3/8\", paneles opcionales de plexiglás blanco/negro, agujero para cables, medidas y Made in Italy) provienen de la ficha. El H1 identifica el producto por marca, nombre y material. Las keywords aparecen de forma natural y no hay contradicciones ni relleno repetitivo.",
     "omitidas": [],
     "mismo_nombre": [],
-    "tipo": "stand",
+    "tipo": "tv stand",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
     "h1_respaldo_usado": false
    },
-   "intentos": 1,
-   "segundos": 34.2,
+   "intentos": 3,
+   "segundos": 153.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5925,35 +5870,45 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Cobra TV Stand",
-   "h1": "Cobra TV Stand by Horm",
-   "descripcion": "<p>Cobra is a TV stand by Mario Bellini for Horm, in curved plywood polished entirely by hand. This Italian stand rolls on brake-fitted casters, with LED light under the base.</p><h2>CABLES AND POWER</h2><ul><li>Multiple sockets and a power adapter for the components on the shelf, fed by a hidden cable inlet.</li><li>The back cable runs under a Velcro strip veneered in the same wood as the body.</li></ul><h2>WIDTH AND TV WEIGHT</h2><p>At 35 3/8\" W x 26 3/4\" D it fits a moderate wall. A TV hanging kit is included, for screens up to 77 pounds; compare the other <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a> if you need more width.</p>",
+   "h1": "Cobra Wood TV Stand by Horm",
+   "descripcion": "<p>The Cobra is a wood TV stand by Horm, designed by Mario Bellini with a body of curved plywood polished entirely by hand. Made in Italy.</p><h2>SHELF AND CABLES</h2><p>The Horm Cobra TV stand has a shelf for audio-visual components, multiple sockets and a hidden cable inlet; a Velcro strip veneered in the same wood hides the cords.</p><h2>WHEELS AND LIGHT</h2><p>Brake-fitted wheels make this TV stand in wood easy to move. An ambient LED under the base and a TV hanging kit for screens up to 77 pounds are included. The footprint is 35 3/8\" W x 26 3/4\" D.</p><p>Browse our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
    "descripcion_original": "<p>Cobra is a dynamic TV stand, both from a visual and usage standpoint, built with a modern curved plywood polished entirely by hand and featuring brake-fitted wheels and mood lighting, which is projected on the floor. Equipped with multiple sockets to power the eventual audio-visual components to set on the shelf, it features a hidden and discreet cable inlet that connects them to the video signal. Cable on the back covered by a strip of Velcro, veneered in the same wood as the structure. Television hanging kit included, multiple power adapter and ambient LED light under the base. Television max weight 77 pounds. Made in Italy.</p>\n",
    "keywords": [
-    "italian stand"
+    "horm cobra tv stand",
+    "tv stand in wood"
    ],
    "keywords_detalle": [
     {
-     "keyword": "italian stand",
-     "origen": "generica",
-     "volumen": 1900,
-     "por_que": "el tipo de producto (1900/mes)",
-     "volume": 1900,
+     "keyword": "horm cobra tv stand",
+     "origen": "sugerencia",
+     "volumen": 10,
+     "competidores": 1,
+     "mejor_posicion": null,
+     "por_que": "se busca con el nombre o el fabricante (10/mes; para llegar al mínimo de 3)",
+     "volume": 10,
      "impressions": null
+    },
+    {
+     "keyword": "tv stand in wood",
+     "origen": "generica",
+     "volumen": 12100,
+     "volume": 12100,
+     "por_que": "el material del H1 con el tipo"
     }
    ],
-   "seleccion": "elegidas: italian stand (generica, vol 1900) | descartadas: stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); contemporary stand (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: horm cobra tv stand (sugerencia, vol 10) | relleno pago: marca_modelo | descartadas: tv stand (no cumple las reglas del SEO); contemporary tv stand (no cumple las reglas del SEO); wood tv stand (no cumple las reglas del SEO); tv stand in wood (no cumple las reglas del SEO); wood stand (el tipo recortado («stand») no dice qué producto es); italian stand (está en la lista de keywords prohibidas); contemporary stand (el tipo recortado («stand») no dice qué producto es)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (plywood curvado pulido a mano, ruedas con freno, LED bajo la base, enchufes y adaptador, entrada de cables oculta, tira de Velcro chapeada en la misma madera, kit de colgado, 77 libras, Made in Italy, medidas 35 3/8 W x 26 3/4 D) coinciden con la ficha. La keyword 'italian stand' aparece dentro de una oración con contenido real, no forzada.",
+    "razon": "Todos los datos (diseñador Mario Bellini, contrachapado curvado pulido a mano, ruedas con freno, LED ambiental bajo la base, kit de suspensión TV hasta 77 libras, tomas múltiples, tapa de cables con velcro en la misma madera, Made in Italy y medidas) provienen de la ficha; el H1 identifica material, tipología y marca, y la keyword aparece de forma natural.",
     "omitidas": [],
     "mismo_nombre": [],
-    "tipo": "stand",
+    "tipo": "tv stand",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 28.3,
+   "segundos": 39.9,
    "dfs_sin_presupuesto": false
   }
  ]

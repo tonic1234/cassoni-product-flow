@@ -494,3 +494,24 @@ tipo, «italian + tipo»), que solo necesitan el volumen del lote. Cambios:
 Abierto con Alex: el mínimo de 3 keywords. Sus 10 fichas promedian 2,2 (Tiffany y Cruise
 tienen una). Si prefiere 2 sólidas antes que una tercera forzada, el relleno pago queda solo
 para las fichas sin ninguna.
+
+
+## D-032 · Las keywords tienen que ser de ESTE producto (9-dic)
+
+En la revisión de las 100 fichas de Alex salieron keywords de otra cosa: «crystal light» (una
+bebida), «ceiling light» en una lámpara de pie, «oak console» en una consola de nogal de la
+marca OAK, «velvet sectional sofas» en el sofá Velvet (tela o cuero), «italian stand»,
+«painted feet», «moroso fabrics». Cuatro filtros (`cassoni/relacion.py`):
+
+1. Reglas en código (gratis): nombra el producto o su tipo; no habla de otro tipo; cada
+   material que dice está en la ficha sin contar el nombre de la marca o del modelo; la marca
+   sola necesita el tipo; un tipo recortado («stand») no alcanza.
+2. El tipo de una lámpara lo da la categoría (floor-lamps → floor lamp) y «TV» es parte del
+   tipo («Totem TV Stand» → tv stand; el material ya no queda en el medio).
+3. Una pregunta corta al LLM por ficha (~US$ 0,0006): atrapó «marble and wood table» (la
+   tapa es de mármol O de madera) y «auto sofa».
+4. `config/keywords-prohibidas.txt`, que mantienen Alex y el equipo.
+
+Sobre las ~300 keywords de las 100 fichas, los filtros 1 y 2 sacan las 9 malas y ninguna
+buena; las keywords de las 10 fichas de referencia de Alex siguen pasando. Una ficha puede
+quedar con menos de 3 keywords: es preferible a rellenar con otra cosa.

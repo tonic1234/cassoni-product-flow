@@ -166,7 +166,8 @@ def opciones_para_h1(texto: str, materiales: Iterable[str]) -> list[str]:
 # mesa de pool (Dandy, devolución de Alex del 17-nov)
 _NO_ACORTAR = frozenset({"pool table", "billiard table", "foosball table", "ping pong table",
                          "table tennis table", "game table", "card table", "poker table",
-                         "air hockey table", "massage table"})
+                         "air hockey table", "massage table", "tv stand", "tv unit",
+                         "tv cabinet"})
 
 
 def cabeza_de(tipo: str) -> str:

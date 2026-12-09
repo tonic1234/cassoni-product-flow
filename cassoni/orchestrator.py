@@ -234,6 +234,8 @@ class Pipeline:
         self._cat_names_cache: dict[int, tuple] = {}
         self._gsc_cache: dict[str, list[dict]] = {}
         self._redirecciones = cargar_redirecciones(getattr(config, "redirecciones", ""))
+        from .relacion import cargar_prohibidas
+        self._prohibidas = cargar_prohibidas(getattr(config, "keywords_prohibidas", "") or "")
         self._woo_cache: dict[str, dict] = {}
         self._comp_cache: dict[str, tuple[list[dict], list[dict]]] = {}
         self._ideas_cache: dict[str, list[dict]] = {}
@@ -541,6 +543,15 @@ class Pipeline:
                       for k, v, _ in genericas_para_h1(r["h1"], ctx["genericas_opcionales"])]
             ctx["genericas_opcionales"] = []
         ctx["marca_ajena"] = ajena
+        # 9-dic: solo keywords de ESTE producto (filtros 1 y 4, gratis)
+        from .relacion import Producto, filtrar
+        prod_rel = Producto.de_ficha(nombre=ctx["nombre"], marca=ctx["marca"], tipo=tipo,
+                                     categorias=ctx["categorias"], atributos=ctx["atributos"],
+                                     descripcion=ctx["desc_orig"], slug=url)
+        cands, f1 = filtrar(cands, prod_rel, getattr(self, "_prohibidas", None))
+        kw_opciones, f2 = filtrar(kw_opciones, prod_rel, getattr(self, "_prohibidas", None))
+        gen_h1, f3 = filtrar(gen_h1, prod_rel, getattr(self, "_prohibidas", None))
+        no_rel: list[dict] = f1 + f2 + f3
         from .reglas_seo import techo_de_keywords
         args = dict(nombre=ctx["nombre"], marca=ctx["marca"], tipo=tipo, h1=r["h1"],
                     rasgo=r["rasgo"], texto_ficha=texto, opciones=kw_opciones,
@@ -565,6 +576,8 @@ class Pipeline:
             comp = candidatas_de_competencia(sug, h1=r["h1"], nombre=ctx["nombre"],
                                              marca=ctx["marca"], tipo=tipo, texto_ficha=texto,
                                              minimo=10, origen="sugerencia")
+            comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
+            no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
                 sel["relleno_pago"] = "marca_modelo"
@@ -576,6 +589,8 @@ class Pipeline:
             comp = candidatas_de_competencia(sug, h1=r["h1"], nombre=ctx["nombre"],
                                              marca=ctx["marca"], tipo=tipo, texto_ficha=texto,
                                              minimo=10, origen="sugerencia")
+            comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
+            no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
                 sel["relleno_pago"] = "sugerencias"
@@ -586,9 +601,26 @@ class Pipeline:
             comp = candidatas_de_competencia(self._con_volumen(rank), h1=r["h1"],
                                              nombre=ctx["nombre"], marca=ctx["marca"],
                                              tipo=tipo, texto_ficha=texto, minimo=10)
+            comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
+            no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
             sel["competidores_leidos"] = leidos
+        # 9-dic: filtro 3, una pregunta corta a DeepSeek («crystal light» es una bebida)
+        if getattr(self.cfg, "control_keywords_llm", False) and getattr(self, "llm", None) is not None:
+            from .relacion import revisar_con_llm
+            pedidas = [e["keyword"] for e in sel["elegidas"]] + [
+                r["keyword"] for r in sel.get("reservas") or []]
+            malas = revisar_con_llm(self.llm, self.cfg.llm_validator_model or
+                                    self.cfg.llm_editor_model, prod_rel, pedidas)
+            if malas:
+                sel["elegidas"] = [e for e in sel["elegidas"] if e["keyword"] not in malas]
+                sel["reservas"] = [r for r in sel.get("reservas") or []
+                                   if r["keyword"] not in malas]
+                no_rel += [{"keyword": k, "motivo": f"control con el LLM: {m}"}
+                           for k, m in malas.items()]
+        sel["no_relacionadas"] = no_rel
+        sel["descartadas"] = list(sel.get("descartadas") or []) + no_rel
         for e in sel["elegidas"]:
             e["volume"], e["impressions"] = e.get("volumen"), e.get("impresiones")
         sel["faltan"] = 0

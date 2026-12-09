@@ -80,6 +80,10 @@ class Config:
     # vieja (fichas que se redirigen) a las de la ficha (9-dic)
     redirecciones: str = ""
     lote_paralelo: int = 1             # fichas redactadas a la vez en un lote en seco
+    # 9-dic: que las keywords sean de ESTE producto (cassoni/relacion.py)
+    keywords_prohibidas: str = str(Path(__file__).resolve().parent.parent / "config"
+                                   / "keywords-prohibidas.txt")
+    control_keywords_llm: bool = True  # una pregunta corta a DeepSeek por ficha
     h1_umbral_nombre: int = 1000      # búsquedas/mes para que el nombre solo alcance (Alex, 17-nov)
     referencia_seo: str = str(Path(__file__).resolve().parent.parent / "evidencia"
                               / "referencia-seo.json")
@@ -175,6 +179,10 @@ class Config:
             raise ValueError(f"CASSONI_MODO_DESCRIPCION inválido: {c.modo_descripcion!r} "
                              f"(use reescritura o quirurgica)")
         c.dfs_intencion = g("CASSONI_DFS_INTENCION", "1") not in ("0", "no", "false")
+        c.keywords_prohibidas = g("CASSONI_KEYWORDS_PROHIBIDAS", c.keywords_prohibidas)
+        if c.keywords_prohibidas and not Path(c.keywords_prohibidas).is_absolute():
+            c.keywords_prohibidas = str(base_dir / c.keywords_prohibidas)
+        c.control_keywords_llm = g("CASSONI_CONTROL_KEYWORDS_LLM", "1") not in ("0", "no", "false")
         try:
             c.dfs_presupuesto_usd = float(g("CASSONI_DFS_PRESUPUESTO_USD") or 0)
             c.dfs_saldo_minimo = float(g("CASSONI_DFS_SALDO_MINIMO", str(c.dfs_saldo_minimo)) or 0)

@@ -109,6 +109,8 @@ Las abandonadas quedan en `cassoni_sched.json` → `abandonadas` para que SEO la
 | `CASSONI_RELLENO_SI_MENOS_DE` | con `marca_modelo`: se paga solo si la ficha tiene menos de N keywords | `1` |
 | `CASSONI_REDIRECCIONES` | archivo «url_vieja,url_nueva»: Search Console suma la dirección vieja | — |
 | `CASSONI_LOTE_PARALELO` | fichas a la vez en `tools/correr_lote.py` | `1` |
+| `CASSONI_KEYWORDS_PROHIBIDAS` | archivo de keywords que nunca se usan (una por línea; `kw @ slug` para una ficha) | `config/keywords-prohibidas.txt` |
+| `CASSONI_CONTROL_KEYWORDS_LLM` | pregunta corta al LLM por ficha: ¿la keyword es de este producto? | `1` |
 | `CASSONI_PROD_HOSTS` | hosts que `--env staging` no puede usar | `cassoni.com,www.cassoni.com` |
 | `CASSONI_LLM_*` | editor y validador | — |
 
