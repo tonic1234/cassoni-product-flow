@@ -42,6 +42,20 @@ def procesar(pipe, u: str) -> dict:
         "dfs_sin_presupuesto": bool(getattr(pipe, "dfs_sin_presupuesto", False))}
 
 
+def _compartir_dataforseo(base, otro) -> None:
+    """Los hilos usan la MISMA conexión a DataForSEO que el pipeline base: el tope de
+    gasto (CASSONI_DFS_PRESUPUESTO_USD) es de la corrida, no de cada hilo (9-dic: con
+    5 hilos el tope de US$ 3 dejaba gastar hasta US$ 15). Los costos de DataForSEO
+    se toman de `base` (los de los hilos son los mismos)."""
+    fetcher = getattr(getattr(base, "volumenes", None), "fetcher", None)
+    if fetcher is None:
+        return
+    if getattr(otro, "volumenes", None) is not None:
+        otro.volumenes.fetcher = fetcher
+    if getattr(otro, "competidores", None) is not None:
+        otro.competidores.fetcher = fetcher
+
+
 def _sumar_costos(costos: list[dict]) -> dict:
     """Costos de varios pipelines (uno por hilo) en uno solo."""
     total: dict = {}
@@ -98,6 +112,7 @@ def main() -> int:
             if not hasattr(local, "pipe"):
                 p = Pipeline(cfg, dry_run=True, forzar=True)
                 p._redirecciones = pipe._redirecciones
+                _compartir_dataforseo(pipe, p)
                 with lock:
                     pipes.append(p)
                 local.pipe = p
@@ -125,6 +140,8 @@ def main() -> int:
                   + ("  ⚠ DataForSEO sin presupuesto" if fichas[-1]["dfs_sin_presupuesto"] else ""),
                   flush=True)
     costos = _sumar_costos([p._costos() for p in pipes])
+    # DataForSEO es UNA conexión compartida por los hilos: se cuenta una sola vez
+    costos.update({k: v for k, v in pipe._costos().items() if k.startswith("dfs_")})
     out = {"meta": {"modo": cfg.modo_descripcion, "llm": cfg.llm_editor_model,
                     "commit": commit, "codigo_con_cambios_sin_commit": sucio,
                     "dry_run": True, "paralelo": paralelo,

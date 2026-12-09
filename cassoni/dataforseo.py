@@ -18,7 +18,9 @@ import base64
 import json
 import logging
 import threading
+import re
 import time
+import unicodedata
 from typing import Any, Callable, Optional
 
 import requests
@@ -38,6 +40,23 @@ COSTO_RANKED_USD = 0.03         # estimado, por página de competidor
 COSTO_SUGERENCIAS_USD = 0.016  # US$ 0,012 + 0,00012 por resultado (30): precio de la cuenta, 23-nov
 COSTO_IDEAS_USD = 0.03          # estimado (Labs cobra por pedido + por resultado):
                                 # se reemplaza por el real con la primera corrida
+
+
+def _caracter_aceptado(c: str) -> bool:
+    """9-dic: una consulta de GSC en chino ('價格多少？') hizo rechazar el pedido de
+    volumen de todo el lote, y cada ficha terminó pidiendo el suyo (US$ 9,90 en vez
+    de US$ 0,09). La tienda es en inglés: solo letras latinas, números y signos ASCII."""
+    if c.isascii():
+        return True
+    if c.isalpha():
+        return "LATIN" in unicodedata.name(c, "")
+    return c in "’‘“”–—´·°×½¼¾²³ "
+
+
+def _keyword_rechazada(mensaje: str) -> str:
+    """La keyword que DataForSEO nombra al rechazar una tarea (40501), o ""."""
+    m = re.search(r"symbols: '(.+)'\.?\s*$", mensaje or "")
+    return m.group(1) if m else ""
 
 
 def _sin_saldo(exc: Exception) -> str:
@@ -196,7 +215,8 @@ class DataForSEOFetcher:
         lote de 1.000), así que las inválidas no se mandan."""
         kw = (kw or "").strip()
         return (0 < len(kw) <= 80 and len(kw.split()) <= 10
-                and not any(c in _SIMBOLOS_PROHIBIDOS for c in kw))
+                and not any(c in _SIMBOLOS_PROHIBIDOS for c in kw)
+                and all(_caracter_aceptado(c) for c in kw))
 
     @staticmethod
     def _fila(row: dict) -> dict:
@@ -268,6 +288,14 @@ class DataForSEOFetcher:
                 if tarea.get("status_code") not in (None, 20000):
                     log.warning("DataForSEO rechazó la tarea: %s %s",
                                 tarea.get("status_code"), tarea.get("status_message"))
+                    # una keyword rechazada tira el lote entero: se saca y se repite
+                    # el pedido sin ella (si no, cada ficha pide el suyo, a US$ 0,09)
+                    mala = _keyword_rechazada(tarea.get("status_message") or "")
+                    if mala and mala in chunk:
+                        resto = [k for k in chunk if k != mala]
+                        for kw, fila in zip(resto, self.search_volume(resto, location_code)):
+                            for pos in posiciones.get(" ".join(kw.lower().split()), []):
+                                results[pos] = fila
                     break
                 rows = tarea.get("result", []) or []
                 sin_clave = all(not (r or {}).get("keyword") for r in rows)

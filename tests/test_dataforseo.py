@@ -311,3 +311,28 @@ def test_el_gasto_queda_separado_por_tipo_de_pedido(cfg):
     assert f.por_tipo == {"volumen": {"pedidos": 1, "usd": 0.075},
                           "sugerencias": {"pedidos": 2, "usd": 0.0246}}
     assert f.costo_usd == pytest.approx(0.075 + 0.0246)
+
+
+def test_keywords_en_otro_alfabeto_no_se_mandan(cfg):
+    """9-dic: '價格多少？' de Search Console tumbó el pedido del lote (US$ 9,90)."""
+    v = DataForSEOFetcher.keyword_valida
+    assert not v("價格多少？") and not v("sofa？") and not v("диван")
+    assert v("sofá de lujo") and v("rock’n roll table") and v("tavolo 2½ m")
+
+
+def test_keyword_que_la_api_rechaza_se_saca_y_se_repite_el_pedido(cfg):
+    pedidos = []
+
+    def fake_post(payload):
+        kws = payload[0]["keywords"]
+        pedidos.append(list(kws))
+        if "sofa #1" in kws:
+            return {"status_code": 20000, "tasks": [{"status_code": 40501, "status_message":
+                    "Invalid Field: 'keywords'. Keyword text has invalid characters "
+                    "or symbols: 'sofa #1'."}]}
+        return {"status_code": 20000, "tasks": [{"status_code": 20000, "result": [
+            {"keyword": k, "search_volume": 10} for k in kws]}]}
+    cfg.dfs_max_requests_min = 0
+    out = DataForSEOFetcher(cfg, _post=fake_post).search_volume(["sofa", "sofa #1", "table"])
+    assert pedidos == [["sofa", "sofa #1", "table"], ["sofa", "table"]]
+    assert out[0]["volume"] == 10 and out[1] is None and out[2]["volume"] == 10

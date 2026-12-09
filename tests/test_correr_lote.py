@@ -21,3 +21,16 @@ def test_sumar_costos_de_varios_hilos():
     assert t["dfs_usd"] == 0.122
     assert t["dfs_por_tipo"] == {"volumen": {"pedidos": 1, "usd": 0.09},
                                  "sugerencias": {"pedidos": 2, "usd": 0.032}}
+
+
+def test_los_hilos_comparten_dataforseo_y_su_tope():
+    """9-dic: cada hilo tenía su conexión y su tope de US$ 3: 5 hilos podían gastar 15."""
+    from types import SimpleNamespace as NS
+    f_base, f_otro = object(), object()
+    base = NS(volumenes=NS(fetcher=f_base), competidores=NS(fetcher=f_base))
+    otro = NS(volumenes=NS(fetcher=f_otro), competidores=NS(fetcher=f_otro))
+    correr_lote._compartir_dataforseo(base, otro)
+    assert otro.volumenes.fetcher is f_base and otro.competidores.fetcher is f_base
+    sin = NS(volumenes=None, competidores=None)
+    correr_lote._compartir_dataforseo(sin, otro)      # sin DataForSEO no toca nada
+    assert otro.volumenes.fetcher is f_base
