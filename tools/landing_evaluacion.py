@@ -218,8 +218,29 @@ def logo_data_uri() -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(LOGO.read_bytes()).decode()
 
 
-def fichas_con_foto(fichas: list[dict], env: str) -> None:
-    """Agrega la imagen principal de cada ficha (lectura a WooCommerce)."""
+ANCHO_MINIATURA = 360
+
+
+def miniatura_embebida(src: str, ancho: int = ANCHO_MINIATURA) -> str:
+    """La foto como data URI JPEG chica (~20-30 KB)."""
+    import base64
+    import io
+
+    import requests
+    from PIL import Image
+    r = requests.get(src, timeout=30)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    im.thumbnail((ancho, ancho))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=70, optimize=True, progressive=False)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def fichas_con_foto(fichas: list[dict], env: str, embebidas: bool = False) -> None:
+    """Agrega la imagen principal de cada ficha (lectura a WooCommerce). Con
+    `embebidas`, la baja y la guarda como miniatura JPEG en base64: la página
+    publicada (artifact, otro dominio) no puede cargar las fotos de cassoni.com."""
     from cassoni.config import Config
     from cassoni.extract import extract_slug
     from cassoni.woo import WooCommerce
@@ -232,6 +253,8 @@ def fichas_con_foto(fichas: list[dict], env: str) -> None:
             p = woo.get_product_by_slug(slug)
             imagenes = p.get("images") or []
             f["imagen"] = imagenes[0].get("src") if imagenes else ""
+            if embebidas and f["imagen"]:
+                f["imagen"] = miniatura_embebida(f["imagen"])
             f["precio"] = p.get("price") or ""
             f["marca_woo"] = ((p.get("brands") or [{}])[0].get("name")
                               if p.get("brands") else "")
@@ -247,13 +270,16 @@ def main() -> int:
     ap.add_argument("--titulo", default="Evaluación de una tanda en seco")
     ap.add_argument("--env", default="prod")
     ap.add_argument("--fotos", action="store_true")
+    ap.add_argument("--fotos-embebidas", action="store_true",
+                    help="como --fotos, pero las fotos van dentro de la página (base64)")
     a = ap.parse_args()
 
     datos = json.loads(Path(a.json).read_text(encoding="utf-8"))
     meta = datos.get("meta") or {}
     fichas = datos.get("fichas") or []
-    if a.fotos:
-        fichas_con_foto(fichas, a.env)
+    if a.fotos or a.fotos_embebidas:
+        fichas_con_foto(fichas, a.env, embebidas=a.fotos_embebidas)
+    con_fotos = any((f.get("imagen") or "").startswith("data:") for f in fichas)
 
     aprobadas = [f for f in fichas if f.get("status") == "processed"
                  and (f.get("validacion") or {}).get("aprobado") is not False]
@@ -372,12 +398,13 @@ def main() -> int:
   {aviso}
   <p class="val"><b>Validador:</b> {esc(motivo) if not ok else 'sin observaciones'}</p>
 </article>""")
+    NOTA_FOTOS = ("" if con_fotos else " Las miniaturas son las iniciales del producto: "
+                  "cassoni.com bloquea (Cloudflare) que sus fotos se muestren desde otro dominio.")
     E.append(f"""<section id="fichas" hidden><div class="grid">
   <div class="card"><h2>Las {len(fichas)} fichas</h2>
   <p>El H1 nuevo se escribe en WooCommerce <b>sin la marca</b>: la tienda agrega «by + marca» con el logo del
   fabricante. Lo resaltado en violeta son las palabras que el agente agrega al nombre original; en la descripción,
-  lo amarillo son las keywords objetivo. Las miniaturas son las iniciales del producto: cassoni.com bloquea
-  (Cloudflare) que sus fotos se muestren desde otro dominio.</p></div>
+  lo amarillo son las keywords objetivo.{NOTA_FOTOS}</p></div>
   {''.join(cuerpo)}
 </div></section>""")
 

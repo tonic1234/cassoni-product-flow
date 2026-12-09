@@ -80,3 +80,32 @@ def test_el_validador_y_los_costos_se_ven(tmp_path):
     assert "US$ 0.17" in html                    # 0,02 LLM + 0,15 DataForSEO
     assert "sin observaciones" in html
     assert "dry-run" in html                     # nunca se muestra como escritura
+
+
+def test_miniatura_embebida_es_un_jpeg_chico(monkeypatch):
+    """9-dic: en un artifact las fotos de cassoni.com no cargan; van dentro de la página."""
+    import base64
+    import importlib.util
+    import io
+
+    import requests
+    from PIL import Image
+
+    spec = importlib.util.spec_from_file_location(
+        "landing_evaluacion", RAIZ / "tools" / "landing_evaluacion.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    buf = io.BytesIO()
+    Image.new("RGB", (1600, 1200), (120, 42, 194)).save(buf, "PNG")
+
+    class _R:
+        content = buf.getvalue()
+
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(requests, "get", lambda url, timeout=30: _R())
+    uri = mod.miniatura_embebida("https://cassoni.com/wp-content/uploads/x.png")
+    assert uri.startswith("data:image/jpeg;base64,")
+    im = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1])))
+    assert max(im.size) == mod.ANCHO_MINIATURA
