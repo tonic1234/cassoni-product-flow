@@ -9,12 +9,12 @@
   "relleno": "marca_modelo (< 1)",
   "costos": {
    "dfs_usd": 10.01496,
-   "usd": 1.24475363,
-   "tokens_in": 738394,
-   "tokens_out": 968571,
-   "cache_hit": 472960,
-   "llamadas": 265,
-   "cache_miss": 265434,
+   "usd": 1.29370053,
+   "tokens_in": 772878,
+   "tokens_out": 1006917,
+   "cache_hit": 498176,
+   "llamadas": 279,
+   "cache_miss": 274702,
    "dfs_por_tipo": {
     "volumen": {
      "pedidos": 115,
@@ -26,7 +26,7 @@
     }
    }
   },
-  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código)"
+  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic)"
  },
  "fichas": [
   {
@@ -735,36 +735,14 @@
   },
   {
    "url": "https://cassoni.com/product/cas-we-we-014-round-sectional-sofa-01/",
-   "status": "processed",
-   "reason": "dry_run (sin tocar WooCommerce)",
+   "status": "rejected",
+   "reason": "revisar a mano: el nombre «we-014 sectional sofa» no tiene modelo (solo código de catálogo y tipo): el H1 quedaría genérico",
    "h1_original": "WE-014 Sectional Sofa",
-   "h1": "Sectional Round Sofa by WAYNE Enterprises",
-   "descripcion": "<p>The Sectional is a round Italian sofa by Wayne Enterprises, with an armless, U-shaped seat and lacquered parts set against the upholstery. Made in Italy.</p>\n<h2>ROUND, U-SHAPED SEAT</h2>\n<p>At Ø283 1/2\" and 29 1/8\" high, the seat follows a full circle with no armrests: luxury living room furniture for one large, open space. Measure the diameter before you order.</p>\n<h2>FABRIC OR LEATHER</h2>\n<p>Choose a fabric or a leather cover. A coffee table to complete the arrangement is available separately; browse more <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "h1": null,
+   "descripcion": null,
    "descripcion_original": "<p>The luxurious WE-014 Italian Sectional by Wayne Enterprises embodies the classic sophistication of Bruce Wayne. Crafted with premium Italian leather covering the seat and backrests, this piece radiates opulence. Its elegant cover comes complemented by sleek lacquered parts, enhancing its refined charm, making it an enduring addition to any interior. A must-have for true Batman fans, this eye-catching sectional is perfect for upscale living rooms and high-end design projects. An ideal coffee table is available to complete this rich piece of furniture. Manufactured in Italy.<br />\nOFFICIAL BATMAN™<br />\nOFFICIAL DC™ COMICS</p>\n",
-   "keywords": [
-    "italian sofa",
-    "luxury living room furniture"
-   ],
-   "keywords_detalle": [
-    {
-     "keyword": "italian sofa",
-     "origen": "generica",
-     "volumen": 1900,
-     "por_que": "el tipo de producto (1900/mes)",
-     "volume": 1900,
-     "impressions": null
-    },
-    {
-     "keyword": "luxury living room furniture",
-     "origen": "gsc",
-     "impresiones": 4,
-     "posicion": 1.5,
-     "volumen": 1300,
-     "por_que": "ya aparece en Google (4 impresiones; para llegar al mínimo de 3)",
-     "volume": 1300,
-     "impressions": 4
-    }
-   ],
+   "keywords": [],
+   "keywords_detalle": [],
    "seleccion": "elegidas: italian sofa (generica, vol 1900), luxury living room furniture (gsc, vol 1300) | descartadas: couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); u-shaped sofa (no cumple las reglas del SEO); round sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO); leather and fabric sofa (no cumple las reglas del SEO); fabric and leather sofa (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
@@ -777,7 +755,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 37.3,
+   "segundos": 53.1,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5251,16 +5229,15 @@
   },
   {
    "url": "https://cassoni.com/product/cas-swa-match_sofa_back_console-01/",
-   "status": "processed",
-   "reason": "dry_run (sin tocar WooCommerce)",
+   "status": "rejected",
+   "reason": "rechazada por el validador: Uso inventado: 'At 12 5/8\" D, this back sofa console leaves a hallway or entry clear' — la ficha solo dice que es una consola de sofá/respaldo 'perfect to fit to any living room project'; no menciona recibidor, pasillo ni que deje paso libre. Es un uso que no sale de la descripción ni de los atributos (y de hecho la ficha la ubica en living room).",
    "h1_original": "Match Sofa-Back/Console",
-   "h1": "Match Sofa-Back/Console Canaletto Walnut Console by Swan Italia",
-   "descripcion": "<p>The Match is a sofa back console table by Francesco Lucchese for Swan Italia, with a Canaletto walnut frame. It extends the Host collection or stands alone. Made in Italy.</p>\n<h2>DEPTH AND WIDTHS</h2>\n<p>At 12 5/8\" deep, this back sofa console fits behind a sofa or in a hallway without eating the walkway. Three widths: 59\", 68 7/8\" and 78 3/4\", all 21 5/8\" high.</p>\n<h2>WALNUT AND TRAYS</h2>\n<p>The Canaletto walnut frame has shelves; trays are optional accessories. This Swan console table also works in a foyer. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">console tables</a>.</p>",
+   "h1": "Match Sofa-Back/Console by Swan Italia",
+   "descripcion": "<p>The Match is a sofa back console table by Francesco Lucchese for Swan Italia, with a frame in Canaletto walnut. It extends the Host collection or stands alone. Made in Italy.</p>\n<h2>CANALETTO WALNUT FRAME</h2>\n<p>The frame is in Canaletto walnut. It has shelves, and trays can be added as accessories.</p>\n<h2>DEPTH AND LENGTH</h2>\n<p>At 12 5/8\" D, this back sofa console leaves a hallway or entry clear. It comes in three widths — 59\", 68 7/8\" or 78 3/4\" W, all 21 5/8\" H — so measure your wall before you choose. See more <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">console tables</a> in the category.</p>",
    "descripcion_original": "<p>The high-end Italian designer Match sofa and back console is specifically designed to extend the Host collection, but is also perfect as a stand-alone. It is an elegant and luxury sofa and back console with a frame in Canaletto walnut. It can be accessorized with useful trays. An Italian furniture collection of exclusive pieces, perfect to fit to any living room project.<br />\nMade in Italy.</p>\n",
    "keywords": [
     "sofa back console table",
-    "back sofa console",
-    "swan console table"
+    "back sofa console"
    ],
    "keywords_detalle": [
     {
@@ -5282,57 +5259,40 @@
      "por_que": "ya aparece en Google (7 impresiones)",
      "volume": 10,
      "impressions": 7
-    },
-    {
-     "keyword": "swan console table",
-     "origen": "gsc",
-     "impresiones": 3,
-     "posicion": 10.7,
-     "volumen": 70,
-     "por_que": "ya aparece en Google (3 impresiones)"
     }
    ],
    "seleccion": "elegidas: sofa back console table (gsc, vol 140), back sofa console (gsc, vol 10), back sofa stand (gsc, vol 10) | descartadas: sofa back console (ya lo dice el H1 o es solo el modelo); sofa back side table (la ficha no dice 'side'); console for sofa back (orden invertido (tipo antes del modelo): no entra natural); back console (ya lo dice el H1 o es solo el modelo); swan console table (ya hay dos de Search Console); sofa back stand (ya hay dos de Search Console); swan couch (pocas impresiones); console (no cumple las reglas del SEO)",
    "validacion": {
-    "aprobado": true,
-    "issues": [],
-    "razon": "Todos los datos (diseñador Francesco Lucchese, estructura de nogal Canaletto, estantes, bandejas opcionales, Made in Italy, profundidad 12 5/8\" y las tres anchos con 21 5/8\" de alto) provienen de la ficha; el H1 identifica el producto por material y tipología, y las keywords se integran con sentido propio sin frases de relleno.",
-    "reservas_usadas": [
-     "swan console table"
+    "aprobado": false,
+    "issues": [
+     "Uso inventado: 'At 12 5/8\" D, this back sofa console leaves a hallway or entry clear' — la ficha solo dice que es una consola de sofá/respaldo 'perfect to fit to any living room project'; no menciona recibidor, pasillo ni que deje paso libre. Es un uso que no sale de la descripción ni de los atributos (y de hecho la ficha la ubica en living room)."
     ],
-    "omitidas": [],
+    "razon": "Todos los datos técnicos (Canaletto walnut, shelves, trays, Made in Italy, medidas y tres anchos) coinciden con la ficha, pero se atribuye un uso (hallway/entry) que la ficha no respalda.",
+    "omitidas": [
+     {
+      "keyword": "back sofa stand",
+      "motivo": "La ficha dice que la pieza funciona \"stand-alone\" (suelta, no adosada a un sofá); usar \"back sofa stand\" cambia ese sentido y solo existiría para meter la keyword."
+     }
+    ],
     "mismo_nombre": [],
     "tipo": "console",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/consoles/",
     "h1_respaldo_usado": false
    },
-   "intentos": 5,
-   "segundos": 163.5,
+   "intentos": 3,
+   "segundos": 103.5,
    "dfs_sin_presupuesto": false
   },
   {
    "url": "https://cassoni.com/product/cas-we-we-188-console-01/",
-   "status": "processed",
-   "reason": "dry_run (sin tocar WooCommerce)",
+   "status": "rejected",
+   "reason": "revisar a mano: el nombre «we-188 console» no tiene modelo (solo código de catálogo y tipo): el H1 quedaría genérico",
    "h1_original": "WE-188 Console",
-   "h1": "Console by WAYNE Enterprises",
-   "descripcion": "<p>The we188 console by WAYNE Enterprises has a high-end marble top and a lacquered base and undertop. Made in Italy.</p>\n<h2>MARBLE AND LACQUER</h2>\n<ul>\n<li>High-end marble top.</li>\n<li>Lacquered base and undertop.</li>\n<li>Official Batman™ and DC™ Comics piece.</li>\n</ul>\n<h2>WIDTH AND DEPTH</h2>\n<p>At 70 7/8\" W x 17 3/4\" D x 31 1/2\" H, the shallow depth suits a foyer or hallway, but the long top needs a wall to match. Compare it with other <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">consoles</a> if you need a different size.</p>",
+   "h1": null,
+   "descripcion": null,
    "descripcion_original": "<p>The prominent Wayne Enterprises console comes with the top in high end marble and base &amp; undertop lacquered. Made in Italy.<br />\nOFFICIAL BATMAN™<br />\nOFFICIAL DC™ COMICS</p>\n",
-   "keywords": [
-    "we188"
-   ],
-   "keywords_detalle": [
-    {
-     "keyword": "we188",
-     "origen": "gsc",
-     "impresiones": 34,
-     "posicion": 12.1,
-     "volumen": 10,
-     "por_que": "ya aparece en Google (34 impresiones)",
-     "volume": 10,
-     "impressions": 34
-    }
-   ],
+   "keywords": [],
+   "keywords_detalle": [],
    "seleccion": "elegidas: we188 (gsc, vol 10) | descartadas: batman gotham table (pocas impresiones); console (no cumple las reglas del SEO); wood console (no cumple las reglas del SEO); marble console (no cumple las reglas del SEO); lacquered console (no cumple las reglas del SEO); contemporary console (no cumple las reglas del SEO); italian console (no cumple las reglas del SEO); marble and wood console (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
@@ -5345,7 +5305,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 35.1,
+   "segundos": 22.5,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5631,16 +5591,18 @@
   },
   {
    "url": "https://cassoni.com/product/cas-pen-mami-floor-to-ceiling-lamp-01/",
-   "status": "rejected",
-   "reason": "rechazada por el validador: El H1 dice 'Mami Floor to Glass Ceiling Lamp by Penta': el nombre real del producto es 'Mami Floor to Ceiling Lamp' y se le insertó 'Glass' en medio, dejando una denominación incoherente ('Floor to Glass Ceiling') que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado).; Aunque es menor, la apertura de la descripción lo llama 'a glass ceiling lamp', cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica).",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Mami Floor to Ceiling Lamp",
-   "h1": "Mami Floor to Glass Ceiling Lamp by Penta",
-   "descripcion": "<p>Designed by Umberto Asnago, the Penta Mami is a glass ceiling lamp that extends from floor to ceiling, with a metal structure in matt black or brushed bronze and blown white glass shades. Made in Italy.</p>\n<h2>THE LIGHT</h2>\n<ul>\n<li>Light source: 6x6W or 8x6W.</li>\n<li>Color temperature: 2700K or 3000K.</li>\n</ul>\n<h2>CHOOSING THE HEIGHT</h2>\n<p>This Penta Mami floor lamp comes in three sizes, extra small to large, extending from 86 5/8\"min-98 3/8\"maxH up to 106 1/4\"min-118 1/8\"maxH. Check your ceiling height before ordering, because the range has to cover it. This Penta lamp is Ø12 5/8\" across, and the deepest version is 23 5/8\" deep. For other rooms, browse our <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
+   "h1": "Mami Floor to Ceiling Lamp by Penta",
+   "descripcion": "<p>The Penta Mami floor lamp is an extendable floor-to-ceiling design by Umberto Asnago for Penta. This ceiling lamp has a metal structure in matt black or brushed bronze and blown white glass shades. Made in Italy.</p><h2>THE LIGHT</h2><p>The ceiling light source is 6x6W or 8x6W, in 2700K or 3000K.</p><h2>SIZES AND HEIGHT</h2><p>The Penta lamp comes in extra small, small and large. Choose by ceiling height: the versions extend from 86 5/8\" to 118 1/8\" high, with 19 5/8\" or 23 5/8\" depth. For other <a href='https://cassoni.com/product-category/lighting/floor-lamps/'>floor lamps</a>, browse the category.</p>",
    "descripcion_original": "<p>This high-end Mamì extendable floor to ceiling lamp belongs to the luxury Italian Mamì lighting Collection. Matching the rest elements of this elegant collection, it comes with a metal structure in the finishes: matt black or brushed bronze and the refined shades are also in blown white glass. Available in three sizes: extra small, small and large, this Contemporary Italian lamp, with a retro touch, is ideal for sophisticated Interior Design projects. Made in Italy.</p>\n",
    "keywords": [
     "penta mami",
     "penta mami floor lamp",
-    "penta lamp"
+    "penta lamp",
+    "ceiling light",
+    "ceiling lamp"
    ],
    "keywords_detalle": [
     {
@@ -5670,24 +5632,37 @@
      "por_que": "marca + tipo (10/mes)",
      "volume": 10,
      "impressions": null
+    },
+    {
+     "keyword": "ceiling light",
+     "origen": "generica",
+     "volumen": 60500,
+     "por_que": "el tipo de producto (60500/mes)",
+     "volume": 60500,
+     "impressions": null
+    },
+    {
+     "keyword": "ceiling lamp",
+     "origen": "generica",
+     "volumen": 5400,
+     "por_que": "el tipo de producto (5400/mes)",
+     "volume": 5400,
+     "impressions": null
     }
    ],
-   "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10) | descartadas: mami penta (ya hay dos de Search Console); floor to ceiling lamp (ya hay dos de Search Console); mami light (ya hay dos de Search Console); ceiling light (no cumple las reglas del SEO); glass lamp (no cumple las reglas del SEO); ceiling lamp (no cumple las reglas del SEO); contemporary ceiling lamp (no cumple las reglas del SEO); bronze lamp (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10), ceiling light (generica, vol 60500), ceiling lamp (generica, vol 5400) | descartadas: mami penta (ya hay dos de Search Console); floor to ceiling lamp (ya lo dice el H1 o es solo el modelo); mami light (ya hay dos de Search Console); glass lamp (no cumple las reglas del SEO); contemporary ceiling lamp (no cumple las reglas del SEO); bronze lamp (no cumple las reglas del SEO); contemporary lamp (no cumple las reglas del SEO); glass ceiling lamp (no cumple las reglas del SEO)",
    "validacion": {
-    "aprobado": false,
-    "issues": [
-     "El H1 dice 'Mami Floor to Glass Ceiling Lamp by Penta': el nombre real del producto es 'Mami Floor to Ceiling Lamp' y se le insertó 'Glass' en medio, dejando una denominación incoherente ('Floor to Glass Ceiling') que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado).",
-     "Aunque es menor, la apertura de la descripción lo llama 'a glass ceiling lamp', cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica)."
-    ],
-    "razon": "Datos de luz, medidas, tamaños, acabados, diseñador y Made in Italy son correctos, pero el H1 está deformado ('Floor to Glass Ceiling Lamp'), lo que impide identificar bien el producto.",
+    "aprobado": true,
+    "issues": [],
+    "razon": "La descripción usa solo datos de la ficha (diseñador Umberto Asnago, estructura metálica en negro mate o bronce cepillado, pantallas de vidrio soplado blanco, Made in Italy, tres tamaños y fuentes 6x6W/8x6W en 2700K/3000K) y los rangos de altura y profundidad coinciden con las medidas. El H1 identifica el producto y las keywords aparecen de forma natural, sin contradicciones ni relleno relevante.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "ceiling lamp",
     "url_categoria": "https://cassoni.com/product-category/lighting/floor-lamps/",
     "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 104.8,
+   "intentos": 1,
+   "segundos": 53.9,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5825,15 +5800,25 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Totem TV Stand",
-   "h1": "Totem TV Wood Stand by Pacini & Cappellini",
-   "descripcion": "<p>Designed by Fabio Rebosio for Pacini & Cappellini, this tv totem is a wooden column on a fixed or 360° swivel base. Made in Italy.</p><h2>PANEL AND SHELF</h2><p>The italian stand is ready for universal TV holders and takes a tempered clear glass shelf, 3/8\" thick. An optional cable hole hides cords; the plexiglas panel comes in white or black.</p><h2>BASE AND WIDTHS</h2><p>This wood stand comes in 31 1/2\" W or 59\" W, both 19 5/8\" D x 57 7/8\" H. The base is covered in polished super-mirror finish: pick fixed or swivel. For a high end tv stand in a living room or bedroom, see our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
+   "h1": "Totem TV Stand by Pacini & Cappellini",
+   "descripcion": "<p>This tv totem stand by Pacini &amp; Cappellini is a wooden column with a panel for a universal TV holder, on a polished super-mirror base. Fabio Rebosio designed it. Made in Italy.</p><h2>PANEL AND SHELF</h2><p>The panel is veneered wood or fiberboard, with a tempered clear glass shelf 3/8\" thick and an optional cable hole.</p><h2>BASE AND WIDTHS</h2><ul><li>Fixed base or 360° swivel; the swivel turns the tv totem toward the sofa or the bed.</li><li>Standard version, or with a white or black plexiglas panel.</li></ul><p>This italian stand comes in two widths, 31 1/2\" and 59\", both 19 5/8\" deep. Measure your wall before you choose among our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
    "descripcion_original": "<p>The Italian Totem TV stand comes with a refined wooden column placed on a fixed or 360° swivel base covered with polished super-mirror finish. The column tv panel is made in veneered wood or in fiberboard, ready for universal TV holders. Shelf in tempered clear glass (3/8” thick). Available in the standard version and in the version with white or black plexiglas panel. Ideal for sophisticated living rooms or bedrooms. Made in Italy.</p>\n",
    "keywords": [
+    "tv totem stand",
     "tv totem",
-    "italian stand",
-    "high end tv stand"
+    "italian stand"
    ],
    "keywords_detalle": [
+    {
+     "keyword": "tv totem stand",
+     "origen": "gsc",
+     "impresiones": 29,
+     "posicion": 1.6,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (29 impresiones)",
+     "volume": 10,
+     "impressions": 29
+    },
     {
      "keyword": "tv totem",
      "origen": "gsc",
@@ -5851,32 +5836,21 @@
      "por_que": "el tipo de producto (1900/mes)",
      "volume": 1900,
      "impressions": null
-    },
-    {
-     "keyword": "high end tv stand",
-     "origen": "gsc",
-     "impresiones": 2,
-     "posicion": 27,
-     "volumen": 170,
-     "por_que": "ya aparece en Google (2 impresiones)"
     }
    ],
-   "seleccion": "elegidas: tv totem stand (gsc, vol 10), tv totem (gsc, vol 30), italian stand (generica, vol 1900) | descartadas: totem tv stand (es el nombre tal cual (queda de reserva para el mínimo)); totem tv (es el nombre recortado); high end tv stand (ya hay dos de Search Console); tv totem vertical (la ficha no dice 'vertical'); stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); glass stand (no cumple las reglas del SEO); swivel stand (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: tv totem stand (gsc, vol 10), tv totem (gsc, vol 30), italian stand (generica, vol 1900) | descartadas: totem tv stand (ya lo dice el H1 o es solo el modelo); totem tv (es el nombre recortado); high end tv stand (ya hay dos de Search Console); tv totem vertical (la ficha no dice 'vertical'); stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); glass stand (no cumple las reglas del SEO); swivel stand (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador Fabio Rebosio, columna de madera, base fija o giratoria 360° con acabado super-mirror, repisa de vidrio templado de 3/8\", panel de plexiglás blanco o negro, opción de agujero para cables, medidas 31 1/2\" o 59\" W, Made in Italy, uso en living o dormitorio) coinciden con la ficha. El H1 identifica el producto por material y tipología, y las keywords (tv totem, italian stand, high end tv stand) están integradas con sentido.",
-    "reservas_usadas": [
-     "high end tv stand"
-    ],
+    "razon": "Todos los datos (diseñador Fabio Rebosio, columna de madera, panel en madera chapeada o fiberboard, estante de vidrio templado 3/8\", base fija o giratoria 360°, paneles de plexiglás blanco o negro, agujero para cables, medidas 31 1/2\" y 59\" de ancho x 19 5/8\" de fondo, Made in Italy) están respaldados por la ficha. No hay contradicciones ni datos inventados; las keywords se insertan en oraciones informativas y el tono es descriptivo, sin relleno repetido.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "stand",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
     "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 182.1,
+   "intentos": 1,
+   "segundos": 34.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5884,26 +5858,16 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Prisma TV Mirror",
-   "h1": "Prisma TV Glass Wall Mirror by Reflex",
-   "descripcion": "<p>The Prisma TV is a tv mirror by Reflex: a Supersilver glass mirror 1/8\" thick with a 45º bevel that conceals the television behind it. Made in Italy.</p>\n<h2>SCREEN AND LIGHTING</h2>\n<p>The Prisma mirror takes an LED TV up to 2 3/4\" thick, with the screen at the bottom or in the middle. LED lighting between mirror and frame is optional, and so are USB-HDMI ports.</p>\n<h2>SIZES AND FINISHES</h2>\n<p>Three sizes, up to 88 5/8\" W x 88 5/8\" H; the glass frame comes in several finishes. All are 4 3/4\" deep and wall-mounted, so measure first. This Reflex mirror hangs above one of our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
+   "h1": "Prisma TV Mirror by Reflex",
+   "descripcion": "<p>The Prisma mirror is a wall mirror by Reflex that conceals an LED TV behind Supersilver glass, 1/8\" thick with a 45º bevel. Made in Italy.</p>\n<h2>WHERE THE SCREEN SITS</h2>\n<p>Two versions: TV screen at the bottom or in the middle. This Reflex mirror fits LED TVs up to 2 3/4\" thick, worth checking when comparing designer TV mirrors.</p>\n<h2>GLASS AND OPTIONS</h2>\n<ul>\n<li>Glass frame, in glass or mirror on mirror.</li>\n<li>Optional LED lighting between mirror and frame.</li>\n<li>Optional USB-HDMI connections on the frame.</li>\n</ul>\n<p>Hang it above a sideboard: the low version measures 78 3/4\" W x 47 1/4\" H. See our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
    "descripcion_original": "<p>High-end Prisma TV Mirror (TV container) in Supersilver glass, 1/8” thick with 45º bevel. The frame of this spectacular Italian furniture piece is in glass, available in various elegant finishes. This exclusive TV mirror is for LED TV with 2”3/4 maximum thickness. Optional LED lighting between the mirror and the frame and optional USB-HDMI connections on the frame. A Contemporary designer TV mirror, the perfect solution for sophisticated Interior Design projects. Made in Italy.</p>\n",
    "keywords": [
-    "tv mirror",
     "prisma mirror",
+    "designer tv mirrors",
     "reflex mirror",
-    "glass mirror"
+    "wall mirror"
    ],
    "keywords_detalle": [
-    {
-     "keyword": "tv mirror",
-     "origen": "gsc",
-     "impresiones": 4,
-     "posicion": 10,
-     "volumen": 9900,
-     "por_que": "ya aparece en Google (4 impresiones)",
-     "volume": 9900,
-     "impressions": 4
-    },
     {
      "keyword": "prisma mirror",
      "origen": "gsc",
@@ -5915,6 +5879,16 @@
      "impressions": 3
     },
     {
+     "keyword": "designer tv mirrors",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 1,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (2 impresiones)",
+     "volume": 10,
+     "impressions": 2
+    },
+    {
      "keyword": "reflex mirror",
      "origen": "generica",
      "volumen": 90,
@@ -5923,18 +5897,19 @@
      "impressions": null
     },
     {
-     "keyword": "glass mirror",
+     "keyword": "wall mirror",
      "origen": "generica",
-     "volumen": 2400,
-     "volume": 2400,
-     "por_que": "el material del H1 con el tipo"
+     "volumen": 33100,
+     "por_que": "el tipo de producto (33100/mes)",
+     "volume": 33100,
+     "impressions": null
     }
    ],
-   "seleccion": "elegidas: tv mirror (gsc, vol 9900), prisma mirror (gsc, vol 10), reflex mirror (generica, vol 90) | descartadas: designer tv mirrors (ya hay dos de Search Console); tv mirror frame (ya hay dos de Search Console); reflex mirror (ya hay dos de Search Console); mirror reflex (ya hay dos de Search Console); prismatv (pocas impresiones); wall mirror (no cumple las reglas del SEO); mirror mirror wall mirror (no cumple las reglas del SEO); glass mirror (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: prisma mirror (gsc, vol 10), designer tv mirrors (gsc, vol 10), reflex mirror (generica, vol 90), wall mirror (generica, vol 33100) | descartadas: tv mirror (ya lo dice el H1 o es solo el modelo); tv mirror frame (ya hay dos de Search Console); reflex mirror (ya hay dos de Search Console); mirror reflex (ya hay dos de Search Console); prismatv (pocas impresiones); mirror mirror wall mirror (no cumple las reglas del SEO); glass mirror (no cumple las reglas del SEO); contemporary wall mirror (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos coinciden con la ficha: Supersilver glass de 1/8\" con bisel de 45º, TV LED de hasta 2 3/4\" de grosor, versión de pantalla abajo o al centro, LED y puertos USB-HDMI opcionales, tres tamaños hasta 88 5/8\" W x 88 5/8\" H, 4 3/4\" de profundidad, montaje a pared, marco de vidrio en varios acabados y Made in Italy. El H1 identifica el producto por marca, material y tipología, y las tres keywords aparecen de forma natural sin oraciones de relleno.",
+    "razon": "Todos los datos de la descripción (Supersilver glass 1/8\" con bisel 45º, Made in Italy, versiones TV abajo/centro, TV LED hasta 2 3/4\", marco de vidrio o mirror on mirror, LED y USB-HDMI opcionales, medida 78 3/4\" W x 47 1/4\" H) coinciden con la ficha. El H1 identifica el producto y las keywords (prisma mirror, reflex mirror, wall mirror, designer tv mirrors) aparecen de forma natural, sin contradicciones ni tono de relleno.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "wall mirror",
@@ -5942,7 +5917,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 60.6,
+   "segundos": 49.1,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5950,8 +5925,8 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Cobra TV Stand",
-   "h1": "Cobra TV Wood Stand by Horm",
-   "descripcion": "<p>The Cobra is a wood stand by Mario Bellini for Horm, built from curved plywood polished entirely by hand. This Italian stand rolls on brake-fitted wheels. Made in Italy.</p><h2>CABLES AND TV MOUNTING</h2><p>Sockets on the shelf power your components, and a hidden inlet carries the video signal. The TV hanging kit is included; the television can weigh up to 77 pounds.</p><h2>WHEELS AND LIGHT</h2><p>The ambient LED under the base lights the floor. If you are comparing <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>, note the back cable strip is veneered in the same wood and closes with Velcro. At 35 3/8\" W x 26 3/4\" D, it takes little floor space.</p>",
+   "h1": "Cobra TV Stand by Horm",
+   "descripcion": "<p>Cobra is a TV stand by Mario Bellini for Horm, in curved plywood polished entirely by hand. This Italian stand rolls on brake-fitted casters, with LED light under the base.</p><h2>CABLES AND POWER</h2><ul><li>Multiple sockets and a power adapter for the components on the shelf, fed by a hidden cable inlet.</li><li>The back cable runs under a Velcro strip veneered in the same wood as the body.</li></ul><h2>WIDTH AND TV WEIGHT</h2><p>At 35 3/8\" W x 26 3/4\" D it fits a moderate wall. A TV hanging kit is included, for screens up to 77 pounds; compare the other <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a> if you need more width.</p>",
    "descripcion_original": "<p>Cobra is a dynamic TV stand, both from a visual and usage standpoint, built with a modern curved plywood polished entirely by hand and featuring brake-fitted wheels and mood lighting, which is projected on the floor. Equipped with multiple sockets to power the eventual audio-visual components to set on the shelf, it features a hidden and discreet cable inlet that connects them to the video signal. Cable on the back covered by a strip of Velcro, veneered in the same wood as the structure. Television hanging kit included, multiple power adapter and ambient LED light under the base. Television max weight 77 pounds. Made in Italy.</p>\n",
    "keywords": [
     "italian stand"
@@ -5970,7 +5945,7 @@
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (plywood curvado pulido a mano, ruedas con freno, tomas múltiples, entrada oculta de cable, tira de Velcro enchapada en la misma madera, kit de colgado incluido, 77 libras, medidas 35 3/8\" W x 26 3/4\" D, Made in Italy, diseñador Mario Bellini) provienen de la ficha. La keyword 'italian stand' se usa con sentido correcto y respaldado por 'Made in Italy'. El H1 identifica el producto por tipo y material. Sin contradicciones ni datos inventados.",
+    "razon": "Todos los datos (plywood curvado pulido a mano, ruedas con freno, LED bajo la base, enchufes y adaptador, entrada de cables oculta, tira de Velcro chapeada en la misma madera, kit de colgado, 77 libras, Made in Italy, medidas 35 3/8 W x 26 3/4 D) coinciden con la ficha. La keyword 'italian stand' aparece dentro de una oración con contenido real, no forzada.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "stand",
@@ -5978,7 +5953,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 31.1,
+   "segundos": 28.3,
    "dfs_sin_presupuesto": false
   }
  ]

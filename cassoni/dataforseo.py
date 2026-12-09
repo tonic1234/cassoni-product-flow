@@ -146,6 +146,10 @@ class DataForSEOFetcher:
         self.sin_saldo = ""                # motivo si la cuenta no puede operar
         self.sin_presupuesto = False
         self._saldo_ok: Optional[bool] = None
+        # 9-dic: en un lote, después de la precarga el volumen queda CERRADO: lo que no
+        # está en caché sale sin volumen, no se pide ficha por ficha (US$ 0,09 cada una)
+        self.volumen_cerrado = False
+        self.volumen_bloqueadas = 0
 
     def _anotar(self, tipo: str, costo: float) -> None:
         """Suma un pedido pago al total y a su tipo (volumen, sugerencias, ...)."""
@@ -241,6 +245,12 @@ class DataForSEOFetcher:
         por keyword, no por posición: la API no garantiza el orden."""
         location_code = location_code or self.cfg.dfs_location_code
         results: list[Optional[dict]] = [None] * len(keywords)
+        if self.volumen_cerrado:
+            with self._lock:
+                self.volumen_bloqueadas += len(keywords)
+            log.warning("DataForSEO: volumen cerrado tras la precarga; %d keywords siguen "
+                        "sin volumen (no se paga un pedido aparte)", len(keywords))
+            return results
         posiciones: dict[str, list[int]] = {}
         validas: list[str] = []
         for i, kw in enumerate(keywords):

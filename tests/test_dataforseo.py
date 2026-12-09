@@ -336,3 +336,12 @@ def test_keyword_que_la_api_rechaza_se_saca_y_se_repite_el_pedido(cfg):
     out = DataForSEOFetcher(cfg, _post=fake_post).search_volume(["sofa", "sofa #1", "table"])
     assert pedidos == [["sofa", "sofa #1", "table"], ["sofa", "table"]]
     assert out[0]["volume"] == 10 and out[1] is None and out[2]["volume"] == 10
+
+
+def test_volumen_cerrado_no_paga(cfg):
+    """9-dic: tras la precarga del lote no se pide volumen ficha por ficha."""
+    pedidos = []
+    f = DataForSEOFetcher(cfg, _post=lambda p: pedidos.append(p) or {})
+    f.volumen_cerrado = True
+    assert f.search_volume(["sofa", "table"]) == [None, None]
+    assert pedidos == [] and f.costo_usd == 0 and f.volumen_bloqueadas == 2

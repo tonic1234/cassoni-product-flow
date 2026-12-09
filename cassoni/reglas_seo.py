@@ -611,3 +611,94 @@ def elegir_keywords(candidatas: list[dict], *, nombre: str, marca: str, tipo: st
                     for c in candidatas if c["keyword"] not in elegidas_k
                     and c["keyword"] not in {d["keyword"] for d in descartadas}]
     return {"elegidas": elegidas, "descartadas": descartadas, "reservas": reservas_ok[:6]}
+
+
+# --- control del H1 terminado (9-dic, 100 fichas de Alex) -----------------------
+# Palabras que forman parte del tipo: si el material entra después de una de ellas,
+# parte el tipo en dos («Mami Floor to Glass Ceiling Lamp», «Totem TV Wood Stand»).
+_PARTE_DEL_TIPO = frozenset({
+    "tv", "floor", "wall", "ceiling", "coffee", "side", "dining", "bar", "counter",
+    "bedside", "night", "end", "writing", "suspension", "pendant", "sofa-back"})
+# palabras de tipo genéricas: un nombre que solo tiene estas (y un código) no tiene modelo
+_GENERICAS_DE_TIPO = frozenset({
+    "sofa", "sofas", "sectional", "sectionals", "couch", "chair", "chairs", "armchair",
+    "stool", "stools", "table", "tables", "console", "consoles", "desk", "desks", "bed",
+    "beds", "lamp", "lamps", "mirror", "mirrors", "sideboard", "cabinet", "bench", "pouf",
+    "ottoman", "bookcase", "shelf", "stand", "light", "chandelier", "sconce", "coffee",
+    "side", "dining", "bar", "counter", "floor", "wall", "suspension", "pendant", "tv"})
+_VACIAS = frozenset({"to", "and", "with", "for", "of", "the", "a", "in", "by", "&"})
+
+
+def nombre_limpio(nombre: str) -> str:
+    """El nombre de la tienda listo para un H1: sin entidades HTML, códigos de catálogo,
+    paréntesis ni lo que va después de ' - '. 'Air Table - Glass' → 'Air Table'."""
+    import html as _html
+    n = sin_codigos(_html.unescape(nombre or ""))
+    n = re.sub(r"\([^)]*\)", " ", n)
+    n = re.split(r"\s[-–—]\s", n)[0]
+    return re.sub(r"\s+", " ", n).strip(" -–—|")
+
+
+def h1_de_respaldo(nombre: str, marca: str) -> str:
+    """El nombre tal cual + marca: el H1 seguro cuando el armado falla el control."""
+    base = nombre_limpio(nombre)
+    return f"{base} by {marca}" if marca else base
+
+
+def problemas_del_nombre(nombre: str, marca: str, tipo: str) -> list[str]:
+    """Lo que impide armar un H1 sin una persona: caracteres rotos en la tienda o un
+    nombre que es solo código + tipo («WE-014 Sectional Sofa»). La ficha no se redacta
+    (no se gasta) y queda para revisar a mano."""
+    import html as _html
+    out = []
+    if "�" in _html.unescape(nombre or ""):
+        out.append("el nombre en la tienda tiene caracteres rotos (�): corregirlo en "
+                   "WooCommerce antes de redactar")
+    palabras = [w.lower() for w in re.split(r"[\s/]+", nombre_limpio(nombre)) if w]
+    del_tipo = _GENERICAS_DE_TIPO | {w.lower() for w in (tipo or "").split()}
+    if palabras and all(w in del_tipo or w in _VACIAS for w in palabras):
+        out.append(f"el nombre «{_plano(nombre)}» no tiene modelo (solo código de catálogo y "
+                   "tipo): el H1 quedaría genérico")
+    return out
+
+
+def revisar_h1(h1: str, nombre: str, marca: str) -> list[str]:
+    """Control en código del H1 terminado contra el nombre de la tienda (lo que el
+    validador dejó pasar el 9-dic): caracteres rotos, una palabra del tipo repetida
+    («Sofa-Back/Console ... Walnut Console») y un agregado que parte el tipo en dos
+    («Floor to Glass Ceiling Lamp»). Vacío si está bien."""
+    out = []
+    if "�" in (h1 or ""):
+        out.append("caracteres rotos (�)")
+    core = (h1 or "").strip()
+    if marca and core.lower().endswith(f" by {marca}".lower()):
+        core = core[: -len(f" by {marca}")]
+    tok = lambda s: [w for w in re.split(r"[\s/\-]+", s.lower()) if w]  # noqa: E731
+    cuenta_h1, cuenta_nom = {}, {}
+    for w in tok(core):
+        cuenta_h1[w] = cuenta_h1.get(w, 0) + 1
+    for w in tok(nombre_limpio(nombre)):
+        cuenta_nom[w] = cuenta_nom.get(w, 0) + 1
+    repetidas = sorted(w for w, n in cuenta_h1.items()
+                       if n > 1 and n > cuenta_nom.get(w, 0) and w not in _VACIAS and len(w) > 2)
+    if repetidas:
+        out.append("palabra repetida: " + ", ".join(repetidas))
+    orig = nombre_limpio(nombre).lower().split()
+    h = core.lower().split()
+    pos, i = [], 0
+    for w in orig:
+        try:
+            i = h.index(w, i)
+        except ValueError:
+            pos = []          # el redactor cambió una palabra (sinónimo del tipo): no se juzga
+            break
+        pos.append(i)
+        i += 1
+    for k in range(len(pos) - 1):
+        # «floor to ceiling»: el «to» es parte del tipo; en «coffee table to dining
+        # table» no (lo que se agrega describe la mesa que resulta)
+        parte = orig[k] in _PARTE_DEL_TIPO or (orig[k] == "to" and k and orig[k - 1] == "floor")
+        if pos[k + 1] != pos[k] + 1 and parte:
+            metido = " ".join(core.split()[pos[k] + 1: pos[k + 1]])
+            out.append(f"«{metido}» quedó dentro de «{orig[k]} {orig[k + 1]}»")
+    return out

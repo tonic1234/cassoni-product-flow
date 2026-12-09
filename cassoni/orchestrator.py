@@ -514,6 +514,13 @@ class Pipeline:
                          umbral=self.cfg.h1_umbral_nombre, opciones=opciones,
                          marca_ajena=ajena,
                          combinado=rasgo_combinado(desc_plana, mats, nucleo, vol))
+        from .reglas_seo import h1_de_respaldo, revisar_h1
+        probs_h1 = revisar_h1(r["h1"], ctx["nombre"], ctx["marca"])
+        if probs_h1:
+            # 9-dic: el armado partió el tipo o repitió una palabra: el nombre tal cual
+            r = {**r, "h1": h1_de_respaldo(ctx["nombre"], ctx["marca"]), "rasgo": "", "fijo": True,
+                 "regla": r["regla"] + "; armado descartado (" + "; ".join(probs_h1)
+                 + "): nombre tal cual"}
         ctx["h1_regla"] = r["regla"]
         # H1 fijo: el nombre solo, sin tipo o la opción más buscada. Con rasgo libre: el
         # redactor elige entre los rasgos con su volumen el que tienen TODAS las versiones
@@ -702,6 +709,13 @@ class Pipeline:
             return self._cerrar(row_id, url, "failed", f"GSC: {exc}")
         nombre, desc_orig, categorias = ctx["nombre"], ctx["desc_orig"], ctx["categorias"]
         marca, atributos, h1, h1_aviso = ctx["marca"], ctx["atributos"], ctx["h1"], ctx["h1_aviso"]
+        if self.cfg.modo_keywords == "reglas":
+            # 9-dic: un nombre sin modelo o con caracteres rotos no se redacta (no se gasta)
+            from .reglas_seo import problemas_del_nombre
+            probs = problemas_del_nombre(nombre, marca, ctx.get("tipo", ""))
+            if probs:
+                return self._cerrar(row_id, url, "rejected", "revisar a mano: " + "; ".join(probs),
+                                    original_h1=nombre, original_description=desc_orig)
         kw_rows, elegir, sel = ctx["kw_rows"], ctx["elegir"], ctx["sel"]
 
         # 4) si faltan: el mismo producto en competidores mejor posicionados
@@ -753,6 +767,13 @@ class Pipeline:
             objetivos = val["objetivos"]
             if val.get("reservas_usadas"):
                 vres = dict(vres, reservas_usadas=val["reservas_usadas"])
+            if self.cfg.modo_keywords == "reglas":
+                # 9-dic: el mismo control sobre el H1 que eligió el redactor
+                from .reglas_seo import h1_de_respaldo, revisar_h1
+                probs_h1 = revisar_h1(h1, nombre, marca)
+                if probs_h1:
+                    h1 = h1_de_respaldo(nombre, marca)
+                    vres = dict(vres, h1_corregido="; ".join(probs_h1))
             vres = dict(vres, omitidas=edited.get("omitidas") or [], mismo_nombre=ficha["mismo_nombre"], tipo=ficha["tipo"],
                         url_categoria=ficha["url_categoria"],
                         h1_respaldo_usado=bool(edited.get("h1_respaldo_usado")))

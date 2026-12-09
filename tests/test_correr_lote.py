@@ -34,3 +34,10 @@ def test_los_hilos_comparten_dataforseo_y_su_tope():
     sin = NS(volumenes=None, competidores=None)
     correr_lote._compartir_dataforseo(sin, otro)      # sin DataForSEO no toca nada
     assert otro.volumenes.fetcher is f_base
+
+
+def test_tope_de_la_corrida():
+    assert correr_lote.tope_de_la_corrida(100, None, 3.0) == 2.2
+    assert correr_lote.tope_de_la_corrida(340, None, 3.0) == 3.0     # nunca más que el general
+    assert correr_lote.tope_de_la_corrida(340, None, 0) == 7.0
+    assert correr_lote.tope_de_la_corrida(30, 0.5, 3.0) == 0.5

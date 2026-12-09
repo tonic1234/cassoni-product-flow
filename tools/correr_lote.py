@@ -42,6 +42,30 @@ def procesar(pipe, u: str) -> dict:
         "dfs_sin_presupuesto": bool(getattr(pipe, "dfs_sin_presupuesto", False))}
 
 
+TOPE_BASE_USD = 0.20       # la precarga: 1-2 pedidos de volumen
+TOPE_POR_FICHA_USD = 0.02  # una consulta «marca modelo» (US$ 0,012) con margen
+
+
+def tope_de_la_corrida(fichas: int, pedido: float | None, presupuesto: float) -> float:
+    """Tope de DataForSEO del lote: el pedido explícito o US$ 0,20 + 0,02 por ficha, y
+    nunca más que el presupuesto general (0 = sin presupuesto general)."""
+    tope = pedido if pedido is not None else TOPE_BASE_USD + TOPE_POR_FICHA_USD * fichas
+    if presupuesto:
+        tope = min(tope, presupuesto)
+    return round(tope, 2)
+
+
+def _frenar_dataforseo(pipe, fichas: int, pedido: float | None):
+    """9-dic (70 fichas costaron US$ 9,90): el tope de la corrida se calcula por la
+    cantidad de fichas y se aplica a la conexión que comparten todos los hilos."""
+    fetcher = getattr(getattr(pipe, "volumenes", None), "fetcher", None)
+    if fetcher is None:
+        return None
+    fetcher.cfg.dfs_presupuesto_usd = tope_de_la_corrida(
+        fichas, pedido, float(getattr(fetcher.cfg, "dfs_presupuesto_usd", 0) or 0))
+    return fetcher
+
+
 def _compartir_dataforseo(base, otro) -> None:
     """Los hilos usan la MISMA conexión a DataForSEO que el pipeline base: el tope de
     gasto (CASSONI_DFS_PRESUPUESTO_USD) es de la corrida, no de cada hilo (9-dic: con
@@ -77,6 +101,9 @@ def main() -> int:
     ap.add_argument("--urls", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--env", default="prod")
+    ap.add_argument("--dfs-tope", type=float, default=None,
+                    help="tope de DataForSEO de la corrida en US$ (por defecto US$ 0,20 + "
+                         "US$ 0,02 por ficha, y nunca más que CASSONI_DFS_PRESUPUESTO_USD)")
     ap.add_argument("--paralelo", type=int, default=0,
                     help="fichas a la vez (por defecto CASSONI_LOTE_PARALELO, 1)")
     a = ap.parse_args()
@@ -98,7 +125,12 @@ def main() -> int:
                             text=True).stdout.strip()
     sucio = bool(subprocess.run(["git", "status", "--porcelain", "cassoni"],
                                 capture_output=True, text=True).stdout.strip())
+    fetcher = _frenar_dataforseo(pipe, len(urls), a.dfs_tope)
     pipe.precargar(urls)          # volumen en un pedido por cada 1.000 keywords, para todo el lote
+    if fetcher is not None:
+        fetcher.volumen_cerrado = True
+        print(f"DataForSEO: precarga US$ {fetcher.costo_usd:.2f}; volumen cerrado para el resto "
+              f"de la corrida (tope US$ {fetcher.cfg.dfs_presupuesto_usd:.2f})", flush=True)
     pipes = [pipe]
     if paralelo > 1:
         # un pipeline por hilo (cada uno con su conexión a la base); el volumen ya quedó
@@ -151,6 +183,9 @@ def main() -> int:
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print("guardado en", a.out)
     print("DataForSEO por tipo:", json.dumps(costos.get("dfs_por_tipo", {}), ensure_ascii=False))
+    if fetcher is not None and fetcher.volumen_bloqueadas:
+        print(f"DataForSEO: {fetcher.volumen_bloqueadas} keywords quedaron sin volumen por el "
+              "cierre tras la precarga (no se pagaron)")
     return 0
 
 
