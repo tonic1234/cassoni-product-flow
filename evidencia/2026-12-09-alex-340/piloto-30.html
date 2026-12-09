@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Piloto: 30 fichas prioritarias de Alex, en seco</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soma">
+<meta property="og:title" content="Piloto: 30 fichas prioritarias de Alex, en seco">
+<meta property="og:description" content="30 fichas reales de cassoni.com procesadas en seco: H1, keywords y descripción, con el veredicto del validador.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --violet:#782AC2; --violet-600:#8E3FE0; --violet-300:#C99BFF; --violet-50:#F3E9FF;
+  --paper:#FAF9F7; --surface:#FFFFFF; --ink:#16121D; --muted:#5B5568; --line:#E6E2EC;
+  --ok:#1E6B47; --ok-bg:#E2F3E9; --bad:#9B2C1E; --bad-bg:#FBE7E2; --warn:#7A5300; --warn-bg:#FBF0D6;
+  --f-sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.6}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{padding:26px 0 0}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand img{height:26px;width:auto}
+.brand .sep{width:1px;height:20px;background:var(--line)}
+.brand .ctx{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero{padding:26px 0 18px;display:grid;gap:12px;max-width:74ch}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0;color:var(--muted);font-size:1.02rem}
+.tag{display:inline-flex;align-items:center;gap:7px;background:var(--violet-50);color:var(--violet);
+  border:1px solid #E2D2F7;border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:700;letter-spacing:.04em}
+.tabs{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:8px}
+.tabs .inner{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs .inner::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);
+  font:600 .88rem/1 var(--f-sans);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink);background:#F1EDF7}
+.tabs button[aria-selected="true"]{background:var(--violet);color:#fff}
+main{padding:26px 0 90px}
+section[hidden]{display:none}
+.grid{display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--surface);padding:16px 18px;display:grid;gap:3px}
+.kpi b{font-family:var(--f-mono);font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.kpi.acento{background:var(--violet-50)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h2{font-size:1.12rem;margin:0 0 10px;letter-spacing:-.01em}
+.card p{margin:0 0 10px;max-width:74ch}
+.card p:last-child{margin-bottom:0}
+ul.limpia{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;max-width:78ch}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid}
+.ficha .cab{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;padding:16px 18px 0}
+.foto-caja{position:relative;width:104px;height:104px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,#F3E9FF,#E4D5F9);border:1px solid var(--line);display:grid;place-items:center}
+.foto-caja .inicial{font-weight:800;font-size:1.35rem;letter-spacing:.02em;color:#5B2E8F}
+.foto-caja img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#F1EDF7}
+.ficha h3{margin:0 0 4px;font-size:1.04rem;line-height:1.3}
+.meta-linea{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;letter-spacing:.02em}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.gris{background:#F1EDF7;color:var(--muted)}
+.h1{display:grid;gap:2px;padding:12px 18px 0}
+.h1 .l{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h1 del{color:var(--muted);text-decoration-color:#C9C2D6}
+.h1 ins{text-decoration:none;font-weight:700}
+.h1 ins em{font-style:normal;color:var(--violet)}
+.kws{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.kw{display:inline-flex;flex-direction:column;gap:1px;background:var(--violet-50);border:1px solid #E2D2F7;
+  border-radius:10px;padding:6px 10px}
+.kw b{font-size:.84rem;font-weight:700;color:#3A1670}
+.kw small{font-size:.7rem;color:#6B4A96}
+.texto{padding:12px 18px 16px;font-size:.92rem;color:#2C2537;display:grid;gap:8px}
+.texto p{margin:0}
+.texto h4{margin:6px 0 0;font-size:.9rem;letter-spacing:.02em}
+mark{background:#FFE9A8;color:#3A2E00;padding:0 2px;border-radius:3px}
+.val{padding:0 18px 18px;font-size:.84rem;color:var(--muted)}
+.val b{color:var(--ink)}
+details.desc{padding:0 18px 16px}
+details.desc summary{cursor:pointer;font-size:.83rem;color:var(--violet);font-weight:600}
+details.desc ul{margin:8px 0 0;padding-left:18px;font-size:.82rem;color:var(--muted);display:grid;gap:4px}
+.pasos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.paso{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.paso .n{font-family:var(--f-mono);font-size:.74rem;color:var(--violet);font-weight:600;letter-spacing:.08em}
+.paso h3{margin:6px 0 6px;font-size:.98rem}
+.paso p{margin:0;font-size:.88rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.aviso{background:var(--warn-bg);border:1px solid #EFDCA6;color:#4A3300;border-radius:12px;padding:12px 16px;font-size:.88rem}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:.8rem}
+@media (max-width:620px){
+  .ficha .cab{grid-template-columns:1fr}
+  .ficha .foto{width:100%;height:170px}
+  .hero h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:no-preference){.tabs button{transition:background .15s,color .15s}}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <img src="" alt="Soma">
+    <span class="sep"></span><span class="ctx">Cassoni · Agente SEO</span>
+  </div>
+  <div class="hero">
+    <span class="tag">Corrida en seco · nada se escribió en la tienda</span>
+    <h1>Piloto: 30 fichas prioritarias de Alex, en seco</h1>
+    <p>Treinta fichas reales procesadas por el agente: elige el trabajo desde Search Console, decide el H1 y las
+    keywords en código, redacta con DeepSeek y un segundo modelo lo juzga. Todo lo de abajo salió de esta corrida,
+    incluidos los rechazos.</p>
+  </div>
+</div></header><nav class="tabs"><div class="wrap inner" role="tablist"><button role="tab" data-tab="resumen" aria-selected="false">Resumen</button><button role="tab" data-tab="fichas" aria-selected="false">Las fichas</button><button role="tab" data-tab="rechazadas" aria-selected="false">Rechazadas</button><button role="tab" data-tab="como" aria-selected="false">Cómo funciona</button><button role="tab" data-tab="medicion" aria-selected="false">Medición</button></div></nav><main class="wrap"><section id="resumen"><div class="grid">
+  <div class="kpis">
+    <div class="kpi"><b>30</b><span>fichas procesadas</span></div>
+    <div class="kpi acento"><b>29</b><span>aprobadas por el validador</span></div>
+    <div class="kpi"><b>1</b><span>rechazadas, con el motivo escrito</span></div>
+    <div class="kpi"><b>95</b><span>keywords elegidas</span></div>
+    <div class="kpi"><b>0</b><span>fichas sin keyword objetivo</span></div>
+    <div class="kpi"><b>0</b><span>H1 que pierden un término del nombre</span></div>
+    <div class="kpi"><b>US$ 0.42</b><span>costo total de la tanda</span></div>
+    <div class="kpi"><b>US$ 0.0142</b><span>por ficha</span></div>
+    <div class="kpi"><b>42 min</b><span>de corrida</span></div>
+  </div>
+  <div class="card">
+    <h2>Qué se corrió</h2>
+    <table>
+      <tr><th>Modo</th><td>reescritura · código <span class="mono">5cb51e7f</span></td></tr>
+      <tr><th>Modelo</th><td>deepseek-flash</td></tr>
+      <tr><th>Escritura en la tienda</th><td>ninguna (dry-run)</td></tr>
+      <tr><th>LLM</th><td class="num">US$ 0.4247 · 81 llamadas · 215,244 tokens in / 333,592 out</td></tr>
+      <tr><th>DataForSEO</th><td class="num">US$ 0.0000</td></tr>
+      <tr><th>Descripción</th><td class="num">85 → 103 palabras (promedio)</td></tr>
+    </table>
+  </div>
+  <div class="aviso"><b>Nada de esto está publicado.</b> Las fichas se leyeron de cassoni.com y no se escribió un solo campo.
+  Para pasar a la tienda hace falta el OK del equipo SEO y una corrida de una ficha verificada desde afuera.</div>
+</div></section><section id="fichas" hidden><div class="grid">
+  <div class="card"><h2>Las 30 fichas</h2>
+  <p>El H1 nuevo se escribe en WooCommerce <b>sin la marca</b>: la tienda agrega «by + marca» con el logo del
+  fabricante. Lo resaltado en violeta son las palabras que el agente agrega al nombre original; en la descripción,
+  lo amarillo son las keywords objetivo. Las miniaturas son las iniciales del producto: cassoni.com bloquea
+  (Cloudflare) que sus fotos se muestren desde otro dominio.</p></div>
+  <article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">ET</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-lon-excelsior-table-01/" target="_blank" rel="noopener">Excelsior Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">103 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Excelsior Table</del>
+    <span class="l">H1 propuesto</span><ins>Excelsior <em>Marble Dining</em>Table <em>by Longhi</em></ins></div>
+  <div class="kws"><span class="kw"><b>italian table</b><small>1,600/mes · generica</small></span><span class="kw"><b>excelsior table</b><small>10/mes · gsc · pos 1.7</small></span><span class="kw"><b>dining table in marble</b><small>12,100/mes · generica</small></span><span class="kw"><b>marble table</b><small>9,900/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Excelsior table</mark> is a rectangular <mark>dining table in marble</mark> designed by Giuseppe Iasparra for Longhi, on a leather-covered base with a machined metal core. Made in Italy.</p><h4>MARBLE TOP AND BASE</h4><p>The <mark>marble table</mark> top is 3/4&quot; thick with a 3/4&quot; bevel. The base is quilted in vertical ribbing or finished with the 3D &quot;Sequence&quot; decoration in P3 Suede leather.</p><h4>TWO WIDTHS</h4><p>98 3/8&quot; W x 43 1/4&quot; D x 29 1/2&quot; H</p><p>110 1/4&quot; W x 43 1/4&quot; D x 29 1/2&quot; H</p><p>The two sizes differ in width only. Check the length against your wall before ordering this <mark>Italian table</mark>. See all fixed dining tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>dining table</b> — no cumple las reglas del SEO</li><li><b>wood table</b> — no cumple las reglas del SEO</li><li><b>wood dining table</b> — no cumple las reglas del SEO</li><li><b>dining table in wood</b> — no cumple las reglas del SEO</li><li><b>marble dining table</b> — no cumple las reglas del SEO</li><li><b>dining table in marble</b> — no cumple las reglas del SEO</li><li><b>marble table</b> — no cumple las reglas del SEO</li><li><b>marble and wood table</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">HT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-dvhc-hermes-table-01/" target="_blank" rel="noopener">Hermes Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">2 intento(s)</span>
+      <span class="pill gris">129 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Hermes Table</del>
+    <span class="l">H1 propuesto</span><ins>Hermes <em>Marble and Wood Dining</em>Table <em>by DV Home Collection</em></ins></div>
+  <div class="kws"><span class="kw"><b>hermes dining table</b><small>50/mes · gsc · pos 13.2</small></span><span class="kw"><b>hermes marble table</b><small>40/mes · gsc · pos 10.0</small></span><span class="kw"><b>marble and wood table</b><small>720/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Hermes dining table</mark> by DV Home Collection has a curved or elliptical top on a high-end stainless steel base. Made in Italy.</p><h4>MARBLE, WOOD OR LACQUER</h4><p>You choose the top: a <mark>marble and wood table</mark> or a lacquered one, since every <mark>Hermes marble table</mark> uses the same stainless steel base. Lacquer comes in glossy or matt.</p><h4>SIZES AND SHAPES</h4><p>All sizes are 31&quot; H: the 110 1/4&quot; W top comes in 47 1/4&quot; or 51 1/8&quot; depth, the 94 1/2&quot; W in 47 1/4&quot;. Check the 51 1/8&quot; depth against your room, or browse our fixed dining tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>hermes table</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>table hermes</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>hermes coffee table</b> — la ficha no dice &#x27;coffee&#x27;</li><li><b>hermes tables</b> — ya hay dos de Search Console</li><li><b>hermes pool table</b> — la ficha no dice &#x27;pool&#x27;</li><li><b>dining table</b> — no cumple las reglas del SEO</li><li><b>wood table</b> — no cumple las reglas del SEO</li><li><b>wood dining table</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">VT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ci-valentino-table-01/" target="_blank" rel="noopener">Valentino Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">88 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Valentino Table</del>
+    <span class="l">H1 propuesto</span><ins>Valentino <em>Glass Dining</em>Table <em>by Cattelan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>valentino dining table</b><small>20/mes · gsc · pos 9.0</small></span><span class="kw"><b>cattelan valentino</b><small>10/mes · gsc · pos 9.0</small></span><span class="kw"><b>valentino table</b><small>40/mes · gsc · pos 5.9</small></span><span class="kw"><b>dining table in glass</b><small>8,100/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Cattelan Valentino</mark> dining table, designed by Emanuele Zenere, has a clear glass top on a Canaletto walnut or burned oak base with a marble cylinder. Made in Italy.</p><h4>GLASS TOP AND BASE</h4><p>This <mark>dining table in glass</mark> has a 5/8&quot; top, 1/2&quot; on the shaped version. Choose Canaletto walnut or burned oak for the base, and Travertine, black Marquina or white Carrara marble for the cylinder.</p><h4>FIVE SIZES</h4><p>The <mark>Valentino table</mark> comes in five sizes, from 78 3/4&quot; W x 39 3/8&quot; D to 94 1/2&quot; W x 45 1/4&quot; D. The 86 5/8&quot; top is rectangular, rounded or oval; check the depth, since the oval reaches 43 1/4&quot;. See all fixed dining tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>valentino coffee table</b> — la ficha no dice &#x27;coffee&#x27;</li><li><b>valentino cattelan</b> — ya hay dos de Search Console</li><li><b>dining table</b> — no cumple las reglas del SEO</li><li><b>rectangular dining table</b> — no cumple las reglas del SEO</li><li><b>marble dining table</b> — no cumple las reglas del SEO</li><li><b>dining table in marble</b> — no cumple las reglas del SEO</li><li><b>marble table</b> — no cumple las reglas del SEO</li><li><b>walnut dining table</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">PR</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-mor-pebble-rubble-sofa-01/" target="_blank" rel="noopener">Pebble Rubble Sofa</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">100 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Pebble Rubble Sofa</del>
+    <span class="l">H1 propuesto</span><ins>Pebble Rubble <em>Fabric</em>Sofa <em>by Moroso</em></ins></div>
+  <div class="kws"><span class="kw"><b>pebble sofa</b><small>480/mes · gsc · pos 4.2</small></span><span class="kw"><b>pebble couch</b><small>480/mes · gsc · pos 3.6</small></span><span class="kw"><b>moroso sofa</b><small>170/mes · generica</small></span></div>
+  <div class="texto"><p>Designed by Front, the Pebble Rubble is a <mark>pebble sofa</mark> for Moroso: rounded, armless volumes that look like rocks softened by an organic layer, upholstered in fabric. Made in Italy.</p><h4>SIZES AND DEPTH</h4><p>Widths run from 87&quot; W to 102 3/8&quot; W, and the deepest version of this <mark>pebble couch</mark> is 62 1/8&quot; D, so measure the room first. Back heights go from 29 1/2&quot; H to 35&quot; H.</p><h4>FIXED FABRIC COVERS</h4><p>This <mark>Moroso sofa</mark> is a fabric sofa in all six versions, with covers that are not removable, so pick the fabric carefully. Ottomans and decorative cushions are optional. Browse our sofas and sectionals.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>pebble rubble sofa</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>moroso pebble rubble</b> — ya hay dos de Search Console</li><li><b>pebble rubble sofas</b> — ya hay dos de Search Console</li><li><b>pebble rubble</b> — es el nombre recortado</li><li><b>moroso pebble sofa</b> — ya hay dos de Search Console</li><li><b>pebble sofa moroso</b> — ya hay dos de Search Console</li><li><b>sofa pebble</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>moroso pebble</b> — ya hay dos de Search Console</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">GS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-mor-gogan-sofa-01/" target="_blank" rel="noopener">Gogan Sofa</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">92 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Gogan Sofa</del>
+    <span class="l">H1 propuesto</span><ins>Gogan <em>Fabric</em>Sofa <em>by Moroso</em></ins></div>
+  <div class="kws"><span class="kw"><b>moroso gogan sofa</b><small>30/mes · gsc · pos 8.0</small></span><span class="kw"><b>moroso gogan</b><small>20/mes · gsc · pos 16.4</small></span><span class="kw"><b>moroso sofa</b><small>170/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Moroso Gogan sofa</mark> is a fabric sofa by Patricia Urquiola, with an irregular seat that tilts toward the back and a low backrest. Made in Italy.</p><h4>WIDTHS AND SEAT</h4><p>Two widths, 122&quot; W and 99 5/8&quot; W, both 27 1/2&quot; H with a 17 3/8&quot; seat height. The deeper one is 50 3/8&quot;, so check your space.</p><h4>COVER AND STRUCTURE</h4><p>Every <mark>Moroso Gogan</mark> has a removable fabric cover over a wooden structure with polyurethane foam in differentiated densities and polyester fiber.</p><p>Gogan takes its name from the Japanese stones shaped by wind and water: solid, but soft enough to lie on. This <mark>Moroso sofa</mark> rests on black polypropylene glides. Browse all sofas and sectionals.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>gogan</b> — es el nombre recortado</li><li><b>gogan sofa</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>gogan sofa moroso</b> — ya hay dos de Search Console</li><li><b>gogan moroso</b> — ya hay dos de Search Console</li><li><b>gogan armchair</b> — la ficha no dice &#x27;armchair&#x27;</li><li><b>couch</b> — no cumple las reglas del SEO</li><li><b>sofa</b> — no cumple las reglas del SEO</li><li><b>curved sofa</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">PS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-rug-pierre-sofa-01/" target="_blank" rel="noopener">Pierre Sofa</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">78 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Pierre Sofa</del>
+    <span class="l">H1 propuesto</span><ins>Pierre <em>Upholstered</em>Sofa <em>by Rugiano</em></ins></div>
+  <div class="kws"><span class="kw"><b>rugiano pierre sofa</b><small>20/mes · gsc · pos 5.2</small></span><span class="kw"><b>pierre couch</b><small>30/mes · gsc · pos 4.7</small></span><span class="kw"><b>rugiano sofa</b><small>10/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Rugiano Pierre sofa</mark> is a modular upholstered sofa on a bronze metal base, with a straight frame and armrests. Made in Italy.</p><h4>TWO WIDTHS</h4><p>This <mark>Rugiano sofa</mark> comes in 104 3/4&quot; W or 120 1/2&quot; W, both 43 1/4&quot; D x 28&quot; H. Pick the wider one if the <mark>Pierre couch</mark> has to fill a long wall.</p><h4>UPHOLSTERY</h4><p>Fabric or leather.</p><p>Seat with a smooth finish or Baguette embroidery.</p><p>Baguette embroidery covers the seat; the smooth finish leaves it plain. Compare sizes with other sofas and sectionals before you order.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>pierre sofa</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>sofa pierre</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>rugiano pierre</b> — ya hay dos de Search Console</li><li><b>rugiano sofa</b> — ya hay dos de Search Console</li><li><b>couch</b> — no cumple las reglas del SEO</li><li><b>sofa</b> — no cumple las reglas del SEO</li><li><b>leather sofa</b> — no cumple las reglas del SEO</li><li><b>fabric sofa</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">ED</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-i4m-euclideo-desk-01/" target="_blank" rel="noopener">Euclideo Desk</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">2 intento(s)</span>
+      <span class="pill gris">128 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Euclideo Desk</del>
+    <span class="l">H1 propuesto</span><ins>Euclideo <em>Wood</em>Desk <em>by 4 Mariani</em></ins></div>
+  <div class="kws"><span class="kw"><b>italian desks</b><small>140/mes · gsc · pos 8.8</small></span><span class="kw"><b>euclideo desk</b><small>10/mes · gsc · pos 4.1</small></span><span class="kw"><b>italian designer desk</b><small>10/mes · gsc · pos 12.0</small></span></div>
+  <div class="texto"><p>The <mark>Euclideo desk</mark> by 4 Mariani is an <mark>italian designer desk</mark> by Pietro Ferruccio Laviani: a floating wood top on a black painted steel frame, with a left or right return unit. Made in Italy.</p><h4>DRAWERS AND STORAGE</h4><p>The return cabinet has 4 drawers and 2 doors with push &amp; pull opening; outside, an open unit with one shelf.</p><h4>TOP AND FINISHES</h4><p>Top in leather, saddle leather, ebony-type wood veneer or RAL lacquered MDF.</p><p>At 110 1/4&quot; W and 90 1/2&quot; D, this wood desk needs a large office; check the version before you order, and browse our <mark>italian desks</mark>.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>euclideo</b> — es el nombre recortado</li><li><b>high-end italian luxury home boss desk quote</b> — pocas impresiones</li><li><b>expensive desks</b> — pocas impresiones</li><li><b>expensive home office</b> — pocas impresiones</li><li><b>italian designer desk</b> — pocas impresiones</li><li><b>desk</b> — no cumple las reglas del SEO</li><li><b>wood desk</b> — no cumple las reglas del SEO</li><li><b>lacquered desk</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">ND</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ci-nasdaq-desk-01/" target="_blank" rel="noopener">Nasdaq Desk</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">52 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Nasdaq Desk</del>
+    <span class="l">H1 propuesto</span><ins>Nasdaq <em>Wood</em>Desk <em>by Cattelan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>cattelan nasdaq desk</b><small>10/mes · gsc · pos 8.8</small></span><span class="kw"><b>cattelan italia nasdaq desk</b><small>10/mes · gsc · pos 7.2</small></span><span class="kw"><b>cattelan italia desk</b><small>20/mes · generica</small></span></div>
+  <div class="texto"><p>Nasdaq is a wood desk by Cattelan Italia, designed by Paolo Cattelan, with a top and drawers in Canaletto walnut or Heritage oak and legs in graphite embossed lacquered steel. Made in Italy.</p><h4>DRAWER PLACEMENT</h4><p>The <mark>Cattelan Nasdaq desk</mark> has a drawer in the same wood as the top. On size A you can fix it on either side; on size B only facing the shortest side.</p><h4>SIZES AND DEPTH</h4><p>The <mark>Cattelan Italia Nasdaq desk</mark> comes in 102 3/8&quot; W x 47 1/4&quot; D x 29 1/2&quot; H and 84 5/8&quot; W x 39 3/8&quot; D x 29 1/2&quot; H. Measure your room before you order this <mark>Cattelan Italia desk</mark>, then browse other executive desks.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>nasdaq desk</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>nasdaq cattelan</b> — ya hay dos de Search Console</li><li><b>cattelan nasdaq</b> — ya hay dos de Search Console</li><li><b>cattelan italia nasdaq</b> — ya hay dos de Search Console</li><li><b>nasdaq cattelan italia</b> — ya hay dos de Search Console</li><li><b>cattelan italia desk</b> — ya hay dos de Search Console</li><li><b>cattelan desk</b> — ya hay dos de Search Console</li><li><b>desk</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">PD</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ra-pegaso-desk-01/" target="_blank" rel="noopener">Pegaso Desk</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">37 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Pegaso Desk</del>
+    <span class="l">H1 propuesto</span><ins>Pegaso <em>Wood and Glass</em>Desk <em>by Reflex</em></ins></div>
+  <div class="kws"><span class="kw"><b>glass and wood desk</b><small>210/mes · generica</small></span><span class="kw"><b>italian desk</b><small>140/mes · generica</small></span><span class="kw"><b>luxury italian office desk</b><small>10/mes · gsc · pos 9.0</small></span></div>
+  <div class="texto"><p>Designed by Tulczinsky, the Pegaso is a <mark>glass and wood desk</mark> by Reflex with an extendable top: one wooden side in a choice of finishes, one in 3/4&quot; thick glass. Made in Italy.</p><h4>TOP AND STORAGE</h4><p>No drawers or shelves: this <mark>italian desk</mark> gives the whole footprint to the working surface, and a cable hole is optional.</p><h4>SIZE AND PLACEMENT</h4><p>At 35 3/8&quot; deep, it works in a home office. Measure before you extend the top: fully open, this <mark>luxury italian office desk</mark> reaches 94 1/2&quot; wide, from 70 7/8&quot; closed. See all office desks.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>italian desks</b> — pocas impresiones</li><li><b>glass modern office desk</b> — pocas impresiones</li><li><b>italian designer desk</b> — pocas impresiones</li><li><b>italian office desk</b> — pocas impresiones</li><li><b>luxury italian office furniture</b> — pocas impresiones</li><li><b>desk</b> — no cumple las reglas del SEO</li><li><b>wood desk</b> — no cumple las reglas del SEO</li><li><b>glass desk</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">TT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-pc-totem-tv-stand-01/" target="_blank" rel="noopener">Totem TV Stand</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">3 intento(s)</span>
+      <span class="pill gris">182 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Totem TV Stand</del>
+    <span class="l">H1 propuesto</span><ins>Totem TV <em>Wood</em>Stand <em>by Pacini</em>&amp; <em>Cappellini</em></ins></div>
+  <div class="kws"><span class="kw"><b>tv totem</b><small>30/mes · gsc · pos 2.3</small></span><span class="kw"><b>italian stand</b><small>1,900/mes · generica</small></span><span class="kw"><b>high end tv stand</b><small>170/mes · gsc · pos 27.0</small></span></div>
+  <div class="texto"><p>Designed by Fabio Rebosio for Pacini &amp; Cappellini, this <mark>tv totem</mark> is a wooden column on a fixed or 360° swivel base. Made in Italy.</p><h4>PANEL AND SHELF</h4><p>The <mark>italian stand</mark> is ready for universal TV holders and takes a tempered clear glass shelf, 3/8&quot; thick. An optional cable hole hides cords; the plexiglas panel comes in white or black.</p><h4>BASE AND WIDTHS</h4><p>This wood stand comes in 31 1/2&quot; W or 59&quot; W, both 19 5/8&quot; D x 57 7/8&quot; H. The base is covered in polished super-mirror finish: pick fixed or swivel. For a <mark>high end tv stand</mark> in a living room or bedroom, see our TV stands.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>totem tv stand</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>totem tv</b> — es el nombre recortado</li><li><b>high end tv stand</b> — ya hay dos de Search Console</li><li><b>tv totem vertical</b> — la ficha no dice &#x27;vertical&#x27;</li><li><b>stand</b> — no cumple las reglas del SEO</li><li><b>wood stand</b> — no cumple las reglas del SEO</li><li><b>glass stand</b> — no cumple las reglas del SEO</li><li><b>swivel stand</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">PT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ra-prisma-tv-mirror-01/" target="_blank" rel="noopener">Prisma TV Mirror</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">61 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Prisma TV Mirror</del>
+    <span class="l">H1 propuesto</span><ins>Prisma TV <em>Glass Wall</em>Mirror <em>by Reflex</em></ins></div>
+  <div class="kws"><span class="kw"><b>tv mirror</b><small>9,900/mes · gsc · pos 10.0</small></span><span class="kw"><b>prisma mirror</b><small>10/mes · gsc · pos 5.0</small></span><span class="kw"><b>reflex mirror</b><small>90/mes · generica</small></span><span class="kw"><b>glass mirror</b><small>2,400/mes · generica</small></span></div>
+  <div class="texto"><p>The Prisma TV is a <mark>tv mirror</mark> by Reflex: a Supersilver <mark>glass mirror</mark> 1/8&quot; thick with a 45º bevel that conceals the television behind it. Made in Italy.</p><h4>SCREEN AND LIGHTING</h4><p>The <mark>Prisma mirror</mark> takes an LED TV up to 2 3/4&quot; thick, with the screen at the bottom or in the middle. LED lighting between mirror and frame is optional, and so are USB-HDMI ports.</p><h4>SIZES AND FINISHES</h4><p>Three sizes, up to 88 5/8&quot; W x 88 5/8&quot; H; the glass frame comes in several finishes. All are 4 3/4&quot; deep and wall-mounted, so measure first. This <mark>Reflex mirror</mark> hangs above one of our TV stands.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>designer tv mirrors</b> — ya hay dos de Search Console</li><li><b>tv mirror frame</b> — ya hay dos de Search Console</li><li><b>reflex mirror</b> — ya hay dos de Search Console</li><li><b>mirror reflex</b> — ya hay dos de Search Console</li><li><b>prismatv</b> — pocas impresiones</li><li><b>wall mirror</b> — no cumple las reglas del SEO</li><li><b>mirror mirror wall mirror</b> — no cumple las reglas del SEO</li><li><b>glass mirror</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">CT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-hor-cobra-tv-stand-01/" target="_blank" rel="noopener">Cobra TV Stand</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">31 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Cobra TV Stand</del>
+    <span class="l">H1 propuesto</span><ins>Cobra TV <em>Wood</em>Stand <em>by Horm</em></ins></div>
+  <div class="kws"><span class="kw"><b>italian stand</b><small>1,900/mes · generica</small></span></div>
+  <div class="texto"><p>The Cobra is a wood stand by Mario Bellini for Horm, built from curved plywood polished entirely by hand. This <mark>Italian stand</mark> rolls on brake-fitted wheels. Made in Italy.</p><h4>CABLES AND TV MOUNTING</h4><p>Sockets on the shelf power your components, and a hidden inlet carries the video signal. The TV hanging kit is included; the television can weigh up to 77 pounds.</p><h4>WHEELS AND LIGHT</h4><p>The ambient LED under the base lights the floor. If you are comparing TV stands, note the back cable strip is veneered in the same wood and closes with Velcro. At 35 3/8&quot; W x 26 3/4&quot; D, it takes little floor space.</p></div>
+  <details class="desc"><summary>Las 3 descartadas y por qué</summary><ul><li><b>stand</b> — no cumple las reglas del SEO</li><li><b>wood stand</b> — no cumple las reglas del SEO</li><li><b>contemporary stand</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">VS</span></div><div>
+    <h3><a href="https://cassoni.com/product/velis-distinctive-sophisticated-stool-potocco/" target="_blank" rel="noopener">Velis Stool</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">61 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Velis Stool</del>
+    <span class="l">H1 propuesto</span><ins>Velis <em>Wood Bar</em>Stool <em>by Potocco</em></ins></div>
+  <div class="kws"><span class="kw"><b>potocco velis stool</b><small>10/mes · gsc · pos 3.7</small></span><span class="kw"><b>potocco velis</b><small>20/mes · gsc · pos 22.8</small></span><span class="kw"><b>bar stool</b><small>90,500/mes · generica</small></span><span class="kw"><b>wood stool</b><small>14,800/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Potocco Velis stool</mark> is a <mark>wood stool</mark> designed by Mario Ferrarini, with legs in ash or Canaletto walnut and a seat and backrest in fire-retardant polyurethane foam. Made in Italy.</p><h4>COUNTER OR BAR HEIGHT</h4><p>The counter version has a 25 5/8&quot; seat, the bar version 30 1/8&quot;; both are 19 1/4&quot; W x 20&quot; D. Pick by the height of your counter.</p><h4>FRAME AND UPHOLSTERY</h4><p>Ash wood in several finishes, or Canaletto walnut, with a metal footrest.</p><p><mark>Potocco Velis</mark> comes in single- or double-material versions, in fabric, eco-leather or leather.</p><p>This <mark>bar stool</mark> has a backrest and no armrests. See all <mark>bar stool</mark>s.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>velis</b> — es el nombre recortado</li><li><b>wood stool</b> — no cumple las reglas del SEO</li><li><b>wood bar stool</b> — no cumple las reglas del SEO</li><li><b>leather bar stool</b> — no cumple las reglas del SEO</li><li><b>leather stool</b> — no cumple las reglas del SEO</li><li><b>bar stool in walnut</b> — no cumple las reglas del SEO</li><li><b>fabric stool</b> — no cumple las reglas del SEO</li><li><b>walnut stool</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">MS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-mor-mathilda-stool-01/" target="_blank" rel="noopener">Mathilda Stool</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">45 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Mathilda Stool</del>
+    <span class="l">H1 propuesto</span><ins>Mathilda <em>Wood</em>Stool <em>by Moroso</em></ins></div>
+  <div class="kws"><span class="kw"><b>mathilda moroso</b><small>10/mes · gsc · pos 2.0</small></span><span class="kw"><b>moroso stool</b><small>10/mes · gsc · pos 8.6</small></span></div>
+  <div class="texto"><p>The Mathilda is a <mark>Moroso stool</mark> designed by Patricia Urquiola, with an ash or oak wood structure. Two trestles hold the seat and act as backrest supports. Made in Italy.</p><h4>BAR OR COUNTER</h4><p>The <mark>Mathilda Moroso</mark> stool comes in two heights: 38 5/8&quot; H with a 29 1/2&quot; seat for a bar, and 33 1/2&quot; H with a 24 3/4&quot; seat for a counter. This wood stool stacks up to 3 pieces.</p><h4>FRAME AND COVER</h4><p>Ash or oak wood frame, FSC certified.</p><p>Armrest cover in leather or fabric strap, or braided in cord.</p><p>Compare it with other bar stools and counter stools before you settle on a height.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>moroso mathilda</b> — repite otra elegida</li><li><b>blackjack 8599</b> — pocas impresiones</li><li><b>stool</b> — no cumple las reglas del SEO</li><li><b>wood stool</b> — no cumple las reglas del SEO</li><li><b>leather stool</b> — no cumple las reglas del SEO</li><li><b>modern stool</b> — no cumple las reglas del SEO</li><li><b>fabric stool</b> — no cumple las reglas del SEO</li><li><b>oak stool</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">KS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-csm-kant-stool-01/" target="_blank" rel="noopener">Kant Stool</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">50 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Kant Stool</del>
+    <span class="l">H1 propuesto</span><ins>Kant <em>Polypropylene</em>Stool <em>by Casamania</em></ins></div>
+  <div class="kws"><span class="kw"><b>casamania kant stool</b><small>10/mes · sugerencia</small></span></div>
+  <div class="texto"><p>The <mark>Casamania Kant stool</mark> is a bar-height seat in recyclable reinforced polypropylene, designed by Karim Rashid. Its cantilevered shell has no backrest or arms and holds up to 440 lbs. Made in Italy.</p><h4>BAR HEIGHT</h4><p>The fixed version is 31&quot; H. The lift version runs from 25 5/8&quot; H to 30&quot; H and adds a gas lift, with a die-cast aluminum base and footrest.</p><h4>INDOOR AND CONTRACT</h4><p>The shell is not upholstered, so there is nothing to maintain, and at 13 1/8&quot; W it stays compact. It suits indoor domestic and contract use. See all bar stools and counter stools.</p></div>
+  <details class="desc"><summary>Las 4 descartadas y por qué</summary><ul><li><b>stool</b> — no cumple las reglas del SEO</li><li><b>contemporary stool</b> — no cumple las reglas del SEO</li><li><b>aluminum stool</b> — no cumple las reglas del SEO</li><li><b>italian stool</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">AM</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ci-africa-mirror-01/" target="_blank" rel="noopener">Africa Mirror</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">45 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Africa Mirror</del>
+    <span class="l">H1 propuesto</span><ins>Africa <em>Glass Wall</em>Mirror <em>by Cattelan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>africa shape mirror</b><small>110/mes · gsc · pos 5.5</small></span><span class="kw"><b>cattelan italia mirror</b><small>20/mes · generica</small></span><span class="kw"><b>glass mirror</b><small>2,400/mes · generica</small></span></div>
+  <div class="texto"><p>The Africa is a glass wall mirror shaped like the African continent, a <mark>Cattelan Italia mirror</mark> designed by Emanuele Missaglia. The face is smoked grey mirrored glass with bevelled edges. Made in Italy.</p><h4>HOW IT HANGS</h4><p>It is wall-mounted and hangs vertically, 46” W and 54” H, so it suits a console or a low sideboard. The frame-less body sits 3/4” off the wall.</p><h4>SMOKED GREY GLASS</h4><p>Bevelled edges outline the shape, and because the <mark>glass mirror</mark> is smoked grey, this <mark>Africa shape mirror</mark> reflects darker than a clear one. Check the wall space first: the outline needs its full footprint. See more wall mirrors.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>africa mirror</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>africa shaped mirror</b> — la ficha no dice &#x27;shaped&#x27;</li><li><b>africa map mirror</b> — la ficha no dice &#x27;map&#x27;</li><li><b>payday africa mirror</b> — la ficha no dice &#x27;payday&#x27;</li><li><b>map of africa mirror</b> — la ficha no dice &#x27;map&#x27;</li><li><b>africa shaped mirror with lights</b> — la ficha no dice &#x27;shaped&#x27;</li><li><b>mirror africa</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>map of africa mirror design</b> — la ficha no dice &#x27;map&#x27;</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">DS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ra-dreamcatcher-soul-mirror-01/" target="_blank" rel="noopener">Dreamcatcher Soul Mirror</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">66 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Dreamcatcher Soul Mirror</del>
+    <span class="l">H1 propuesto</span><ins>Dreamcatcher Soul <em>Glass Wall</em>Mirror <em>by Reflex</em></ins></div>
+  <div class="kws"><span class="kw"><b>reflex mirror</b><small>90/mes · gsc · pos 10.5</small></span><span class="kw"><b>wall mirror</b><small>33,100/mes · generica</small></span><span class="kw"><b>italian mirror</b><small>260/mes · generica</small></span><span class="kw"><b>glass mirror</b><small>2,400/mes · generica</small></span></div>
+  <div class="texto"><p>Designed by Annalù, the Dreamcatcher Soul is a <mark>Reflex mirror</mark>: a <mark>wall mirror</mark> in glass with a base of mirrored lace and hundreds of hand-painted glass butterflies that light up. Made in Italy.</p><h4>HOW IT HANGS</h4><p>This <mark>Italian mirror</mark> is wall-mounted and can hang in either orientation. It comes in two diameters, Ø47 1/4&quot; x 4 3/8&quot; D and Ø63” x 4 3/8&quot; D; choose the larger one if you have the wall space. See all <mark>wall mirror</mark>s.</p><h4>BUTTERFLIES AND LED</h4><p>The LED lighting makes the butterflies glow in waves over the mirrored lace. The <mark>glass mirror</mark> has a layered, overlapped construction.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>mirror reflex</b> — repite otra elegida</li><li><b>reflex mirrors</b> — repite otra elegida</li><li><b>dream catcher mirror</b> — la ficha no dice &#x27;dream&#x27;, &#x27;catcher&#x27;</li><li><b>mirror dream catcher</b> — pocas impresiones</li><li><b>dream catcher with mirror</b> — pocas impresiones</li><li><b>round mirror</b> — no cumple las reglas del SEO</li><li><b>round wall mirror</b> — no cumple las reglas del SEO</li><li><b>glass mirror</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">HM</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ci-hawaii-mirror-01/" target="_blank" rel="noopener">Hawaii Mirror</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">68 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Hawaii Mirror</del>
+    <span class="l">H1 propuesto</span><ins>Hawaii <em>Glass Wall</em>Mirror <em>by Cattelan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>cattelan hawaii mirror</b><small>30/mes · gsc · pos 8.7</small></span><span class="kw"><b>cattelan italia hawaii mirror</b><small>10/mes · gsc · pos 9.7</small></span><span class="kw"><b>cattelan italia mirror</b><small>20/mes · generica</small></span><span class="kw"><b>glass mirror</b><small>2,400/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Cattelan Hawaii mirror</mark> is a glass wall mirror with an irregular, organic shape by Studio Kronos for Cattelan Italia. Made in Italy.</p><h4>VERTICAL OR HORIZONTAL</h4><p>This <mark>Cattelan Italia Hawaii mirror</mark> hangs from a wall bracket with fixing points in several positions, so it works upright, sideways, or in a cluster.</p><h4>FIVE SIZES, THREE GLASSES</h4><p>Mirrored, smoked grey or bronze mirrored glass; the beveled edge breaks the reflection.</p><p>From 13 3/8&quot; W x 13 3/8&quot; H to 50 3/8&quot; W x 50 3/8&quot; H; every <mark>glass mirror</mark> is 1 1/8&quot; deep.</p><p>Pick the <mark>Cattelan Italia mirror</mark> size by the wall: small squares beside a bed, the 50 3/8&quot; square over a console. Browse wall mirrors.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>hawaii mirror</b> — es el nombre tal cual (queda de reserva para el mínimo)</li><li><b>mirror hawaii</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>italia hawaii</b> — ya hay dos de Search Console</li><li><b>hawaiian mirror</b> — la ficha no dice &#x27;hawaiian&#x27;</li><li><b>wall mirror</b> — no cumple las reglas del SEO</li><li><b>frame-less mirror</b> — no cumple las reglas del SEO</li><li><b>glass mirror</b> — no cumple las reglas del SEO</li><li><b>contemporary wall mirror</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">RS</span></div><div>
+    <h3><a href="https://cassoni.com/product/rificolona-exclusive-distinctive-suspension-lamp-miniforms/" target="_blank" rel="noopener">Rificolona Suspension Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">72 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Rificolona Suspension Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Rificolona <em>Pendant Light by Miniforms</em></ins></div>
+  <div class="kws"><span class="kw"><b>miniforms rificolona</b><small>10/mes · gsc · pos 6.8</small></span><span class="kw"><b>rificolona lamp</b><small>10/mes · gsc · pos 9.6</small></span><span class="kw"><b>pendant light</b><small>18,100/mes · generica</small></span><span class="kw"><b>pendant lamp</b><small>4,400/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Miniforms Rificolona</mark> is a <mark>pendant light</mark> by Studio E-GGS with a shade of over 70% recycled polyethylene. A patented mechanism tilts the shade, and a transparent spray changes its density. Made in Italy.</p><h4>THE LIGHT</h4><p>Three LED options, all at CRI 91: 10W, 840 lumens at 2700K; 15.36W, 1100 lumens at 2800K; 20W, 1600 lumens at 2800K.</p><h4>SIZES AND CABLE DROP</h4><p>The <mark>Rificolona lamp</mark> comes in 19 5/8&quot; W, 31 1/2&quot; W or 46 3/8&quot; W. The cable drop is 98 3/8&quot; or 196 7/8&quot;, so this <mark>pendant lamp</mark> hangs over a table or from a high ceiling. Shop suspension lamps to compare the three widths.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>rificolona</b> — es el nombre recortado</li><li><b>rificolona miniforms</b> — repite otra elegida</li><li><b>rificolona pendant</b> — ya lo dice el H1 o es solo el modelo</li><li><b>miniforms rificolona pendant</b> — ya hay dos de Search Console</li><li><b>miniforms lamp</b> — ya hay dos de Search Console</li><li><b>modern pendant light</b> — no cumple las reglas del SEO</li><li><b>modern light</b> — no cumple las reglas del SEO</li><li><b>italian light</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">SS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-sl-square-suspension-lamp-01/" target="_blank" rel="noopener">Square Suspension Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">3 intento(s)</span>
+      <span class="pill gris">147 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Square Suspension Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Square <em>Glass Pendant Light by Stillux</em></ins></div>
+  <div class="kws"><span class="kw"><b>square modern suspension lamp</b><small>10/mes · gsc · pos 7.8</small></span><span class="kw"><b>pendant light</b><small>18,100/mes · generica</small></span><span class="kw"><b>pendant lamp</b><small>4,400/mes · generica</small></span><span class="kw"><b>glass light</b><small>1,000/mes · generica</small></span></div>
+  <div class="texto"><p>This <mark>square modern suspension lamp</mark> by Stillux is a <mark>pendant light</mark> with a hammered metal frame around 2 or 3 square white glass diffusers, joined by a metal tube and hung from a rectangular canopy. Made in Italy.</p><h4>LED AND BALLAST</h4><p>2 diffusers: 36W strip LED, 4000K, 3888 lumens.</p><p>3 diffusers: 54W strip LED, 4000K, 5832 lumens.</p><p>Ballast included.</p><h4>HEIGHT AND CABLE</h4><p>The <mark>pendant lamp</mark> is 7 7/8&quot; wide in both versions, with 51 1/8&quot; of cable and canopy. The <mark>glass light</mark> is 16 1/2&quot; or 24 3/4&quot; high, and the diffusers come smooth or with lines. See all suspension lamps.</p></div>
+  <details class="desc"><summary>Las 5 descartadas y por qué</summary><ul><li><b>contemporary pendant light</b> — no cumple las reglas del SEO</li><li><b>glass pendant light</b> — no cumple las reglas del SEO</li><li><b>glass light</b> — no cumple las reglas del SEO</li><li><b>contemporary light</b> — no cumple las reglas del SEO</li><li><b>italian light</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">MS</span></div><div>
+    <h3><a href="https://cassoni.com/product/misty-refined-suspension-lamp-venicem/" target="_blank" rel="noopener">Misty Suspension Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">90 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Misty Suspension Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Misty <em>Glass Pendant Light by VENICEM</em></ins></div>
+  <div class="kws"><span class="kw"><b>misty lights</b><small>170/mes · gsc · pos 9.5</small></span><span class="kw"><b>venicem light</b><small>40/mes · generica</small></span><span class="kw"><b>pendant light</b><small>18,100/mes · generica</small></span><span class="kw"><b>glass light</b><small>1,000/mes · generica</small></span></div>
+  <div class="texto"><p>The Misty is a <mark>pendant light</mark> by Massimo Tonetto for VENICEM: a <mark>glass light</mark> made of blown white spheres on a natural or dark burnished brass structure. Made in Italy.</p><h4>LIGHT AND DIMMING</h4><p>Dimmable with DALI or TRIAC controls.</p><p>Blown white glass shades that soften the light.</p><h4>THREE DIAMETERS</h4><p>This <mark>VENICEM light</mark> comes in three sizes, from Ø9 7/8&quot; x 13 3/8&quot; H to Ø17 3/4&quot; x 23 5/8&quot; H, with adjustable cable and canopy. Set the drop above a table; the three <mark>Misty lights</mark> can be mixed in one composition. Compare the full range of suspension lamps.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>contemporary pendant light</b> — no cumple las reglas del SEO</li><li><b>pendant lamp</b> — no cumple las reglas del SEO</li><li><b>brass pendant light</b> — no cumple las reglas del SEO</li><li><b>glass pendant light</b> — no cumple las reglas del SEO</li><li><b>glass light</b> — no cumple las reglas del SEO</li><li><b>brass light</b> — no cumple las reglas del SEO</li><li><b>contemporary light</b> — no cumple las reglas del SEO</li><li><b>italian light</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">MS</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-swa-match_sofa_back_console-01/" target="_blank" rel="noopener">Match Sofa-Back/Console</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">5 intento(s)</span>
+      <span class="pill gris">164 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Match Sofa-Back/Console</del>
+    <span class="l">H1 propuesto</span><ins>Match <em>Sofa-Back/Console Canaletto Walnut</em>Console <em>by Swan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>sofa back console table</b><small>140/mes · gsc · pos 3.0</small></span><span class="kw"><b>back sofa console</b><small>10/mes · gsc · pos 2.4</small></span><span class="kw"><b>swan console table</b><small>70/mes · gsc · pos 10.7</small></span></div>
+  <div class="texto"><p>The Match is a <mark>sofa back console table</mark> by Francesco Lucchese for Swan Italia, with a Canaletto walnut frame. It extends the Host collection or stands alone. Made in Italy.</p><h4>DEPTH AND WIDTHS</h4><p>At 12 5/8&quot; deep, this <mark>back sofa console</mark> fits behind a sofa or in a hallway without eating the walkway. Three widths: 59&quot;, 68 7/8&quot; and 78 3/4&quot;, all 21 5/8&quot; high.</p><h4>WALNUT AND TRAYS</h4><p>The Canaletto walnut frame has shelves; trays are optional accessories. This <mark>Swan console table</mark> also works in a foyer. See all console tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>sofa back console</b> — ya lo dice el H1 o es solo el modelo</li><li><b>sofa back side table</b> — la ficha no dice &#x27;side&#x27;</li><li><b>console for sofa back</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>back console</b> — ya lo dice el H1 o es solo el modelo</li><li><b>swan console table</b> — ya hay dos de Search Console</li><li><b>sofa back stand</b> — ya hay dos de Search Console</li><li><b>swan couch</b> — pocas impresiones</li><li><b>console</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">WC</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-we-we-188-console-01/" target="_blank" rel="noopener">WE-188 Console</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">35 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>WE-188 Console</del>
+    <span class="l">H1 propuesto</span><ins>Console <em>by WAYNE Enterprises</em></ins></div>
+  <div class="kws"><span class="kw"><b>we188</b><small>10/mes · gsc · pos 12.1</small></span></div>
+  <div class="texto"><p>The <mark>we188</mark> console by WAYNE Enterprises has a high-end marble top and a lacquered base and undertop. Made in Italy.</p><h4>MARBLE AND LACQUER</h4><p>High-end marble top.</p><p>Lacquered base and undertop.</p><p>Official Batman™ and DC™ Comics piece.</p><h4>WIDTH AND DEPTH</h4><p>At 70 7/8&quot; W x 17 3/4&quot; D x 31 1/2&quot; H, the shallow depth suits a foyer or hallway, but the long top needs a wall to match. Compare it with other consoles if you need a different size.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>batman gotham table</b> — pocas impresiones</li><li><b>console</b> — no cumple las reglas del SEO</li><li><b>wood console</b> — no cumple las reglas del SEO</li><li><b>marble console</b> — no cumple las reglas del SEO</li><li><b>lacquered console</b> — no cumple las reglas del SEO</li><li><b>contemporary console</b> — no cumple las reglas del SEO</li><li><b>italian console</b> — no cumple las reglas del SEO</li><li><b>marble and wood console</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">MC</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-por-miyabi_console-01/" target="_blank" rel="noopener">Miyabi Console</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">41 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Miyabi Console</del>
+    <span class="l">H1 propuesto</span><ins>Miyabi <em>Wood</em>Console <em>by Porada</em></ins></div>
+  <div class="kws"><span class="kw"><b>porada miyabi</b><small>10/mes · gsc · pos 6.0</small></span><span class="kw"><b>porada console</b><small>50/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Porada Miyabi</mark> is a wood console designed by Giuseppe Viganò, with a continuous veneer grain that follows the design and shape of the piece. This <mark>Porada console</mark> is available in three woods.</p><h4>THREE WOODS</h4><p>Canaletto walnut</p><p>Ash wenge stained</p><p>Spessart oak</p><h4>TWO WIDTHS</h4><p>47 1/4&quot; W x 13 3/4&quot; D x 29 1/2&quot; H</p><p>59&quot; W x 13 3/4&quot; D x 29 1/2&quot; H</p><p>Both are 13 3/4&quot; deep, shallow enough for a hallway. Choose 47 1/4&quot; for a small foyer, 59&quot; for a longer wall. See more consoles for the living room.</p></div>
+  <details class="desc"><summary>Las 6 descartadas y por qué</summary><ul><li><b>console</b> — no cumple las reglas del SEO</li><li><b>wood console</b> — no cumple las reglas del SEO</li><li><b>walnut console</b> — no cumple las reglas del SEO</li><li><b>oak console</b> — no cumple las reglas del SEO</li><li><b>transitional console</b> — no cumple las reglas del SEO</li><li><b>ash console</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">CC</span></div><div>
+    <h3><a href="https://cassoni.com/product/chimera-sophisticated-elegant-coffee-table-arketipo/" target="_blank" rel="noopener">Chimera Coffee Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">112 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Chimera Coffee Table</del>
+    <span class="l">H1 propuesto</span><ins>Chimera <em>Glass</em>Coffee Table <em>by Arketipo</em></ins></div>
+  <div class="kws"><span class="kw"><b>chimera arketipo</b><small>10/mes · gsc · pos 6.3</small></span><span class="kw"><b>chimera furniture</b><small>10/mes · gsc · pos 2.1</small></span><span class="kw"><b>arketipo coffee table</b><small>20/mes · generica</small></span><span class="kw"><b>glass table</b><small>6,600/mes · generica</small></span></div>
+  <div class="texto"><p>Chimera is the <mark>Arketipo coffee table</mark> designed by Dainelli Studio, in 1/2&quot; thick curved and hammered glass. Made in Italy.</p><h4>GLASS TOP AND BASE</h4><p>The base is glass too: 1/2&quot; thick, curved and hammered, with sharp folds and studied support points. The outline is irregular; this <mark>glass table</mark> is one continuous perimeter.</p><h4>WHICH HEIGHT</h4><p>The 71&#x27;&#x27;5/8W x 40&#x27;&#x27;1/8D x 11&#x27;&#x27;H sits low and long in front of a sofa; the 42&#x27;&#x27;1/8W x 14&#x27;&#x27;1/8D x 16&#x27;&#x27;1/8H is narrow enough for the side of an armchair. <mark>Chimera Arketipo</mark> comes in three heights, and <mark>Chimera furniture</mark> is built to be grouped. See all coffee tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>arketipo chimera</b> — repite otra elegida</li><li><b>arketipo</b> — ya lo dice el H1 o es solo el modelo</li><li><b>arketipo coffee table</b> — ya hay dos de Search Console</li><li><b>arketipo table</b> — ya hay dos de Search Console</li><li><b>hammered glass coffee table</b> — ya hay dos de Search Console</li><li><b>hammered glass table</b> — pocas impresiones</li><li><b>coffee table</b> — no cumple las reglas del SEO</li><li><b>glass coffee table</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">IC</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-rug-incanto-coffee-table-01/" target="_blank" rel="noopener">Incanto Coffee Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">101 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Incanto Coffee Table</del>
+    <span class="l">H1 propuesto</span><ins>Incanto <em>Marble</em>Coffee Table <em>by Rugiano</em></ins></div>
+  <div class="kws"><span class="kw"><b>rugiano coffee table</b><small>10/mes · gsc · pos 2.0</small></span><span class="kw"><b>rugiano table</b><small>10/mes · generica</small></span><span class="kw"><b>italian table</b><small>1,600/mes · generica</small></span><span class="kw"><b>marble table</b><small>9,900/mes · generica</small></span></div>
+  <div class="texto"><p>The Incanto is a <mark>Rugiano coffee table</mark>: an <mark>Italian table</mark> with two irregular tops — hammered brass below, marble above — on a central bronzed brass base. Made in Italy.</p><h4>TOPS AND FINISHES</h4><p>Upper top in marble; various refined marbles.</p><p>Lower top in hammered brass.</p><p>One base under the middle means this <mark>marble table</mark> has no corner legs; the marble over hammered brass is the contrast you see first.</p><h4>THREE SIZES</h4><p>All three are 12 5/8&quot; high, low in front of a sofa. The largest, 67 3/8&quot; W, spans a long sofa; measure yours before you choose a <mark>Rugiano table</mark> this low, and see the other coffee tables for a smaller footprint.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>incanto coffee</b> — es el nombre recortado</li><li><b>italian coffee table</b> — pocas impresiones</li><li><b>designer italian coffee table</b> — pocas impresiones</li><li><b>italian coffee tables</b> — pocas impresiones</li><li><b>modern italian coffee table</b> — pocas impresiones</li><li><b>coffee table</b> — no cumple las reglas del SEO</li><li><b>marble coffee table</b> — no cumple las reglas del SEO</li><li><b>coffee table in marble</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">BT</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ozz-box-transformable-coffee-table-01/" target="_blank" rel="noopener">Box Transformable Coffee Table to Dining Table</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">111 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Box Transformable Coffee Table to Dining Table</del>
+    <span class="l">H1 propuesto</span><ins>Box Transformable Coffee Table to <em>Rectangular</em>Dining Table <em>by Ozzio Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>box coffee to dining table</b><small>90/mes · gsc · pos 7.8</small></span><span class="kw"><b>box coffee table to dining table</b><small>10/mes · gsc · pos 8.1</small></span><span class="kw"><b>italian table</b><small>1,600/mes · generica</small></span></div>
+  <div class="texto"><p>The <mark>Box coffee to dining table</mark> is designed by Studio Ozeta for Ozzio Italia, with a metal base and extensions hidden inside the top. Made in Italy.</p><h4>TOP AND EXTENSIONS</h4><p>The top comes in wood, glass or Marble Glass, with extensions stored inside it: melamine for glass and Marble Glass, wood for wooden tops. The telescopic mechanism is synchronized.</p><h4>HEIGHT AND MOVEMENT</h4><p>Check the closed height first: at 9 7/8&quot; H and 47 1/4&quot; W, this <mark>box coffee table to dining table</mark> sits in front of a sofa. A gas piston holds the top at any height, and hidden wheels let you move this <mark>Italian table</mark> easily. Browse the extendable tables.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>transformable coffee table</b> — ya lo dice el H1 o es solo el modelo</li><li><b>coffee table that converts to dining table</b> — la ficha no dice &#x27;converts&#x27;</li><li><b>ozzio box</b> — ya hay dos de Search Console</li><li><b>dining and coffee table convertible</b> — orden invertido (tipo antes del modelo): no entra natural</li><li><b>box coffee dining table</b> — ya hay dos de Search Console</li><li><b>dining table</b> — no cumple las reglas del SEO</li><li><b>wood table</b> — no cumple las reglas del SEO</li><li><b>wood dining table</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">MF</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-pen-mami-floor-to-ceiling-lamp-01/" target="_blank" rel="noopener">Mami Floor to Ceiling Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill bad">Rechazada</span>
+      <span class="pill gris">3 intento(s)</span>
+      <span class="pill gris">105 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Mami Floor to Ceiling Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Mami Floor to <em>Glass</em>Ceiling Lamp <em>by Penta</em></ins></div>
+  <div class="kws"><span class="kw"><b>penta mami</b><small>20/mes · gsc · pos 9.5</small></span><span class="kw"><b>penta mami floor lamp</b><small>20/mes · gsc · pos 3.6</small></span><span class="kw"><b>penta lamp</b><small>10/mes · generica</small></span></div>
+  <div class="texto"><p>Designed by Umberto Asnago, the <mark>Penta Mami</mark> is a glass ceiling lamp that extends from floor to ceiling, with a metal structure in matt black or brushed bronze and blown white glass shades. Made in Italy.</p><h4>THE LIGHT</h4><p>Light source: 6x6W or 8x6W.</p><p>Color temperature: 2700K or 3000K.</p><h4>CHOOSING THE HEIGHT</h4><p>This <mark>Penta Mami floor lamp</mark> comes in three sizes, extra small to large, extending from 86 5/8&quot;min-98 3/8&quot;maxH up to 106 1/4&quot;min-118 1/8&quot;maxH. Check your ceiling height before ordering, because the range has to cover it. This <mark>Penta lamp</mark> is Ø12 5/8&quot; across, and the deepest version is 23 5/8&quot; deep. For other rooms, browse our floor lamps.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>mami penta</b> — ya hay dos de Search Console</li><li><b>floor to ceiling lamp</b> — ya hay dos de Search Console</li><li><b>mami light</b> — ya hay dos de Search Console</li><li><b>ceiling light</b> — no cumple las reglas del SEO</li><li><b>glass lamp</b> — no cumple las reglas del SEO</li><li><b>ceiling lamp</b> — no cumple las reglas del SEO</li><li><b>contemporary ceiling lamp</b> — no cumple las reglas del SEO</li><li><b>bronze lamp</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> El H1 dice &#x27;Mami Floor to Glass Ceiling Lamp by Penta&#x27;: el nombre real del producto es &#x27;Mami Floor to Ceiling Lamp&#x27; y se le insertó &#x27;Glass&#x27; en medio, dejando una denominación incoherente (&#x27;Floor to Glass Ceiling&#x27;) que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado). Aunque es menor, la apertura de la descripción lo llama &#x27;a glass ceiling lamp&#x27;, cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica).</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">PF</span></div><div>
+    <h3><a href="https://cassoni.com/product/cas-ci-pigalle-floor-lamp-01/" target="_blank" rel="noopener">Pigalle Floor Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">59 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Pigalle Floor Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Pigalle <em>Glass</em>Floor Lamp <em>by Cattelan Italia</em></ins></div>
+  <div class="kws"><span class="kw"><b>cattelan italia lamp</b><small>10/mes · generica</small></span><span class="kw"><b>italian lamp</b><small>390/mes · generica</small></span><span class="kw"><b>cattelan lighting</b><small>20/mes · gsc · pos 6.0</small></span><span class="kw"><b>glass lamp</b><small>6,600/mes · generica</small></span></div>
+  <div class="texto"><p>The Pigalle is a <mark>Cattelan Italia lamp</mark> by Oriano Favaretto: a glass floor lamp with a handcrafted artistic glass shade. Made in Italy.</p><h4>STRUCTURE AND LIGHT</h4><p>Titanium embossed lacquered steel frame.</p><p>Brushed iron grey details.</p><p>Integrated, energy-efficient LED lighting.</p><h4>WHERE IT WORKS</h4><p>Place this <mark>Italian lamp</mark> in a living room or a reading corner. At Ø14 5/8&quot; and 50&quot; high, a <mark>glass lamp</mark> fits a corner without floor space. If you are comparing <mark>Cattelan lighting</mark>, the glass shade is the design here. See all floor lamps.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>luxury floor lamp portugal</b> — pocas impresiones</li><li><b>italia lamp</b> — pocas impresiones</li><li><b>titanium lamp</b> — pocas impresiones</li><li><b>floor lamp</b> — no cumple las reglas del SEO</li><li><b>glass lamp</b> — no cumple las reglas del SEO</li><li><b>glass floor lamp</b> — no cumple las reglas del SEO</li><li><b>contemporary floor lamp</b> — no cumple las reglas del SEO</li><li><b>iron floor lamp</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article><article class="ficha">
+  <div class="cab"><div class="foto-caja"><span class="inicial">BB</span></div><div>
+    <h3><a href="https://cassoni.com/product/bubble-bobble-luxury-high-end-floor-lamp-arketipo/" target="_blank" rel="noopener">Bubble Bobble Floor Lamp</a></h3>
+    <div class="meta-linea">
+      <span class="pill ok">Aprobada</span>
+      <span class="pill gris">1 intento(s)</span>
+      <span class="pill gris">43 s</span>
+    </div>
+  </div></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>Bubble Bobble Floor Lamp</del>
+    <span class="l">H1 propuesto</span><ins>Bubble Bobble <em>Blown Glass</em>Floor Lamp <em>by Arketipo</em></ins></div>
+  <div class="kws"><span class="kw"><b>bobble lamp</b><small>170/mes · gsc · pos 5.6</small></span><span class="kw"><b>bobble floor lamp</b><small>140/mes · gsc · pos 9.0</small></span><span class="kw"><b>italian lamp</b><small>390/mes · generica</small></span><span class="kw"><b>blown glass lamp</b><small>590/mes · generica</small></span></div>
+  <div class="texto"><p>The Bubble <mark>Bobble floor lamp</mark> by Gino Carollo for Arketipo is an <mark>Italian lamp</mark> with three blown glass shades on a slim metal structure. Made in Italy.</p><h4>METAL AND GLASS</h4><p>Structure in brass, titanium or varnished micaceous brown.</p><p>Shades from white to transparent, or from smoked glass to transparent.</p><h4>HEIGHT AND BULBS</h4><p>At 59&quot; high, with a 22 3/8&quot; wide and 22&quot; deep footprint, this <mark>blown glass lamp</mark> fits beside a sofa. Bulbs are not included for the <mark>Bobble lamp</mark>. Compare it with the other floor lamps.</p></div>
+  <details class="desc"><summary>Las 8 descartadas y por qué</summary><ul><li><b>bobble light</b> — ya hay dos de Search Console</li><li><b>bubble floor lamps</b> — ya hay dos de Search Console</li><li><b>bobble lamp floor</b> — ya hay dos de Search Console</li><li><b>glass bubble floor lamp</b> — ya hay dos de Search Console</li><li><b>bubble floor lamp</b> — ya hay dos de Search Console</li><li><b>floor lamp</b> — no cumple las reglas del SEO</li><li><b>brass floor lamp</b> — no cumple las reglas del SEO</li><li><b>brass lamp</b> — no cumple las reglas del SEO</li></ul></details>
+  
+  <p class="val"><b>Validador:</b> sin observaciones</p>
+</article>
+</div></section><section id="rechazadas" hidden><div class="grid">
+  <div class="card"><h2>Por qué se rechazan</h2>
+  <p>Un rechazo honesto vale más que una tanda toda verde. El validador frena datos que no están en la ficha,
+  keywords forzadas y oraciones armadas sólo para meter una palabra. Estas fichas quedan sin escribir.</p></div>
+  <article class="ficha"><div class="cab"><div>
+  <h3><a href="https://cassoni.com/product/cas-pen-mami-floor-to-ceiling-lamp-01/" target="_blank" rel="noopener">Mami Floor to Ceiling Lamp</a></h3>
+  <div class="meta-linea"><span class="pill bad">Rechazada</span>
+  <span class="pill gris">Mami Floor to Glass Ceiling Lamp by Penta</span></div></div></div>
+  <p class="val">El H1 dice &#x27;Mami Floor to Glass Ceiling Lamp by Penta&#x27;: el nombre real del producto es &#x27;Mami Floor to Ceiling Lamp&#x27; y se le insertó &#x27;Glass&#x27; en medio, dejando una denominación incoherente (&#x27;Floor to Glass Ceiling&#x27;) que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado). Aunque es menor, la apertura de la descripción lo llama &#x27;a glass ceiling lamp&#x27;, cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica).</p></article>
+</div></section><section id="como" hidden><div class="grid">
+  <div class="card"><h2>Cómo decide, paso a paso</h2>
+  <p>Nada de esto lo decide el modelo: el modelo sólo redacta. Las reglas están en código y cualquiera puede leerlas
+  en el repo.</p></div>
+  <div class="pasos">
+    <div class="paso"><span class="n">01 · QUÉ FICHA</span><h3>Search Console</h3>
+      <p>Toma las fichas con demanda real (≥ 50 impresiones en 90 días) y descarta la cola sin clics. Ordena por
+      oportunidad, no por volumen: la consulta con 5.000 impresiones en posición 2 no tiene nada que ganar.</p></div>
+    <div class="paso"><span class="n">02 · QUÉ ES</span><h3>Tipo en inglés</h3>
+      <p>Del nombre y la categoría: <i>wall sconce</i>, <i>bar stool</i>, <i>coffee table</i>. En inglés de EE. UU.,
+      porque es como se busca.</p></div>
+    <div class="paso"><span class="n">03 · H1</span><h3>Lo que la gente busca</h3>
+      <p>Si el nombre ya se busca (≥ 1.000/mes) va nombre + marca. Si no, nombre + rasgo + tipo + marca. El rasgo es
+      el material que comparten todas las versiones, y entre esos el más buscado.</p></div>
+    <div class="paso"><span class="n">04 · KEYWORDS</span><h3>Tres fuentes, en código</h3>
+      <p>Consultas que la ficha ya atrae en Search Console, marca + tipo con volumen, y una genérica sólo si nombra
+      el material del H1. Se descartan las de categoría y las de otro producto.</p></div>
+    <div class="paso"><span class="n">05 · TEXTO</span><h3>DeepSeek con los ejemplos del SEO</h3>
+      <p>Las diez fichas que escribió el equipo SEO son el ejemplo del prompt. Apertura, dos secciones, un dato para
+      decidir la compra, medidas en pulgadas, enlace a la categoría, 60-110 palabras.</p></div>
+    <div class="paso"><span class="n">06 · CONTROL</span><h3>Reglas y un segundo modelo</h3>
+      <p>Los números se controlan en código contra los atributos reales de la ficha. Después un segundo modelo juzga
+      tono, datos inventados y keywords forzadas. Hasta tres intentos con los motivos; si no aprueba, no se escribe.</p></div>
+  </div>
+</div></section><section id="medicion" hidden><div class="grid">
+  <div class="card"><h2>Qué mide esto y qué no</h2>
+  <p>Esta tanda mide <b>calidad</b>: si el H1, las keywords y el texto están bien. Todavía no mide <b>resultado</b>:
+  si la ficha posiciona y recibe clics. Para eso hay que escribir en la tienda y esperar, y eso no se hizo.</p>
+  <ul class="limpia">
+    <li><b>Lo que sí dice esta página:</b> 29 de 30 fichas pasaron el validador, a
+    US$ 0.0142 por ficha, con el motivo de cada rechazo escrito.</li>
+    <li><b>Lo que no dice:</b> nada sobre posiciones ni clics. Y no prueba conversión: no hay acceso a pedidos.</li>
+    <li><b>El resorte que falta:</b> las fichas con más oportunidad ya están en posición 4-15 y reciben pocos clics.
+    Lo que destraba eso es el título y la meta descripción del resultado de Google, que hoy escribe el n8n.</li>
+  </ul></div>
+  <div class="card"><h2>El test de resultado, cuando se autorice</h2>
+  <table>
+    <tr><th>Diseño</th><td><b>40 fichas escritas + 40 testigo</b>, apareadas por posición e impresiones (diferencia de diferencias)</td></tr>
+    <tr><th>Métrica primaria</th><td>clics de la consulta objetivo</td></tr>
+    <tr><th>Poder</th><td>con 432 clics de base el ruido es ±21 (1 desvío): un efecto del 20% se ve a 4 desvíos; con 10 fichas no se ve nada</td></tr>
+    <tr><th>Lecturas</th><td>28 y 56 días después de escribir, con los 3 días de demora de Search Console descontados</td></tr>
+    <tr><th>Control negativo</th><td>el mismo análisis con 40 pares no tratados: si ese también «mejora», lo que se mide es la estación</td></tr>
+    <tr><th>Antes de escribir</th><td>botón de volver atrás probado (<span class="mono">tools/restaurar.py</span>) y una ficha escrita verificada desde afuera</td></tr>
+  </table></div>
+</div></section></main><footer><div class="wrap">Soma · agente SEO para Cassoni · página generada por
+<span class="mono">tools/landing_evaluacion.py</span> a partir del JSON de la corrida. Sin datos de clientes:
+todo sale de fichas públicas de cassoni.com.</div></footer>
+<script>
+const tabs = [...document.querySelectorAll('.tabs button')];
+function show(id){
+  tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = (s.id !== id));
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+show((location.hash || '').slice(1) && document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : 'resumen');
+</script></body></html>

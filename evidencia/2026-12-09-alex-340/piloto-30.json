@@ -1,0 +1,1852 @@
+{
+ "meta": {
+  "modo": "reescritura",
+  "llm": "deepseek-flash",
+  "commit": "5cb51e7f10c70e7b1a13a41482806c38f9d24332",
+  "codigo_con_cambios_sin_commit": false,
+  "dry_run": true,
+  "paralelo": 5,
+  "relleno": "marca_modelo (< 1)",
+  "costos": {
+   "tokens_in": 215244,
+   "tokens_out": 333592,
+   "cache_hit": 136576,
+   "cache_miss": 78668,
+   "usd": 0.42473036,
+   "llamadas": 81,
+   "dfs_usd": 0.0,
+   "dfs_por_tipo": {}
+  }
+ },
+ "fichas": [
+  {
+   "url": "https://cassoni.com/product/cas-lon-excelsior-table-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Excelsior Table",
+   "h1": "Excelsior Marble Dining Table by Longhi",
+   "descripcion": "<p>The Excelsior table is a rectangular dining table in marble designed by Giuseppe Iasparra for Longhi, on a leather-covered base with a machined metal core. Made in Italy.</p><h2>MARBLE TOP AND BASE</h2><p>The marble table top is 3/4\" thick with a 3/4\" bevel. The base is quilted in vertical ribbing or finished with the 3D \"Sequence\" decoration in P3 Suede leather.</p><h2>TWO WIDTHS</h2><ul><li>98 3/8\" W x 43 1/4\" D x 29 1/2\" H</li><li>110 1/4\" W x 43 1/4\" D x 29 1/2\" H</li></ul><p>The two sizes differ in width only. Check the length against your wall before ordering this Italian table. See all <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">fixed dining tables</a>.</p>",
+   "descripcion_original": "<p>Excelsior is an Italian designer table with base made of an external side in wood upholstered and quilted with vertical ribbing or with 3D “Sequence” decoration in P3 Suede leather, and with an internal section machined in ground metal and with laser cut “Sequence” decoration in different finishes. Undertop covered in sophisticated leather from the range, coordinated with the base. Top surface in 3/4” marble with 3/4” bevel. A luxury and high-end table that will enhance any Glamour living room. Made in Italy.</p>\n",
+   "keywords": [
+    "italian table",
+    "excelsior table",
+    "dining table in marble",
+    "marble table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "italian table",
+     "origen": "generica",
+     "volumen": 1600,
+     "por_que": "el tipo de producto (1600/mes)",
+     "volume": 1600,
+     "impressions": null
+    },
+    {
+     "keyword": "excelsior table",
+     "origen": "gsc",
+     "impresiones": 3,
+     "posicion": 1.7,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (3 impresiones; para llegar al mínimo de 3)",
+     "volume": 10,
+     "impressions": 3
+    },
+    {
+     "keyword": "dining table in marble",
+     "origen": "generica",
+     "volumen": 12100,
+     "volume": 12100,
+     "por_que": "el material del H1 con el tipo"
+    },
+    {
+     "keyword": "marble table",
+     "origen": "generica",
+     "volumen": 9900,
+     "volume": 9900,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: excelsior furniture italy (gsc, vol 30), italian table (generica, vol 1600), excelsior table (gsc, vol 10) | descartadas: dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO); dining table in wood (no cumple las reglas del SEO); marble dining table (no cumple las reglas del SEO); dining table in marble (no cumple las reglas del SEO); marble table (no cumple las reglas del SEO); marble and wood table (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador, materiales, base quilted/Sequence en P3 Suede, núcleo de metal mecanizado, tapa de mármol de 3/4\" con bisel de 3/4\", dos anchos, Made in Italy, forma rectangular) salen de la ficha. El H1 identifica producto, material y marca; no hay contradicciones ni keywords usadas con otro sentido.",
+    "omitidas": [
+     {
+      "keyword": "excelsior furniture italy",
+      "motivo": "La ficha es una mesa, no una línea de muebles: la frase obliga a llamarla 'furniture' y a encadenar 'Italy' en una construcción que no suena natural en inglés."
+     }
+    ],
+    "mismo_nombre": [],
+    "tipo": "dining table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/fixed-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 102.7,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-dvhc-hermes-table-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Hermes Table",
+   "h1": "Hermes Marble and Wood Dining Table by DV Home Collection",
+   "descripcion": "<p>The Hermes dining table by DV Home Collection has a curved or elliptical top on a high-end stainless steel base. Made in Italy.</p><h2>MARBLE, WOOD OR LACQUER</h2><p>You choose the top: a marble and wood table or a lacquered one, since every Hermes marble table uses the same stainless steel base. Lacquer comes in glossy or matt.</p><h2>SIZES AND SHAPES</h2><p>All sizes are 31\" H: the 110 1/4\" W top comes in 47 1/4\" or 51 1/8\" depth, the 94 1/2\" W in 47 1/4\". Check the 51 1/8\" depth against your room, or browse our <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">fixed dining tables</a>.</p>",
+   "descripcion_original": "<p>Part of the exclusive Hermes collection, this Italian fixed table is composed of a high-end stainless steel base, an elegant top available in a wide range of marble, wood or lacquered options.</p>\n<p>Characterized for its elegance, this Glamour piece of furniture will surely embellish your dining area with sophistication. Made in Italy.</p>\n",
+   "keywords": [
+    "hermes dining table",
+    "hermes marble table",
+    "marble and wood table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "hermes dining table",
+     "origen": "gsc",
+     "impresiones": 443,
+     "posicion": 13.2,
+     "volumen": 50,
+     "por_que": "ya aparece en Google (443 impresiones)",
+     "volume": 50,
+     "impressions": 443
+    },
+    {
+     "keyword": "hermes marble table",
+     "origen": "gsc",
+     "impresiones": 3,
+     "posicion": 10,
+     "volumen": 40,
+     "por_que": "ya aparece en Google (3 impresiones)",
+     "volume": 40,
+     "impressions": 3
+    },
+    {
+     "keyword": "marble and wood table",
+     "origen": "generica",
+     "volumen": 720,
+     "por_que": "el material del H1 con el tipo (720/mes)",
+     "volume": 720,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: hermes dining table (gsc, vol 50), hermes marble table (gsc, vol 40), marble and wood table (generica, vol 720) | descartadas: hermes table (es el nombre tal cual (queda de reserva para el mínimo)); table hermes (orden invertido (tipo antes del modelo): no entra natural); hermes coffee table (la ficha no dice 'coffee'); hermes tables (ya hay dos de Search Console); hermes pool table (la ficha no dice 'pool'); dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "La descripción es coherente con la ficha: base de acero inoxidable, tapa curved/elliptical, opciones marble/wood/lacquer (glossy o matt), Made in Italy y las tres medidas (110 1/4\" y 94 1/2\" de ancho, 47 1/4\" y 51 1/8\" de fondo, 31\" de alto) están bien reflejadas. Las keywords aparecen de forma integrada y con el sentido correcto; no hay datos inventados ni contradicciones.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 9597,
+      "name": "Hermes Table",
+      "marca": "DV Home Collection",
+      "url": "https://cassoni.com/product/cas-dvhc-hermes-round-table-01/",
+      "medida": "Ø63 x 31\"H, Ø63 x 31\"Hㅤ, Ø70\"7/8 x 31\"H, Ø70\"7/8 x 31\"Hㅤ"
+     }
+    ],
+    "tipo": "dining table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/fixed-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 2,
+   "segundos": 128.6,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ci-valentino-table-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Valentino Table",
+   "h1": "Valentino Glass Dining Table by Cattelan Italia",
+   "descripcion": "<p>The Cattelan Valentino dining table, designed by Emanuele Zenere, has a clear glass top on a Canaletto walnut or burned oak base with a marble cylinder. Made in Italy.</p><h2>GLASS TOP AND BASE</h2><p>This dining table in glass has a 5/8\" top, 1/2\" on the shaped version. Choose Canaletto walnut or burned oak for the base, and Travertine, black Marquina or white Carrara marble for the cylinder.</p><h2>FIVE SIZES</h2><p>The Valentino table comes in five sizes, from 78 3/4\" W x 39 3/8\" D to 94 1/2\" W x 45 1/4\" D. The 86 5/8\" top is rectangular, rounded or oval; check the depth, since the oval reaches 43 1/4\". See all <a href=\"https://cassoni.com/product-category/furniture/dining-room/fixed-tables/\">fixed dining tables</a>.</p>",
+   "descripcion_original": "<p>Valentino is a luxury Italian designer fixed dining table with a Canaletto walnut or burned oak base and cylinder in Travertine, black Marquina or white Carrara marble. This Contemporary Italian collection features a 5/8\" clear glass top, laid on the base; for the shaped top: 1/2\" thick.</p>\n<p>Made in Italy.</p>\n",
+   "keywords": [
+    "valentino dining table",
+    "cattelan valentino",
+    "valentino table",
+    "dining table in glass"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "valentino dining table",
+     "origen": "gsc",
+     "impresiones": 27,
+     "posicion": 9.0,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (27 impresiones)",
+     "volume": 20,
+     "impressions": 27
+    },
+    {
+     "keyword": "cattelan valentino",
+     "origen": "gsc",
+     "impresiones": 4,
+     "posicion": 9,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (4 impresiones)",
+     "volume": 10,
+     "impressions": 4
+    },
+    {
+     "keyword": "valentino table",
+     "origen": "gsc",
+     "impresiones": 13,
+     "posicion": 5.9,
+     "volumen": 40,
+     "por_que": "ya aparece en Google (13 impresiones; para llegar al mínimo de 3)",
+     "volume": 40,
+     "impressions": 13
+    },
+    {
+     "keyword": "dining table in glass",
+     "origen": "generica",
+     "volumen": 8100,
+     "volume": 8100,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: valentino dining table (gsc, vol 20), cattelan valentino (gsc, vol 10), valentino table (gsc, vol 40) | descartadas: valentino coffee table (la ficha no dice 'coffee'); valentino cattelan (ya hay dos de Search Console); dining table (no cumple las reglas del SEO); rectangular dining table (no cumple las reglas del SEO); marble dining table (no cumple las reglas del SEO); dining table in marble (no cumple las reglas del SEO); marble table (no cumple las reglas del SEO); walnut dining table (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador, materiales de base y cilindro, opciones de mármol, espesores de vidrio, cinco configuraciones de tamaño y formas, Made in Italy) provienen de la ficha; no hay contradicciones ni keywords forzadas: 'Cattelan Valentino dining table' y 'Valentino table' aparecen en oraciones con información real, y el H1 identifica el producto por su material distintivo (vidrio).",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "dining table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/fixed-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 87.8,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-mor-pebble-rubble-sofa-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Pebble Rubble Sofa",
+   "h1": "Pebble Rubble Fabric Sofa by Moroso",
+   "descripcion": "<p>Designed by Front, the Pebble Rubble is a pebble sofa for Moroso: rounded, armless volumes that look like rocks softened by an organic layer, upholstered in fabric. Made in Italy.</p>\n<h2>SIZES AND DEPTH</h2>\n<p>Widths run from 87\" W to 102 3/8\" W, and the deepest version of this pebble couch is 62 1/8\" D, so measure the room first. Back heights go from 29 1/2\" H to 35\" H.</p>\n<h2>FIXED FABRIC COVERS</h2>\n<p>This Moroso sofa is a fabric sofa in all six versions, with covers that are not removable, so pick the fabric carefully. Ottomans and decorative cushions are optional. Browse our <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "descripcion_original": "<p>The innovative Pebble Rubble design conveys a message that transcends the functions and qualities of a common seat. The most evident characteristic is the similarity of the upholstered volumes to those massive rocks, polished by the tireless rain and wind and cloaked by an organic or plant layer capable of softening its roughness and making the surfaces comfortable and welcoming. A scenic installation that doesn’t stop at simply simulating, but rests on a lengthy research during which the designers investigated the therapeutic benefits that nature has on people’s physical and mental health, as well as the cultural and psychological significance of natural environments, in particular those found in the designers’ native Sweden.</p>\n<p>These exclusive Italian sofas are composed of elements in polyurethane foam with differentiated density, covered with polyester fiber and with internal wooden structure. Backrests made with a lightweight composite structure in polymeric materials and polyurethane foam with a wooden base. Glides in black polypropylene screwed to the structure. The covers of this collection are offered in fabric and are not removable. Also optional ottomans and decorative cushions are offered to complement these versatile lounge chairs. Made in Italy.</p>\n",
+   "keywords": [
+    "pebble sofa",
+    "pebble couch",
+    "moroso sofa"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "pebble sofa",
+     "origen": "gsc",
+     "impresiones": 605,
+     "posicion": 4.2,
+     "volumen": 480,
+     "por_que": "ya aparece en Google (605 impresiones)",
+     "volume": 480,
+     "impressions": 605
+    },
+    {
+     "keyword": "pebble couch",
+     "origen": "gsc",
+     "impresiones": 332,
+     "posicion": 3.6,
+     "volumen": 480,
+     "por_que": "ya aparece en Google (332 impresiones)",
+     "volume": 480,
+     "impressions": 332
+    },
+    {
+     "keyword": "moroso sofa",
+     "origen": "generica",
+     "volumen": 170,
+     "por_que": "marca + tipo (170/mes)",
+     "volume": 170,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: pebble sofa (gsc, vol 480), pebble couch (gsc, vol 480), moroso sofa (generica, vol 170) | descartadas: pebble rubble sofa (es el nombre tal cual (queda de reserva para el mínimo)); moroso pebble rubble (ya hay dos de Search Console); pebble rubble sofas (ya hay dos de Search Console); pebble rubble (es el nombre recortado); moroso pebble sofa (ya hay dos de Search Console); pebble sofa moroso (ya hay dos de Search Console); sofa pebble (orden invertido (tipo antes del modelo): no entra natural); moroso pebble (ya hay dos de Search Console)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (medidas, tapizado fijo no removible, armless, ottomans y cojines opcionales, Made in Italy, diseñador Front, seis versiones) coinciden con la ficha; las keywords están integradas con naturalidad y el H1 identifica material y producto.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "sofa",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 100.2,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-mor-gogan-sofa-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Gogan Sofa",
+   "h1": "Gogan Fabric Sofa by Moroso",
+   "descripcion": "<p>The Moroso Gogan sofa is a fabric sofa by Patricia Urquiola, with an irregular seat that tilts toward the back and a low backrest. Made in Italy.</p><h2>WIDTHS AND SEAT</h2><p>Two widths, 122\" W and 99 5/8\" W, both 27 1/2\" H with a 17 3/8\" seat height. The deeper one is 50 3/8\", so check your space.</p><h2>COVER AND STRUCTURE</h2><p>Every Moroso Gogan has a removable fabric cover over a wooden structure with polyurethane foam in differentiated densities and polyester fiber.</p><p>Gogan takes its name from the Japanese stones shaped by wind and water: solid, but soft enough to lie on. This Moroso sofa rests on black polypropylene glides. Browse all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "descripcion_original": "<p>Gogan is the name given to the Japanese stones placed on the banks of rivers and lakes to protect and embellish the shores. The shapes of the Italian Gogan collection, are in fact reminiscent of soft stones sculpted by wind and water, solid but at the same time soft, on which you can lie down. This innovative sofa features a wooden structure covered with polyurethane foam in differentiated densities and polyester fiber and glides in black polypropylene screwed to the structure. The cover, offered in fabric, is removable.</p>\n<p>The refined seat is soft and irregular and the seat is slightly inclined towards the back; this gives the pieces of the collection extreme comfort and allows the backrest to be kept lower. The backrest and seat are joined by buttresses that give an idea of ​​lightness. Made in Italy.</p>\n",
+   "keywords": [
+    "moroso gogan sofa",
+    "moroso gogan",
+    "moroso sofa"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "moroso gogan sofa",
+     "origen": "gsc",
+     "impresiones": 57,
+     "posicion": 8.0,
+     "volumen": 30,
+     "por_que": "ya aparece en Google (57 impresiones)",
+     "volume": 30,
+     "impressions": 57
+    },
+    {
+     "keyword": "moroso gogan",
+     "origen": "gsc",
+     "impresiones": 36,
+     "posicion": 16.4,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (36 impresiones)",
+     "volume": 20,
+     "impressions": 36
+    },
+    {
+     "keyword": "moroso sofa",
+     "origen": "generica",
+     "volumen": 170,
+     "por_que": "marca + tipo (170/mes)",
+     "volume": 170,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: moroso gogan sofa (gsc, vol 30), moroso gogan (gsc, vol 20), moroso sofa (generica, vol 170) | descartadas: gogan (es el nombre recortado); gogan sofa (es el nombre tal cual (queda de reserva para el mínimo)); gogan sofa moroso (ya hay dos de Search Console); gogan moroso (ya hay dos de Search Console); gogan armchair (la ficha no dice 'armchair'); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); curved sofa (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (medidas, alturas, estructura, materiales, glides, Made in Italy, diseñadora, origen del nombre) provienen de la ficha; no hay contradicciones ni keywords forzadas y el H1 identifica producto, material y marca.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "sofa",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 91.5,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-rug-pierre-sofa-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Pierre Sofa",
+   "h1": "Pierre Upholstered Sofa by Rugiano",
+   "descripcion": "<p>The Rugiano Pierre sofa is a modular upholstered sofa on a bronze metal base, with a straight frame and armrests. Made in Italy.</p><h2>TWO WIDTHS</h2><p>This Rugiano sofa comes in 104 3/4\" W or 120 1/2\" W, both 43 1/4\" D x 28\" H. Pick the wider one if the Pierre couch has to fill a long wall.</p><h2>UPHOLSTERY</h2><ul><li>Fabric or leather.</li><li>Seat with a smooth finish or Baguette embroidery.</li></ul><p>Baguette embroidery covers the seat; the smooth finish leaves it plain. Compare sizes with other <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a> before you order.</p>",
+   "descripcion_original": "<p>Here is a modular sofa name Pierre. It comes with a high-end base made in Bronze metal as well as the refined details. It can be upholstered either in fabric or leather. Also, the stylish seat can be made with Baguette embroidery or with smooth finish. An Italian furniture piece perfect for any Interior Design project with a Glamour style.Made in Italy.</p>\n",
+   "keywords": [
+    "rugiano pierre sofa",
+    "pierre couch",
+    "rugiano sofa"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "rugiano pierre sofa",
+     "origen": "gsc",
+     "impresiones": 55,
+     "posicion": 5.2,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (55 impresiones)",
+     "volume": 20,
+     "impressions": 55
+    },
+    {
+     "keyword": "pierre couch",
+     "origen": "gsc",
+     "impresiones": 35,
+     "posicion": 4.7,
+     "volumen": 30,
+     "por_que": "ya aparece en Google (35 impresiones)",
+     "volume": 30,
+     "impressions": 35
+    },
+    {
+     "keyword": "rugiano sofa",
+     "origen": "generica",
+     "volumen": 10,
+     "por_que": "marca + tipo (10/mes)",
+     "volume": 10,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: rugiano pierre sofa (gsc, vol 20), pierre couch (gsc, vol 30), rugiano sofa (generica, vol 10) | descartadas: pierre sofa (es el nombre tal cual (queda de reserva para el mínimo)); sofa pierre (orden invertido (tipo antes del modelo): no entra natural); rugiano pierre (ya hay dos de Search Console); rugiano sofa (ya hay dos de Search Console); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (base de metal bronce, modular, tapizado en tela o cuero, asiento liso o con bordado Baguette, Made in Italy, medidas 104 3/4\" y 120 1/2\" W x 43 1/4\" D x 28\" H, forma recta con apoyabrazos) coinciden con la ficha; el H1 identifica el producto por material y tipología, y las keywords se integran sin forzar el sentido.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "sofa",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 78.2,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-i4m-euclideo-desk-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Euclideo Desk",
+   "h1": "Euclideo Wood Desk by 4 Mariani",
+   "descripcion": "<p>The Euclideo desk by 4 Mariani is an italian designer desk by Pietro Ferruccio Laviani: a floating wood top on a black painted steel frame, with a left or right return unit. Made in Italy.</p><h2>DRAWERS AND STORAGE</h2><p>The return cabinet has 4 drawers and 2 doors with push & pull opening; outside, an open unit with one shelf.</p><h2>TOP AND FINISHES</h2><p>Top in leather, saddle leather, ebony-type wood veneer or RAL lacquered MDF.</p><p>At 110 1/4\" W and 90 1/2\" D, this wood desk needs a large office; check the version before you order, and browse our <a href=\"https://cassoni.com/product-category/furniture/office/office-desks-drawers/\">italian desks</a>.</p>",
+   "descripcion_original": "<p>Luxury Italian desk available in different finishes: leather, saddle leather, ebony type wood and RAL lacquering. This exclusive design consists of a single block both the desk top and a right or left extension unit. The desk top rests on a black painted steel frame, made with 5/8” thick plates welded or fixed together by bolts. This frame is then fixed to the return cabinet made of particle board panel veneered in ebony type wood or in lacquered MDF in one of the RAL colors of the collection. The inner side of this return cabinet is equipped with 4 drawers and 2 doors all with push &amp; pull opening system, while on the external side there is a open unit with one shelf. The desk top is made of particle board panel veneered in wood, covered in leather or saddle leather or in lacquered MDF. Under the top there is a steel covering element covered in black saddle leather.</p>\n<p>This executive Italian desk is utterly unique, elegant and sophisticated. A high-end Italian furniture piece whose \"floating\" top will amaze any guests or clients.</p>\n<p>Made in Italy.</p>\n",
+   "keywords": [
+    "italian desks",
+    "euclideo desk",
+    "italian designer desk"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "italian desks",
+     "origen": "gsc",
+     "impresiones": 6,
+     "posicion": 8.8,
+     "volumen": 140,
+     "por_que": "ya aparece en Google (6 impresiones)",
+     "volume": 140,
+     "impressions": 6
+    },
+    {
+     "keyword": "euclideo desk",
+     "origen": "gsc",
+     "impresiones": 8,
+     "posicion": 4.1,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (8 impresiones; para llegar al mínimo de 3)",
+     "volume": 10,
+     "impressions": 8
+    },
+    {
+     "keyword": "italian designer desk",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 12,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (2 impresiones)"
+    }
+   ],
+   "seleccion": "elegidas: italian desks (gsc, vol 140), euclideo desk (gsc, vol 10), 4mariani desk (gsc, vol s/d) | descartadas: euclideo (es el nombre recortado); high-end italian luxury home boss desk quote (pocas impresiones); expensive desks (pocas impresiones); expensive home office (pocas impresiones); italian designer desk (pocas impresiones); desk (no cumple las reglas del SEO); wood desk (no cumple las reglas del SEO); lacquered desk (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador, marco de acero negro, medidas, 4 cajones y 2 puertas con push & pull, estante exterior, acabados, Made in Italy, versión izquierda/derecha) coinciden con la ficha; el H1 identifica producto, marca y material; las keywords están integradas con sentido y el tono es informativo, sin relleno.",
+    "reservas_usadas": [
+     "italian designer desk"
+    ],
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "desk",
+    "url_categoria": "https://cassoni.com/product-category/furniture/office/office-desks-drawers/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 2,
+   "segundos": 128.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ci-nasdaq-desk-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Nasdaq Desk",
+   "h1": "Nasdaq Wood Desk by Cattelan Italia",
+   "descripcion": "<p>Nasdaq is a wood desk by Cattelan Italia, designed by Paolo Cattelan, with a top and drawers in Canaletto walnut or Heritage oak and legs in graphite embossed lacquered steel. Made in Italy.</p>\n<h2>DRAWER PLACEMENT</h2>\n<p>The Cattelan Nasdaq desk has a drawer in the same wood as the top. On size A you can fix it on either side; on size B only facing the shortest side.</p>\n<h2>SIZES AND DEPTH</h2>\n<p>The Cattelan Italia Nasdaq desk comes in 102 3/8\" W x 47 1/4\" D x 29 1/2\" H and 84 5/8\" W x 39 3/8\" D x 29 1/2\" H. Measure your room before you order this Cattelan Italia desk, then browse other <a href=\"https://cassoni.com/product-category/furniture/office/office-desks-drawers/\">executive desks</a>.</p>",
+   "descripcion_original": "<p>Nasdaq is a high-end Italian designer desk with top and drawers in Canaletto walnut or Heritage oak. Leg in graphite embossed lacquered steel. On size A the drawer can be fixed on both sides of the desk; on size B it can be fixed only facing the shortest side. This luxury Italian furniture piece is Ideal for using in Contemporary Interior Design projects. Made in Italy.</p>\n",
+   "keywords": [
+    "cattelan nasdaq desk",
+    "cattelan italia nasdaq desk",
+    "cattelan italia desk"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "cattelan nasdaq desk",
+     "origen": "gsc",
+     "impresiones": 34,
+     "posicion": 8.8,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (34 impresiones)",
+     "volume": 10,
+     "impressions": 34
+    },
+    {
+     "keyword": "cattelan italia nasdaq desk",
+     "origen": "gsc",
+     "impresiones": 27,
+     "posicion": 7.2,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (27 impresiones)",
+     "volume": 10,
+     "impressions": 27
+    },
+    {
+     "keyword": "cattelan italia desk",
+     "origen": "generica",
+     "volumen": 20,
+     "por_que": "marca + tipo (20/mes)",
+     "volume": 20,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: cattelan nasdaq desk (gsc, vol 10), cattelan italia nasdaq desk (gsc, vol 10), cattelan italia desk (generica, vol 20) | descartadas: nasdaq desk (es el nombre tal cual (queda de reserva para el mínimo)); nasdaq cattelan (ya hay dos de Search Console); cattelan nasdaq (ya hay dos de Search Console); cattelan italia nasdaq (ya hay dos de Search Console); nasdaq cattelan italia (ya hay dos de Search Console); cattelan italia desk (ya hay dos de Search Console); cattelan desk (ya hay dos de Search Console); desk (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (materiales, nogal Canaletto/roble Heritage, patas de acero lacado grafito, colocación del cajón según tamaño A/B, medidas y Made in Italy) coinciden con la ficha; el H1 identifica el producto por tipo y material, y las keywords se integran con sentido sin frases forzadas.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "desk",
+    "url_categoria": "https://cassoni.com/product-category/furniture/office/office-desks-drawers/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 52.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ra-pegaso-desk-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Pegaso Desk",
+   "h1": "Pegaso Wood and Glass Desk by Reflex",
+   "descripcion": "<p>Designed by Tulczinsky, the Pegaso is a glass and wood desk by Reflex with an extendable top: one wooden side in a choice of finishes, one in 3/4\" thick glass. Made in Italy.</p><h2>TOP AND STORAGE</h2><p>No drawers or shelves: this italian desk gives the whole footprint to the working surface, and a cable hole is optional.</p><h2>SIZE AND PLACEMENT</h2><p>At 35 3/8\" deep, it works in a home office. Measure before you extend the top: fully open, this luxury italian office desk reaches 94 1/2\" wide, from 70 7/8\" closed. See all <a href=\"https://cassoni.com/product-category/furniture/office/office-desks-drawers/\">office desks</a>.</p>",
+   "descripcion_original": "<p>Pegaso is a luxury Italian designer desk with extendable top, with 1 wooden side available in elegant finishes and 1 side in 3/4\" thick glass. Optional cable hole. This Italian desk is great for using in Contemporary Interior Designer projects. Made in Italy.</p>\n",
+   "keywords": [
+    "glass and wood desk",
+    "italian desk",
+    "luxury italian office desk"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "glass and wood desk",
+     "origen": "generica",
+     "volumen": 210,
+     "por_que": "el material del H1 con el tipo (210/mes)",
+     "volume": 210,
+     "impressions": null
+    },
+    {
+     "keyword": "italian desk",
+     "origen": "generica",
+     "volumen": 140,
+     "por_que": "el tipo de producto (140/mes)",
+     "volume": 140,
+     "impressions": null
+    },
+    {
+     "keyword": "luxury italian office desk",
+     "origen": "gsc",
+     "impresiones": 4,
+     "posicion": 9,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (4 impresiones; para llegar al mínimo de 3)",
+     "volume": 10,
+     "impressions": 4
+    }
+   ],
+   "seleccion": "elegidas: glass and wood desk (generica, vol 210), italian desk (generica, vol 140), luxury italian office desk (gsc, vol 10) | descartadas: italian desks (pocas impresiones); glass modern office desk (pocas impresiones); italian designer desk (pocas impresiones); italian office desk (pocas impresiones); luxury italian office furniture (pocas impresiones); desk (no cumple las reglas del SEO); wood desk (no cumple las reglas del SEO); glass desk (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos coinciden con la ficha: designer Tulczinsky, tapa extensible, un lateral de madera con acabados, otro de vidrio de 3/4\", sin almacenamiento, agujero para cables opcional, Made in Italy y medidas 70 7/8\"-94 1/2\" W x 35 3/8\" D. Las keywords (glass and wood desk, italian desk, luxury italian office desk) están integradas con naturalidad y sin contradecir ningún atributo; el H1 es coherente con la descripción.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 259335,
+      "name": "Pegaso Desk",
+      "marca": "Carpanelli",
+      "url": "https://cassoni.com/product/pegaso-stylish-desk-carpanelli/",
+      "medida": "51”1/8W x 24”3/8D x 32”1/4H"
+     }
+    ],
+    "tipo": "desk",
+    "url_categoria": "https://cassoni.com/product-category/furniture/office/office-desks-drawers/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 37.4,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-pc-totem-tv-stand-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Totem TV Stand",
+   "h1": "Totem TV Wood Stand by Pacini & Cappellini",
+   "descripcion": "<p>Designed by Fabio Rebosio for Pacini & Cappellini, this tv totem is a wooden column on a fixed or 360° swivel base. Made in Italy.</p><h2>PANEL AND SHELF</h2><p>The italian stand is ready for universal TV holders and takes a tempered clear glass shelf, 3/8\" thick. An optional cable hole hides cords; the plexiglas panel comes in white or black.</p><h2>BASE AND WIDTHS</h2><p>This wood stand comes in 31 1/2\" W or 59\" W, both 19 5/8\" D x 57 7/8\" H. The base is covered in polished super-mirror finish: pick fixed or swivel. For a high end tv stand in a living room or bedroom, see our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
+   "descripcion_original": "<p>The Italian Totem TV stand comes with a refined wooden column placed on a fixed or 360° swivel base covered with polished super-mirror finish. The column tv panel is made in veneered wood or in fiberboard, ready for universal TV holders. Shelf in tempered clear glass (3/8” thick). Available in the standard version and in the version with white or black plexiglas panel. Ideal for sophisticated living rooms or bedrooms. Made in Italy.</p>\n",
+   "keywords": [
+    "tv totem",
+    "italian stand",
+    "high end tv stand"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "tv totem",
+     "origen": "gsc",
+     "impresiones": 25,
+     "posicion": 2.3,
+     "volumen": 30,
+     "por_que": "ya aparece en Google (25 impresiones)",
+     "volume": 30,
+     "impressions": 25
+    },
+    {
+     "keyword": "italian stand",
+     "origen": "generica",
+     "volumen": 1900,
+     "por_que": "el tipo de producto (1900/mes)",
+     "volume": 1900,
+     "impressions": null
+    },
+    {
+     "keyword": "high end tv stand",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 27,
+     "volumen": 170,
+     "por_que": "ya aparece en Google (2 impresiones)"
+    }
+   ],
+   "seleccion": "elegidas: tv totem stand (gsc, vol 10), tv totem (gsc, vol 30), italian stand (generica, vol 1900) | descartadas: totem tv stand (es el nombre tal cual (queda de reserva para el mínimo)); totem tv (es el nombre recortado); high end tv stand (ya hay dos de Search Console); tv totem vertical (la ficha no dice 'vertical'); stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); glass stand (no cumple las reglas del SEO); swivel stand (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador Fabio Rebosio, columna de madera, base fija o giratoria 360° con acabado super-mirror, repisa de vidrio templado de 3/8\", panel de plexiglás blanco o negro, opción de agujero para cables, medidas 31 1/2\" o 59\" W, Made in Italy, uso en living o dormitorio) coinciden con la ficha. El H1 identifica el producto por material y tipología, y las keywords (tv totem, italian stand, high end tv stand) están integradas con sentido.",
+    "reservas_usadas": [
+     "high end tv stand"
+    ],
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "stand",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 3,
+   "segundos": 182.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ra-prisma-tv-mirror-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Prisma TV Mirror",
+   "h1": "Prisma TV Glass Wall Mirror by Reflex",
+   "descripcion": "<p>The Prisma TV is a tv mirror by Reflex: a Supersilver glass mirror 1/8\" thick with a 45º bevel that conceals the television behind it. Made in Italy.</p>\n<h2>SCREEN AND LIGHTING</h2>\n<p>The Prisma mirror takes an LED TV up to 2 3/4\" thick, with the screen at the bottom or in the middle. LED lighting between mirror and frame is optional, and so are USB-HDMI ports.</p>\n<h2>SIZES AND FINISHES</h2>\n<p>Three sizes, up to 88 5/8\" W x 88 5/8\" H; the glass frame comes in several finishes. All are 4 3/4\" deep and wall-mounted, so measure first. This Reflex mirror hangs above one of our <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>.</p>",
+   "descripcion_original": "<p>High-end Prisma TV Mirror (TV container) in Supersilver glass, 1/8” thick with 45º bevel. The frame of this spectacular Italian furniture piece is in glass, available in various elegant finishes. This exclusive TV mirror is for LED TV with 2”3/4 maximum thickness. Optional LED lighting between the mirror and the frame and optional USB-HDMI connections on the frame. A Contemporary designer TV mirror, the perfect solution for sophisticated Interior Design projects. Made in Italy.</p>\n",
+   "keywords": [
+    "tv mirror",
+    "prisma mirror",
+    "reflex mirror",
+    "glass mirror"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "tv mirror",
+     "origen": "gsc",
+     "impresiones": 4,
+     "posicion": 10,
+     "volumen": 9900,
+     "por_que": "ya aparece en Google (4 impresiones)",
+     "volume": 9900,
+     "impressions": 4
+    },
+    {
+     "keyword": "prisma mirror",
+     "origen": "gsc",
+     "impresiones": 3,
+     "posicion": 5,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (3 impresiones)",
+     "volume": 10,
+     "impressions": 3
+    },
+    {
+     "keyword": "reflex mirror",
+     "origen": "generica",
+     "volumen": 90,
+     "por_que": "marca + tipo (90/mes)",
+     "volume": 90,
+     "impressions": null
+    },
+    {
+     "keyword": "glass mirror",
+     "origen": "generica",
+     "volumen": 2400,
+     "volume": 2400,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: tv mirror (gsc, vol 9900), prisma mirror (gsc, vol 10), reflex mirror (generica, vol 90) | descartadas: designer tv mirrors (ya hay dos de Search Console); tv mirror frame (ya hay dos de Search Console); reflex mirror (ya hay dos de Search Console); mirror reflex (ya hay dos de Search Console); prismatv (pocas impresiones); wall mirror (no cumple las reglas del SEO); mirror mirror wall mirror (no cumple las reglas del SEO); glass mirror (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos coinciden con la ficha: Supersilver glass de 1/8\" con bisel de 45º, TV LED de hasta 2 3/4\" de grosor, versión de pantalla abajo o al centro, LED y puertos USB-HDMI opcionales, tres tamaños hasta 88 5/8\" W x 88 5/8\" H, 4 3/4\" de profundidad, montaje a pared, marco de vidrio en varios acabados y Made in Italy. El H1 identifica el producto por marca, material y tipología, y las tres keywords aparecen de forma natural sin oraciones de relleno.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "wall mirror",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 60.6,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-hor-cobra-tv-stand-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Cobra TV Stand",
+   "h1": "Cobra TV Wood Stand by Horm",
+   "descripcion": "<p>The Cobra is a wood stand by Mario Bellini for Horm, built from curved plywood polished entirely by hand. This Italian stand rolls on brake-fitted wheels. Made in Italy.</p><h2>CABLES AND TV MOUNTING</h2><p>Sockets on the shelf power your components, and a hidden inlet carries the video signal. The TV hanging kit is included; the television can weigh up to 77 pounds.</p><h2>WHEELS AND LIGHT</h2><p>The ambient LED under the base lights the floor. If you are comparing <a href=\"https://cassoni.com/product-category/furniture/living-room/tv-stands/\">TV stands</a>, note the back cable strip is veneered in the same wood and closes with Velcro. At 35 3/8\" W x 26 3/4\" D, it takes little floor space.</p>",
+   "descripcion_original": "<p>Cobra is a dynamic TV stand, both from a visual and usage standpoint, built with a modern curved plywood polished entirely by hand and featuring brake-fitted wheels and mood lighting, which is projected on the floor. Equipped with multiple sockets to power the eventual audio-visual components to set on the shelf, it features a hidden and discreet cable inlet that connects them to the video signal. Cable on the back covered by a strip of Velcro, veneered in the same wood as the structure. Television hanging kit included, multiple power adapter and ambient LED light under the base. Television max weight 77 pounds. Made in Italy.</p>\n",
+   "keywords": [
+    "italian stand"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "italian stand",
+     "origen": "generica",
+     "volumen": 1900,
+     "por_que": "el tipo de producto (1900/mes)",
+     "volume": 1900,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: italian stand (generica, vol 1900) | descartadas: stand (no cumple las reglas del SEO); wood stand (no cumple las reglas del SEO); contemporary stand (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (plywood curvado pulido a mano, ruedas con freno, tomas múltiples, entrada oculta de cable, tira de Velcro enchapada en la misma madera, kit de colgado incluido, 77 libras, medidas 35 3/8\" W x 26 3/4\" D, Made in Italy, diseñador Mario Bellini) provienen de la ficha. La keyword 'italian stand' se usa con sentido correcto y respaldado por 'Made in Italy'. El H1 identifica el producto por tipo y material. Sin contradicciones ni datos inventados.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "stand",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/tv-stands/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 31.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/velis-distinctive-sophisticated-stool-potocco/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Velis Stool",
+   "h1": "Velis Wood Bar Stool by Potocco",
+   "descripcion": "<p>The Potocco Velis stool is a wood stool designed by Mario Ferrarini, with legs in ash or Canaletto walnut and a seat and backrest in fire-retardant polyurethane foam. Made in Italy.</p><h2>COUNTER OR BAR HEIGHT</h2><p>The counter version has a 25 5/8\" seat, the bar version 30 1/8\"; both are 19 1/4\" W x 20\" D. Pick by the height of your counter.</p><h2>FRAME AND UPHOLSTERY</h2><ul><li>Ash wood in several finishes, or Canaletto walnut, with a metal footrest.</li><li>Potocco Velis comes in single- or double-material versions, in fabric, eco-leather or leather.</li></ul><p>This bar stool has a backrest and no armrests. See all <a href=\"https://cassoni.com/product-category/entertainment/home-bar/bar-stools/\">bar stools</a>.</p>",
+   "descripcion_original": "<p>The classy Velis bar and counter stools feature legs in ash or Canaletto walnut with a metal footrest, that meet the seat and backrest, upholstered in fire retardant polyurethane foam. Available in mono or bi-material versions.</p>\n<p>Velis is a luxury seating collection designed to meet the different needs of day-to-day living, available in the following versions: chair, armchair, tub armchair, lounger chair, two-seater sofa, single or double stool and bench. This Italian furniture family explores and meets the best relationship between the upholstery -in high-end fabrics or leathers- and the structure: the legs and the seat join up in an ash or Canaletto walnut frame, left visible to give finesse to the innovative design.</p>\n<p>A versatile Italian designer collection that fits any Transitional project. Made in Italy.</p>\n",
+   "keywords": [
+    "potocco velis stool",
+    "potocco velis",
+    "bar stool",
+    "wood stool"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "potocco velis stool",
+     "origen": "gsc",
+     "impresiones": 9,
+     "posicion": 3.7,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (9 impresiones)",
+     "volume": 10,
+     "impressions": 9
+    },
+    {
+     "keyword": "potocco velis",
+     "origen": "gsc",
+     "impresiones": 5,
+     "posicion": 22.8,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (5 impresiones)",
+     "volume": 20,
+     "impressions": 5
+    },
+    {
+     "keyword": "bar stool",
+     "origen": "generica",
+     "volumen": 90500,
+     "por_que": "el tipo de producto (90500/mes)",
+     "volume": 90500,
+     "impressions": null
+    },
+    {
+     "keyword": "wood stool",
+     "origen": "generica",
+     "volumen": 14800,
+     "volume": 14800,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: potocco velis stool (gsc, vol 10), potocco velis (gsc, vol 20), bar stool (generica, vol 90500) | descartadas: velis (es el nombre recortado); wood stool (no cumple las reglas del SEO); wood bar stool (no cumple las reglas del SEO); leather bar stool (no cumple las reglas del SEO); leather stool (no cumple las reglas del SEO); bar stool in walnut (no cumple las reglas del SEO); fabric stool (no cumple las reglas del SEO); walnut stool (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (maderas ash/Canaletto walnut, pata con reposapiés metálico, asiento y respaldo en espuma de poliuretano ignífuga, alturas de asiento 25 5/8\" y 30 1/8\", dimensiones 19 1/4\"W x 20\"D, versiones mono/bi-material, tapizados fabric/eco-leather/leather, con respaldo y sin brazos, diseñador Mario Ferrarini, Made in Italy) coinciden con la ficha. El H1 identifica producto, material y marca; las keywords se integran con sentido y el tono es sobrio, sin relleno.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 10089,
+      "name": "Velis Stool",
+      "marca": "Potocco",
+      "url": "https://cassoni.com/product/velis-glamororus-luxury-stool-potocco/",
+      "medida": "19\"1/4W x 20\"D x 36\"1/4H (SeatHeight: 25\"5/8), 19\"1/4W x 20\"D x 40\"3/4H (SeatHeight: 30\"1/8)"
+     },
+     {
+      "id": 6256,
+      "name": "Velis Stool",
+      "marca": "Potocco",
+      "url": "https://cassoni.com/product/velis-premium-refined-stool-potocco/",
+      "medida": "Ø17\" x 30\"1/8H"
+     }
+    ],
+    "tipo": "bar stool",
+    "url_categoria": "https://cassoni.com/product-category/entertainment/home-bar/bar-stools/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 61.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-mor-mathilda-stool-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Mathilda Stool",
+   "h1": "Mathilda Wood Stool by Moroso",
+   "descripcion": "<p>The Mathilda is a Moroso stool designed by Patricia Urquiola, with an ash or oak wood structure. Two trestles hold the seat and act as backrest supports. Made in Italy.</p>\n<h2>BAR OR COUNTER</h2>\n<p>The Mathilda Moroso stool comes in two heights: 38 5/8\" H with a 29 1/2\" seat for a bar, and 33 1/2\" H with a 24 3/4\" seat for a counter. This wood stool stacks up to 3 pieces.</p>\n<h2>FRAME AND COVER</h2>\n<ul>\n<li>Ash or oak wood frame, FSC certified.</li>\n<li>Armrest cover in leather or fabric strap, or braided in cord.</li>\n</ul>\n<p>Compare it with other <a href=\"https://cassoni.com/product-category/furniture/dining-room/bar-stools-counter-stools/\">bar stools and counter stools</a> before you settle on a height.</p>",
+   "descripcion_original": "<p>Mathilda is a modern project in the architectural sense, in the proportional relationship between the whole and the detail. The idea is simple, perfect for the function for which it is reserved: two trestles confer solidity and belonging, they support the seat lending themselves simultaneously as supports for the backrest.</p>\n<p>This sophisticated stool comes with an ash or oak wood* structure. Armrests cover come in a leather or fabric strap or braided in cord. Stackable up to 3 pieces. An innovative designer furniture piece perfect to fit interior design projects. Made in Italy.<br />\n*FSC® Certified.</p>\n",
+   "keywords": [
+    "mathilda moroso",
+    "moroso stool"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "mathilda moroso",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 2,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (2 impresiones)",
+     "volume": 10,
+     "impressions": 2
+    },
+    {
+     "keyword": "moroso stool",
+     "origen": "gsc",
+     "impresiones": 9,
+     "posicion": 8.6,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (9 impresiones)",
+     "volume": 10,
+     "impressions": 9
+    }
+   ],
+   "seleccion": "elegidas: mathilda moroso (gsc, vol 10), moroso stool (gsc, vol 10) | descartadas: moroso mathilda (repite otra elegida); blackjack 8599 (pocas impresiones); stool (no cumple las reglas del SEO); wood stool (no cumple las reglas del SEO); leather stool (no cumple las reglas del SEO); modern stool (no cumple las reglas del SEO); fabric stool (no cumple las reglas del SEO); oak stool (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "La descripción reproduce fielmente los datos de la ficha (estructura de fresno o roble, FSC, tapizado de brazo en cuero/tela/cordón, apilable hasta 3, Made in Italy, Patricia Urquiola) y las dos alturas con sus seat heights coinciden con las medidas y los filtros Bar/Counter. El H1 identifica material y tipología, y las keywords aparecen de forma natural.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "stool",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/bar-stools-counter-stools/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 44.6,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-csm-kant-stool-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Kant Stool",
+   "h1": "Kant Polypropylene Stool by Casamania",
+   "descripcion": "<p>The Casamania Kant stool is a bar-height seat in recyclable reinforced polypropylene, designed by Karim Rashid. Its cantilevered shell has no backrest or arms and holds up to 440 lbs. Made in Italy.</p><h2>BAR HEIGHT</h2><p>The fixed version is 31\" H. The lift version runs from 25 5/8\" H to 30\" H and adds a gas lift, with a die-cast aluminum base and footrest.</p><h2>INDOOR AND CONTRACT</h2><p>The shell is not upholstered, so there is nothing to maintain, and at 13 1/8\" W it stays compact. It suits indoor domestic and contract use. See all <a href=\"https://cassoni.com/product-category/furniture/dining-room/bar-stools-counter-stools/\">bar stools and counter stools</a>.</p>",
+   "descripcion_original": "<p>The elegant Kant stool is inspired by the words of the philosopher, that blurs the lines between art and nature. Produced in recyclable reinforced polypropylene, Kant has a carrying capacity of up to 200 kg/440 lbs. of weight despite its characteristic cantilevered construction. Suitable for indoors and both domestic and contract environments. The lift version It's supplied with a gas lift, and the base and the footrest are crafted from die-cast aluminum. Made in Italy.</p>\n",
+   "keywords": [
+    "casamania kant stool"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "casamania kant stool",
+     "origen": "sugerencia",
+     "volumen": 10,
+     "competidores": 1,
+     "mejor_posicion": null,
+     "por_que": "se busca con el nombre o el fabricante (10/mes; para llegar al mínimo de 3)",
+     "volume": 10,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: casamania kant stool (sugerencia, vol 10) | relleno pago: marca_modelo | descartadas: stool (no cumple las reglas del SEO); contemporary stool (no cumple las reglas del SEO); aluminum stool (no cumple las reglas del SEO); italian stool (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (polypropylene reciclable, Karim Rashid, 440 lbs, sin respaldo ni brazos, versión fija 31\" H, versión lift 25 5/8\"–30\" H con gas lift y base/reposapiés de aluminio die-cast, Made in Italy, uso indoor doméstico y contract) salen de la ficha. El H1 identifica producto, material y marca; la keyword 'Casamania Kant stool' aparece de forma natural en la primera oración. No hay contradicciones ni relleno genérico.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 162288,
+      "name": "Kant Stool",
+      "marca": "Casamania",
+      "url": "https://cassoni.com/product/cas-csm-kant-stool-02/",
+      "medida": "13\"1/8W x 17\"3/4D x 31\"H, 14\"3/4W x 18\"1/8D x 25\"5/8H - 30\"H"
+     }
+    ],
+    "tipo": "stool",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/bar-stools-counter-stools/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 50.5,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ci-africa-mirror-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Africa Mirror",
+   "h1": "Africa Glass Wall Mirror by Cattelan Italia",
+   "descripcion": "<p>The Africa is a glass wall mirror shaped like the African continent, a Cattelan Italia mirror designed by Emanuele Missaglia. The face is smoked grey mirrored glass with bevelled edges. Made in Italy.</p><h2>HOW IT HANGS</h2><p>It is wall-mounted and hangs vertically, 46” W and 54” H, so it suits a console or a low sideboard. The frame-less body sits 3/4” off the wall.</p><h2>SMOKED GREY GLASS</h2><p>Bevelled edges outline the shape, and because the glass mirror is smoked grey, this Africa shape mirror reflects darker than a clear one. Check the wall space first: the outline needs its full footprint. See more <a href=\"https://cassoni.com/product-category/accessories/mirrors/\">wall mirrors</a>.</p>",
+   "descripcion_original": "<p>Italian Africa wall mirror in smoked grey mirrored glass with refined bevelled edges. Its design perfectly represents the shape of the African continent, making this exclusive Italian furniture accessory ideal for Contemporary areas. Made in Italy.</p>\n",
+   "keywords": [
+    "africa shape mirror",
+    "cattelan italia mirror",
+    "glass mirror"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "africa shape mirror",
+     "origen": "gsc",
+     "impresiones": 6,
+     "posicion": 5.5,
+     "volumen": 110,
+     "por_que": "ya aparece en Google (6 impresiones)",
+     "volume": 110,
+     "impressions": 6
+    },
+    {
+     "keyword": "cattelan italia mirror",
+     "origen": "generica",
+     "volumen": 20,
+     "por_que": "marca + tipo (20/mes)",
+     "volume": 20,
+     "impressions": null
+    },
+    {
+     "keyword": "glass mirror",
+     "origen": "generica",
+     "volumen": 2400,
+     "volume": 2400,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: africa shape mirror (gsc, vol 110), africa mirror with light (gsc, vol 10), cattelan italia mirror (generica, vol 20) | descartadas: africa mirror (es el nombre tal cual (queda de reserva para el mínimo)); africa shaped mirror (la ficha no dice 'shaped'); africa map mirror (la ficha no dice 'map'); payday africa mirror (la ficha no dice 'payday'); map of africa mirror (la ficha no dice 'map'); africa shaped mirror with lights (la ficha no dice 'shaped'); mirror africa (orden invertido (tipo antes del modelo): no entra natural); map of africa mirror design (la ficha no dice 'map')",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos coinciden con la ficha: forma de continente africano, vidrio espejado gris ahumado, bordes biselados, sin marco, montaje vertical en pared, 46\"W x 3/4\"D x 54\"H, diseñador Emanuele Missaglia y Made in Italy. Las keywords se integran con sentido natural y el H1 identifica el producto y la marca. El comentario sobre consola/sideboard se presenta como sugerencia de uso derivada de las dimensiones, no como dato de ficha.",
+    "omitidas": [
+     {
+      "keyword": "africa mirror with light",
+      "motivo": "La ficha no menciona iluminación ni LED: la descripción, la descripción corta y los atributos solo hablan de vidrio espejado gris ahumado, sin luz."
+     }
+    ],
+    "mismo_nombre": [],
+    "tipo": "wall mirror",
+    "url_categoria": "https://cassoni.com/product-category/accessories/mirrors/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 44.8,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ra-dreamcatcher-soul-mirror-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Dreamcatcher Soul Mirror",
+   "h1": "Dreamcatcher Soul Glass Wall Mirror by Reflex",
+   "descripcion": "<p>Designed by Annalù, the Dreamcatcher Soul is a Reflex mirror: a wall mirror in glass with a base of mirrored lace and hundreds of hand-painted glass butterflies that light up. Made in Italy.</p>\n<h2>HOW IT HANGS</h2>\n<p>This Italian mirror is wall-mounted and can hang in either orientation. It comes in two diameters, Ø47 1/4\" x 4 3/8\" D and Ø63” x 4 3/8\" D; choose the larger one if you have the wall space. See all <a href=\"https://cassoni.com/product-category/accessories/mirrors/\">wall mirrors</a>.</p>\n<h2>BUTTERFLIES AND LED</h2>\n<p>The LED lighting makes the butterflies glow in waves over the mirrored lace. The glass mirror has a layered, overlapped construction.</p>",
+   "descripcion_original": "<p>The exclusive design of Dreamcatcher Soul mirror incorporates the distinctive structure of Annalù's famous dreamcatchers, enhancing both the rigorous geometry in the mirrored lace at the base, and the vivid color in the hundreds of hand painted glass butterflies that cover the surface. The butterflies light up, multiplying in vibrant and colorful waves, creating a magical atmosphere. Made in Italy.</p>\n",
+   "keywords": [
+    "reflex mirror",
+    "wall mirror",
+    "italian mirror",
+    "glass mirror"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "reflex mirror",
+     "origen": "gsc",
+     "impresiones": 6,
+     "posicion": 10.5,
+     "volumen": 90,
+     "por_que": "ya aparece en Google (6 impresiones)",
+     "volume": 90,
+     "impressions": 6
+    },
+    {
+     "keyword": "wall mirror",
+     "origen": "generica",
+     "volumen": 33100,
+     "por_que": "el tipo de producto (33100/mes)",
+     "volume": 33100,
+     "impressions": null
+    },
+    {
+     "keyword": "italian mirror",
+     "origen": "generica",
+     "volumen": 260,
+     "por_que": "el tipo de producto (260/mes)",
+     "volume": 260,
+     "impressions": null
+    },
+    {
+     "keyword": "glass mirror",
+     "origen": "generica",
+     "volumen": 2400,
+     "volume": 2400,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: reflex mirror (gsc, vol 90), wall mirror (generica, vol 33100), italian mirror (generica, vol 260) | descartadas: mirror reflex (repite otra elegida); reflex mirrors (repite otra elegida); dream catcher mirror (la ficha no dice 'dream', 'catcher'); mirror dream catcher (pocas impresiones); dream catcher with mirror (pocas impresiones); round mirror (no cumple las reglas del SEO); round wall mirror (no cumple las reglas del SEO); glass mirror (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador Annalù, montaje en pared, ambas orientaciones, dos diámetros, LED, estructura layered/overlapped, base de encaje espejado, mariposas de vidrio pintadas a mano, Made in Italy) provienen de la ficha y no hay contradicciones ni datos inventados. El H1 identifica el producto por tipo y material, y las keywords (reflex mirror, wall mirror, italian mirror) se integran con sentido sin frases de relleno graves.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "wall mirror",
+    "url_categoria": "https://cassoni.com/product-category/accessories/mirrors/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 65.5,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ci-hawaii-mirror-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Hawaii Mirror",
+   "h1": "Hawaii Glass Wall Mirror by Cattelan Italia",
+   "descripcion": "<p>The Cattelan Hawaii mirror is a glass wall mirror with an irregular, organic shape by Studio Kronos for Cattelan Italia. Made in Italy.</p>\n<h2>VERTICAL OR HORIZONTAL</h2>\n<p>This Cattelan Italia Hawaii mirror hangs from a wall bracket with fixing points in several positions, so it works upright, sideways, or in a cluster.</p>\n<h2>FIVE SIZES, THREE GLASSES</h2>\n<ul>\n<li>Mirrored, smoked grey or bronze mirrored glass; the beveled edge breaks the reflection.</li>\n<li>From 13 3/8\" W x 13 3/8\" H to 50 3/8\" W x 50 3/8\" H; every glass mirror is 1 1/8\" deep.</li>\n</ul>\n<p>Pick the Cattelan Italia mirror size by the wall: small squares beside a bed, the 50 3/8\" square over a console. Browse <a href=\"https://cassoni.com/product-category/accessories/mirrors/\">wall mirrors</a>.</p>",
+   "descripcion_original": "<p>Five modern wall mirrors like the five main islands of the paradise archipelago of Hawaii. Take a moment, imagine your wall decorated with the irregular shapes of the Hawaii mirrors reminiscent of pristine nature: what composition do you see? The delicacy of the bevelled shapes is combined with the excellent quality of the mirrored glass to create a fascinating and exotic decoration. The mirrored edge is worked to achieve an interrupted reflection, thus creating a well-defined but discreet and delicate frame. This family of modern mirrors is complemented by two larger versions: the irregularly shaped Hawaii Magnum mirror, and the Hawaii Round mirror. Made in Italy.</p>\n",
+   "keywords": [
+    "cattelan hawaii mirror",
+    "cattelan italia hawaii mirror",
+    "cattelan italia mirror",
+    "glass mirror"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "cattelan hawaii mirror",
+     "origen": "gsc",
+     "impresiones": 7,
+     "posicion": 8.7,
+     "volumen": 30,
+     "por_que": "ya aparece en Google (7 impresiones)",
+     "volume": 30,
+     "impressions": 7
+    },
+    {
+     "keyword": "cattelan italia hawaii mirror",
+     "origen": "gsc",
+     "impresiones": 7,
+     "posicion": 9.7,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (7 impresiones)",
+     "volume": 10,
+     "impressions": 7
+    },
+    {
+     "keyword": "cattelan italia mirror",
+     "origen": "generica",
+     "volumen": 20,
+     "por_que": "marca + tipo (20/mes)",
+     "volume": 20,
+     "impressions": null
+    },
+    {
+     "keyword": "glass mirror",
+     "origen": "generica",
+     "volumen": 2400,
+     "volume": 2400,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: cattelan hawaii mirror (gsc, vol 30), cattelan italia hawaii mirror (gsc, vol 10), cattelan italia mirror (generica, vol 20) | descartadas: hawaii mirror (es el nombre tal cual (queda de reserva para el mínimo)); mirror hawaii (orden invertido (tipo antes del modelo): no entra natural); italia hawaii (ya hay dos de Search Console); hawaiian mirror (la ficha no dice 'hawaiian'); wall mirror (no cumple las reglas del SEO); frame-less mirror (no cumple las reglas del SEO); glass mirror (no cumple las reglas del SEO); contemporary wall mirror (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos verifican contra la ficha: Studio Kronos, forma orgánica irregular, cinco tamaños con 1 1/8\" de profundidad, tres acabados de vidrio espejado (mirrored, smoked grey, bronze) con borde biselado que interrumpe el reflejo, montaje mural con soporte en varias posiciones (orientación both y modular/clustered) y Made in Italy. El H1 identifica tipo de producto y material; las keywords aparecen de forma natural, sin frases de relleno.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "wall mirror",
+    "url_categoria": "https://cassoni.com/product-category/accessories/mirrors/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 68.2,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/rificolona-exclusive-distinctive-suspension-lamp-miniforms/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Rificolona Suspension Lamp",
+   "h1": "Rificolona Pendant Light by Miniforms",
+   "descripcion": "<p>The Miniforms Rificolona is a pendant light by Studio E-GGS with a shade of over 70% recycled polyethylene. A patented mechanism tilts the shade, and a transparent spray changes its density. Made in Italy.</p>\n<h2>THE LIGHT</h2>\n<p>Three LED options, all at CRI 91: 10W, 840 lumens at 2700K; 15.36W, 1100 lumens at 2800K; 20W, 1600 lumens at 2800K.</p>\n<h2>SIZES AND CABLE DROP</h2>\n<p>The Rificolona lamp comes in 19 5/8\" W, 31 1/2\" W or 46 3/8\" W. The cable drop is 98 3/8\" or 196 7/8\", so this pendant lamp hangs over a table or from a high ceiling. <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">Shop suspension lamps</a> to compare the three widths.</p>",
+   "descripcion_original": "<p>Multiple archiproducts® sustainability, long-listed and 2024 award winner Rificolona arrives hanging by a thread, to share a playful and creative spirit embodied by its materials: the shade, crafted mainly from recycled polyethylene, rotates in dialogue with the light, its density modified with a transparent spray. Rificolona delicately hovers over the elements in your living space, tilting according to necessity or the light desired at any given time of day. Made in Italy.</p>\n",
+   "keywords": [
+    "miniforms rificolona",
+    "rificolona lamp",
+    "pendant light",
+    "pendant lamp"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "miniforms rificolona",
+     "origen": "gsc",
+     "impresiones": 38,
+     "posicion": 6.8,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (38 impresiones)",
+     "volume": 10,
+     "impressions": 38
+    },
+    {
+     "keyword": "rificolona lamp",
+     "origen": "gsc",
+     "impresiones": 10,
+     "posicion": 9.6,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (10 impresiones)",
+     "volume": 10,
+     "impressions": 10
+    },
+    {
+     "keyword": "pendant light",
+     "origen": "generica",
+     "volumen": 18100,
+     "por_que": "el tipo de producto (18100/mes)",
+     "volume": 18100,
+     "impressions": null
+    },
+    {
+     "keyword": "pendant lamp",
+     "origen": "generica",
+     "volumen": 4400,
+     "por_que": "el tipo de producto (4400/mes)",
+     "volume": 4400,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: miniforms rificolona (gsc, vol 10), rificolona lamp (gsc, vol 10), pendant light (generica, vol 18100), pendant lamp (generica, vol 4400) | descartadas: rificolona (es el nombre recortado); rificolona miniforms (repite otra elegida); rificolona pendant (ya lo dice el H1 o es solo el modelo); miniforms rificolona pendant (ya hay dos de Search Console); miniforms lamp (ya hay dos de Search Console); modern pendant light (no cumple las reglas del SEO); modern light (no cumple las reglas del SEO); italian light (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (70% polietileno reciclado, mecanismo patentado, spray transparente, Made in Italy, Studio E-GGS, las tres opciones LED con sus W/lm/K y CRI 91, las tres anchos y las dos caídas de cable) coinciden con la ficha. Las keywords aparecen de forma natural y el H1 se respeta. No hay datos inventados ni contradicciones; la mención de colgar sobre una mesa o desde un techo alto es una inferencia genérica razonable del tipo pendant light y de la caída de 196 7/8\", no una afirmación técnica falsa.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "pendant light",
+    "url_categoria": "https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 72.2,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-sl-square-suspension-lamp-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Square Suspension Lamp",
+   "h1": "Square Glass Pendant Light by Stillux",
+   "descripcion": "<p>This square modern suspension lamp by Stillux is a pendant light with a hammered metal frame around 2 or 3 square white glass diffusers, joined by a metal tube and hung from a rectangular canopy. Made in Italy.</p>\n<h2>LED AND BALLAST</h2>\n<ul>\n<li><strong>2 diffusers:</strong> 36W strip LED, 4000K, 3888 lumens.</li>\n<li><strong>3 diffusers:</strong> 54W strip LED, 4000K, 5832 lumens.</li>\n<li>Ballast included.</li>\n</ul>\n<h2>HEIGHT AND CABLE</h2>\n<p>The pendant lamp is 7 7/8\" wide in both versions, with 51 1/8\" of cable and canopy. The glass light is 16 1/2\" or 24 3/4\" high, and the diffusers come smooth or with lines. See all <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">suspension lamps</a>.</p>",
+   "descripcion_original": "<p>Square is an exclusive Italian collection of lamps inspired by this geometric shape as a symbol of constructive rationality, capable of combining order and harmony. This stylish suspension lamp features a hammered metal frame around 2 or 3 square white glass diffusers (smooth or with lines) connected to each other by a metal tube and suspended from a rectangular canopy. With a simple but elegant design, this refined lighting piece is perfect to embellish your home with sophistication. Made in Italy.</p>\n<p>Light source<br />\nSquare 21100: 36W Strip LED 4000K - 3888 lumen<br />\nBallast included</p>\n<p>Square 21101: 54W Strip LED 4000K - 5832 lumen<br />\nBallast included</p>\n<p>Product code: 21100/S2 - 21101/S3</p>\n",
+   "keywords": [
+    "square modern suspension lamp",
+    "pendant light",
+    "pendant lamp",
+    "glass light"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "square modern suspension lamp",
+     "origen": "gsc",
+     "impresiones": 43,
+     "posicion": 7.8,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (43 impresiones)",
+     "volume": 10,
+     "impressions": 43
+    },
+    {
+     "keyword": "pendant light",
+     "origen": "generica",
+     "volumen": 18100,
+     "por_que": "el tipo de producto (18100/mes)",
+     "volume": 18100,
+     "impressions": null
+    },
+    {
+     "keyword": "pendant lamp",
+     "origen": "generica",
+     "volumen": 4400,
+     "por_que": "el tipo de producto (4400/mes)",
+     "volume": 4400,
+     "impressions": null
+    },
+    {
+     "keyword": "glass light",
+     "origen": "generica",
+     "volumen": 1000,
+     "volume": 1000,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: square modern suspension lamp (gsc, vol 10), pendant light (generica, vol 18100), pendant lamp (generica, vol 4400) | descartadas: contemporary pendant light (no cumple las reglas del SEO); glass pendant light (no cumple las reglas del SEO); glass light (no cumple las reglas del SEO); contemporary light (no cumple las reglas del SEO); italian light (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (medidas, cable, canopy rectangular, marco de metal martillado, 2 o 3 difusores de vidrio blanco lisos o rayados, Made in Italy, 36W/54W LED 4000K, 3888/5832 lúmenes, balasto incluido) provienen de la ficha; las keywords aparecen de forma natural y el H1 identifica el producto por forma y material.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 151871,
+      "name": "Square Suspension Lamp",
+      "marca": "Stillux",
+      "url": "https://cassoni.com/product/cas-sl-square-suspension-lamp-03/",
+      "medida": "18”1/2W x 18”1/2D x 4”3/4H + 51”1/8 of Cable + Canopy"
+     },
+     {
+      "id": 151863,
+      "name": "Square Suspension Lamp",
+      "marca": "Stillux",
+      "url": "https://cassoni.com/product/cas-sl-square-suspension-lamp-02/",
+      "medida": "33”1/2W x 5”1/2D x 7”7/8H + 51”1/8 of Cable + Canopy"
+     }
+    ],
+    "tipo": "pendant light",
+    "url_categoria": "https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 3,
+   "segundos": 147.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/misty-refined-suspension-lamp-venicem/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Misty Suspension Lamp",
+   "h1": "Misty Glass Pendant Light by VENICEM",
+   "descripcion": "<p>The Misty is a pendant light by Massimo Tonetto for VENICEM: a glass light made of blown white spheres on a natural or dark burnished brass structure. Made in Italy.</p><h2>LIGHT AND DIMMING</h2><ul><li>Dimmable with DALI or TRIAC controls.</li><li>Blown white glass shades that soften the light.</li></ul><h2>THREE DIAMETERS</h2><p>This VENICEM light comes in three sizes, from Ø9 7/8\" x 13 3/8\" H to Ø17 3/4\" x 23 5/8\" H, with adjustable cable and canopy. Set the drop above a table; the three Misty lights can be mixed in one composition. Compare the full range of <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">suspension lamps</a>.</p>",
+   "descripcion_original": "<p data-start=\"0\" data-end=\"425\">Misty Suspension is defined by a refined and ethereal presence, where delicate spheres appear to float weightlessly in the air. Supported by a discreet natural or dark burnished brass structure, the composition creates a sense of balance, softness, and visual harmony. This purist interpretation of light transforms the lamp into a sophisticated statement piece for interiors curated within a luxury furniture collection.</p>\n<p data-start=\"427\" data-end=\"883\">The primary form of the blown white glass lampshades enhances the feeling of lightness and calm, diffusing illumination gently throughout the surrounding space. Their soft luminous presence creates an atmosphere of serenity while maintaining a strong decorative identity. This elegant interplay of transparency and structure integrates seamlessly into spaces styled with designer furniture, where lighting becomes part of the architectural composition.</p>\n<p data-start=\"885\" data-end=\"1318\" data-is-last-node=\"\" data-is-only-node=\"\">Expert craftsmanship elevates the materials, allowing them to appear almost incorporeal while preserving exceptional quality and refinement. Available in three sizes, the spheres expand compositional possibilities, offering versatility across residential, hospitality, and contract settings. Ideal for sophisticated interiors and curated living room sets, Misty Suspension delivers timeless elegance and atmospheric illumination.</p>\n<p>Made in Italy.</p>\n",
+   "keywords": [
+    "misty lights",
+    "venicem light",
+    "pendant light",
+    "glass light"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "misty lights",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 9.5,
+     "volumen": 170,
+     "por_que": "ya aparece en Google (2 impresiones)",
+     "volume": 170,
+     "impressions": 2
+    },
+    {
+     "keyword": "venicem light",
+     "origen": "generica",
+     "volumen": 40,
+     "por_que": "marca + tipo (40/mes)",
+     "volume": 40,
+     "impressions": null
+    },
+    {
+     "keyword": "pendant light",
+     "origen": "generica",
+     "volumen": 18100,
+     "por_que": "el tipo de producto (18100/mes)",
+     "volume": 18100,
+     "impressions": null
+    },
+    {
+     "keyword": "glass light",
+     "origen": "generica",
+     "volumen": 1000,
+     "volume": 1000,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: misty lights (gsc, vol 170), venicem light (generica, vol 40), pendant light (generica, vol 18100) | descartadas: contemporary pendant light (no cumple las reglas del SEO); pendant lamp (no cumple las reglas del SEO); brass pendant light (no cumple las reglas del SEO); glass pendant light (no cumple las reglas del SEO); glass light (no cumple las reglas del SEO); brass light (no cumple las reglas del SEO); contemporary light (no cumple las reglas del SEO); italian light (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador Massimo Tonetto, vidrio blanco soplado, estructura de latón natural o oscuro pavonado, dimmer DALI/TRIAC, tres diámetros con medidas y cable/canopla ajustables, Made in Italy) salen de la ficha; el H1 identifica producto y material, y las keywords se integran sin frases huecas.",
+    "omitidas": [],
+    "mismo_nombre": [
+     {
+      "id": 216869,
+      "name": "Misty Suspension Lamp",
+      "marca": "Penta",
+      "url": "https://cassoni.com/product/misty-contemporary-lighting-suspension-lamp-penta/",
+      "medida": "Ø1\"5/8 x 11\"7/8H, Ø1\"5/8 x 15\"3/4H"
+     }
+    ],
+    "tipo": "pendant light",
+    "url_categoria": "https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 89.8,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-swa-match_sofa_back_console-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Match Sofa-Back/Console",
+   "h1": "Match Sofa-Back/Console Canaletto Walnut Console by Swan Italia",
+   "descripcion": "<p>The Match is a sofa back console table by Francesco Lucchese for Swan Italia, with a Canaletto walnut frame. It extends the Host collection or stands alone. Made in Italy.</p>\n<h2>DEPTH AND WIDTHS</h2>\n<p>At 12 5/8\" deep, this back sofa console fits behind a sofa or in a hallway without eating the walkway. Three widths: 59\", 68 7/8\" and 78 3/4\", all 21 5/8\" high.</p>\n<h2>WALNUT AND TRAYS</h2>\n<p>The Canaletto walnut frame has shelves; trays are optional accessories. This Swan console table also works in a foyer. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">console tables</a>.</p>",
+   "descripcion_original": "<p>The high-end Italian designer Match sofa and back console is specifically designed to extend the Host collection, but is also perfect as a stand-alone. It is an elegant and luxury sofa and back console with a frame in Canaletto walnut. It can be accessorized with useful trays. An Italian furniture collection of exclusive pieces, perfect to fit to any living room project.<br />\nMade in Italy.</p>\n",
+   "keywords": [
+    "sofa back console table",
+    "back sofa console",
+    "swan console table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "sofa back console table",
+     "origen": "gsc",
+     "impresiones": 59,
+     "posicion": 3.0,
+     "volumen": 140,
+     "por_que": "ya aparece en Google (59 impresiones)",
+     "volume": 140,
+     "impressions": 59
+    },
+    {
+     "keyword": "back sofa console",
+     "origen": "gsc",
+     "impresiones": 7,
+     "posicion": 2.4,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (7 impresiones)",
+     "volume": 10,
+     "impressions": 7
+    },
+    {
+     "keyword": "swan console table",
+     "origen": "gsc",
+     "impresiones": 3,
+     "posicion": 10.7,
+     "volumen": 70,
+     "por_que": "ya aparece en Google (3 impresiones)"
+    }
+   ],
+   "seleccion": "elegidas: sofa back console table (gsc, vol 140), back sofa console (gsc, vol 10), back sofa stand (gsc, vol 10) | descartadas: sofa back console (ya lo dice el H1 o es solo el modelo); sofa back side table (la ficha no dice 'side'); console for sofa back (orden invertido (tipo antes del modelo): no entra natural); back console (ya lo dice el H1 o es solo el modelo); swan console table (ya hay dos de Search Console); sofa back stand (ya hay dos de Search Console); swan couch (pocas impresiones); console (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador Francesco Lucchese, estructura de nogal Canaletto, estantes, bandejas opcionales, Made in Italy, profundidad 12 5/8\" y las tres anchos con 21 5/8\" de alto) provienen de la ficha; el H1 identifica el producto por material y tipología, y las keywords se integran con sentido propio sin frases de relleno.",
+    "reservas_usadas": [
+     "swan console table"
+    ],
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "console",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/consoles/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 5,
+   "segundos": 163.5,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-we-we-188-console-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "WE-188 Console",
+   "h1": "Console by WAYNE Enterprises",
+   "descripcion": "<p>The we188 console by WAYNE Enterprises has a high-end marble top and a lacquered base and undertop. Made in Italy.</p>\n<h2>MARBLE AND LACQUER</h2>\n<ul>\n<li>High-end marble top.</li>\n<li>Lacquered base and undertop.</li>\n<li>Official Batman™ and DC™ Comics piece.</li>\n</ul>\n<h2>WIDTH AND DEPTH</h2>\n<p>At 70 7/8\" W x 17 3/4\" D x 31 1/2\" H, the shallow depth suits a foyer or hallway, but the long top needs a wall to match. Compare it with other <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">consoles</a> if you need a different size.</p>",
+   "descripcion_original": "<p>The prominent Wayne Enterprises console comes with the top in high end marble and base &amp; undertop lacquered. Made in Italy.<br />\nOFFICIAL BATMAN™<br />\nOFFICIAL DC™ COMICS</p>\n",
+   "keywords": [
+    "we188"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "we188",
+     "origen": "gsc",
+     "impresiones": 34,
+     "posicion": 12.1,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (34 impresiones)",
+     "volume": 10,
+     "impressions": 34
+    }
+   ],
+   "seleccion": "elegidas: we188 (gsc, vol 10) | descartadas: batman gotham table (pocas impresiones); console (no cumple las reglas del SEO); wood console (no cumple las reglas del SEO); marble console (no cumple las reglas del SEO); lacquered console (no cumple las reglas del SEO); contemporary console (no cumple las reglas del SEO); italian console (no cumple las reglas del SEO); marble and wood console (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "La descripción se apoya solo en datos de la ficha: top de mármol, base y bajo tablero lacados, Made in Italy, oficial de Batman/DC, y las medidas exactas (70 7/8\" W x 17 3/4\" D x 31 1/2\" H). La keyword 'we188' aparece de forma natural como nombre del modelo. La mención a foyer/hallway está respaldada por la propia colección ('Consoles & Foyer Tables') y por la profundidad real de 17 3/4\", sin inventar materiales, acabados ni certificaciones. Sin contradicciones ni relleno repetitivo.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "console",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/consoles/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 35.1,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-por-miyabi_console-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Miyabi Console",
+   "h1": "Miyabi Wood Console by Porada",
+   "descripcion": "<p>The Porada Miyabi is a wood console designed by Giuseppe Viganò, with a continuous veneer grain that follows the design and shape of the piece. This Porada console is available in three woods.</p><h2>THREE WOODS</h2><ul><li>Canaletto walnut</li><li>Ash wenge stained</li><li>Spessart oak</li></ul><h2>TWO WIDTHS</h2><ul><li>47 1/4\" W x 13 3/4\" D x 29 1/2\" H</li><li>59\" W x 13 3/4\" D x 29 1/2\" H</li></ul><p>Both are 13 3/4\" deep, shallow enough for a hallway. Choose 47 1/4\" for a small foyer, 59\" for a longer wall. See more <a href=\"https://cassoni.com/product-category/furniture/living-room/consoles/\">consoles</a> for the living room.</p>",
+   "descripcion_original": "<p>Console in canaletto walnut or spessart oak. The main feature of this piece is the continuous grain of the veneer, which follows the design and shape of the piece.</p>\n<p>Wood: Canaletto Walnut, Ash Wenge Stained or Spessart Oak.</p>\n",
+   "keywords": [
+    "porada miyabi",
+    "porada console"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "porada miyabi",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 6,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (2 impresiones)",
+     "volume": 10,
+     "impressions": 2
+    },
+    {
+     "keyword": "porada console",
+     "origen": "generica",
+     "volumen": 50,
+     "por_que": "marca + tipo (50/mes)",
+     "volume": 50,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: porada miyabi (gsc, vol 10), porada console (generica, vol 50) | descartadas: console (no cumple las reglas del SEO); wood console (no cumple las reglas del SEO); walnut console (no cumple las reglas del SEO); oak console (no cumple las reglas del SEO); transitional console (no cumple las reglas del SEO); ash console (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "El H1 identifica el producto (console de madera de Porada) y la descripción se limita a datos de la ficha: diseñador Giuseppe Viganò, veta continua del enchapado, las tres maderas del atributo Wood (Canaletto walnut, Ash wenge stained, Spessart oak) y las dos anchos con la profundidad de 13 3/4\". Las keywords 'porada miyabi' y 'porada console' aparecen de forma natural, sin contradicciones ni datos inventados.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "console",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/consoles/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 41.3,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/chimera-sophisticated-elegant-coffee-table-arketipo/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Chimera Coffee Table",
+   "h1": "Chimera Glass Coffee Table by Arketipo",
+   "descripcion": "<p>Chimera is the Arketipo coffee table designed by Dainelli Studio, in 1/2\" thick curved and hammered glass. Made in Italy.</p>\n<h2>GLASS TOP AND BASE</h2>\n<p>The base is glass too: 1/2\" thick, curved and hammered, with sharp folds and studied support points. The outline is irregular; this glass table is one continuous perimeter.</p>\n<h2>WHICH HEIGHT</h2>\n<p>The 71''5/8W x 40''1/8D x 11''H sits low and long in front of a sofa; the 42''1/8W x 14''1/8D x 16''1/8H is narrow enough for the side of an armchair. Chimera Arketipo comes in three heights, and Chimera furniture is built to be grouped. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a>.</p>",
+   "descripcion_original": "<p>The fabulous Chimera coffee tables family recalls a study of the bolidist shapes, with aerodynamic curves and organic outlines. In fact, the splendid shape of the tables looks like it was designed to cut the air, with sharp folds and studied support points: a single element, a continuous perimeter, designed as a continuous line that never detaches the pencil from the sheet. Made of 1/2\" thick curved and hammered glass, Chimera is available in three different heights for multiple choreographic compositions. Made in Italy.</p>\n",
+   "keywords": [
+    "chimera arketipo",
+    "chimera furniture",
+    "arketipo coffee table",
+    "glass table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "chimera arketipo",
+     "origen": "gsc",
+     "impresiones": 34,
+     "posicion": 6.3,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (34 impresiones)",
+     "volume": 10,
+     "impressions": 34
+    },
+    {
+     "keyword": "chimera furniture",
+     "origen": "gsc",
+     "impresiones": 9,
+     "posicion": 2.1,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (9 impresiones)",
+     "volume": 10,
+     "impressions": 9
+    },
+    {
+     "keyword": "arketipo coffee table",
+     "origen": "generica",
+     "volumen": 20,
+     "por_que": "marca + tipo (20/mes)",
+     "volume": 20,
+     "impressions": null
+    },
+    {
+     "keyword": "glass table",
+     "origen": "generica",
+     "volumen": 6600,
+     "volume": 6600,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: chimera arketipo (gsc, vol 10), chimera furniture (gsc, vol 10), arketipo coffee table (generica, vol 20) | descartadas: arketipo chimera (repite otra elegida); arketipo (ya lo dice el H1 o es solo el modelo); arketipo coffee table (ya hay dos de Search Console); arketipo table (ya hay dos de Search Console); hammered glass coffee table (ya hay dos de Search Console); hammered glass table (pocas impresiones); coffee table (no cumple las reglas del SEO); glass coffee table (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (Dainelli Studio, vidrio curvo y martillado de 1/2\", base y tapa de vidrio, contorno irregular, tres alturas con sus medidas exactas, Made in Italy) provienen de la ficha; el H1 identifica producto, material y marca; las keywords (chimera arketipo, arketipo coffee table, chimera furniture) están integradas con sentido y sin contradicciones.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "coffee table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 111.6,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-rug-incanto-coffee-table-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Incanto Coffee Table",
+   "h1": "Incanto Marble Coffee Table by Rugiano",
+   "descripcion": "<p>The Incanto is a Rugiano coffee table: an Italian table with two irregular tops — hammered brass below, marble above — on a central bronzed brass base. Made in Italy.</p><h2>TOPS AND FINISHES</h2><ul><li>Upper top in marble; various refined marbles.</li><li>Lower top in hammered brass.</li></ul><p>One base under the middle means this marble table has no corner legs; the marble over hammered brass is the contrast you see first.</p><h2>THREE SIZES</h2><p>All three are 12 5/8\" high, low in front of a sofa. The largest, 67 3/8\" W, spans a long sofa; measure yours before you choose a Rugiano table this low, and see the other <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a> for a smaller footprint.</p>",
+   "descripcion_original": "<p>Incanto Coffee Table is a luxurious combination of natural materials and craftsmanship. A central base in bronzed brass supports two irregular shaped tops, the lower one in hammered brass and the upper one available in various refined marbles. A high-end Italian furniture piece that will add dynamism to glamorous living rooms. Made in Italy.</p>\n",
+   "keywords": [
+    "rugiano coffee table",
+    "rugiano table",
+    "italian table",
+    "marble table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "rugiano coffee table",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 2,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (2 impresiones)",
+     "volume": 10,
+     "impressions": 2
+    },
+    {
+     "keyword": "rugiano table",
+     "origen": "generica",
+     "volumen": 10,
+     "por_que": "marca + tipo (10/mes)",
+     "volume": 10,
+     "impressions": null
+    },
+    {
+     "keyword": "italian table",
+     "origen": "generica",
+     "volumen": 1600,
+     "por_que": "el tipo de producto (1600/mes)",
+     "volume": 1600,
+     "impressions": null
+    },
+    {
+     "keyword": "marble table",
+     "origen": "generica",
+     "volumen": 9900,
+     "volume": 9900,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: rugiano coffee table (gsc, vol 10), rugiano table (generica, vol 10), italian table (generica, vol 1600) | descartadas: incanto coffee (es el nombre recortado); italian coffee table (pocas impresiones); designer italian coffee table (pocas impresiones); italian coffee tables (pocas impresiones); modern italian coffee table (pocas impresiones); coffee table (no cumple las reglas del SEO); marble coffee table (no cumple las reglas del SEO); coffee table in marble (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "La descripción respeta los datos de la ficha: dos tops irregulares (mármol arriba, latón martillado abajo), base central en latón bronceado, Made in Italy y las tres alturas de 12 5/8\". El H1 identifica el producto por material y tipología, y las keywords (rugiano coffee table, rugiano table, italian table) aparecen de forma natural, sin contradicciones ni datos inventados.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "coffee table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 100.9,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ozz-box-transformable-coffee-table-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Box Transformable Coffee Table to Dining Table",
+   "h1": "Box Transformable Coffee Table to Rectangular Dining Table by Ozzio Italia",
+   "descripcion": "<p>The Box coffee to dining table is designed by Studio Ozeta for Ozzio Italia, with a metal base and extensions hidden inside the top. Made in Italy.</p>\n<h2>TOP AND EXTENSIONS</h2>\n<p>The top comes in wood, glass or Marble Glass, with extensions stored inside it: melamine for glass and Marble Glass, wood for wooden tops. The telescopic mechanism is synchronized.</p>\n<h2>HEIGHT AND MOVEMENT</h2>\n<p>Check the closed height first: at 9 7/8\" H and 47 1/4\" W, this box coffee table to dining table sits in front of a sofa. A gas piston holds the top at any height, and hidden wheels let you move this Italian table easily. Browse the <a href=\"https://cassoni.com/product-category/furniture/dining-room/extendable-tables/\">extendable tables</a>.</p>",
+   "descripcion_original": "<p class=\"p1\">Box is a transformable coffee table that turns into a dining table. Metal base, gas lifting device. Adjustable at any height, hidden wheels, inside extensions: in melamine for glass and Marble Glass top and in wood for wooden top. Synchronized telescopic extension mechanism. The top seller “Box” is renewed through the precious Marble Glass finishing. Iconic and multifunctional, this transformable table with an essential appearance is the beating heart of domestic conviviality. Extensions cleverly hidden inside the top, synchronized telescopic opening, millimeter-assisted lift with gas piston and hidden wheels for an easy movement in the living area. Made in Italy.</p>\n",
+   "keywords": [
+    "box coffee to dining table",
+    "box coffee table to dining table",
+    "italian table"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "box coffee to dining table",
+     "origen": "gsc",
+     "impresiones": 20,
+     "posicion": 7.8,
+     "volumen": 90,
+     "por_que": "ya aparece en Google (20 impresiones)",
+     "volume": 90,
+     "impressions": 20
+    },
+    {
+     "keyword": "box coffee table to dining table",
+     "origen": "gsc",
+     "impresiones": 7,
+     "posicion": 8.1,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (7 impresiones)",
+     "volume": 10,
+     "impressions": 7
+    },
+    {
+     "keyword": "italian table",
+     "origen": "generica",
+     "volumen": 1600,
+     "por_que": "el tipo de producto (1600/mes)",
+     "volume": 1600,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: box coffee to dining table (gsc, vol 90), box coffee table to dining table (gsc, vol 10), italian table (generica, vol 1600) | descartadas: transformable coffee table (ya lo dice el H1 o es solo el modelo); coffee table that converts to dining table (la ficha no dice 'converts'); ozzio box (ya hay dos de Search Console); dining and coffee table convertible (orden invertido (tipo antes del modelo): no entra natural); box coffee dining table (ya hay dos de Search Console); dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (medidas 47 1/4\" W x 9 7/8\" H, base de metal, pistón de gas, ruedas ocultas, extensiones sincronizadas ocultas en el tapa, melamina para vidrio/Marble Glass y madera para tapas de madera, diseñador Studio Ozeta, Made in Italy) provienen de la ficha. Las tres keywords aparecen de forma natural y el H1 identifica el producto y su rasgo distintivo (transformable coffee table to rectangular dining table, marca).",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "dining table",
+    "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/extendable-tables/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 110.7,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-pen-mami-floor-to-ceiling-lamp-01/",
+   "status": "rejected",
+   "reason": "rechazada por el validador: El H1 dice 'Mami Floor to Glass Ceiling Lamp by Penta': el nombre real del producto es 'Mami Floor to Ceiling Lamp' y se le insertó 'Glass' en medio, dejando una denominación incoherente ('Floor to Glass Ceiling') que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado).; Aunque es menor, la apertura de la descripción lo llama 'a glass ceiling lamp', cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica).",
+   "h1_original": "Mami Floor to Ceiling Lamp",
+   "h1": "Mami Floor to Glass Ceiling Lamp by Penta",
+   "descripcion": "<p>Designed by Umberto Asnago, the Penta Mami is a glass ceiling lamp that extends from floor to ceiling, with a metal structure in matt black or brushed bronze and blown white glass shades. Made in Italy.</p>\n<h2>THE LIGHT</h2>\n<ul>\n<li>Light source: 6x6W or 8x6W.</li>\n<li>Color temperature: 2700K or 3000K.</li>\n</ul>\n<h2>CHOOSING THE HEIGHT</h2>\n<p>This Penta Mami floor lamp comes in three sizes, extra small to large, extending from 86 5/8\"min-98 3/8\"maxH up to 106 1/4\"min-118 1/8\"maxH. Check your ceiling height before ordering, because the range has to cover it. This Penta lamp is Ø12 5/8\" across, and the deepest version is 23 5/8\" deep. For other rooms, browse our <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
+   "descripcion_original": "<p>This high-end Mamì extendable floor to ceiling lamp belongs to the luxury Italian Mamì lighting Collection. Matching the rest elements of this elegant collection, it comes with a metal structure in the finishes: matt black or brushed bronze and the refined shades are also in blown white glass. Available in three sizes: extra small, small and large, this Contemporary Italian lamp, with a retro touch, is ideal for sophisticated Interior Design projects. Made in Italy.</p>\n",
+   "keywords": [
+    "penta mami",
+    "penta mami floor lamp",
+    "penta lamp"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "penta mami",
+     "origen": "gsc",
+     "impresiones": 27,
+     "posicion": 9.5,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (27 impresiones)",
+     "volume": 20,
+     "impressions": 27
+    },
+    {
+     "keyword": "penta mami floor lamp",
+     "origen": "gsc",
+     "impresiones": 20,
+     "posicion": 3.6,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (20 impresiones)",
+     "volume": 20,
+     "impressions": 20
+    },
+    {
+     "keyword": "penta lamp",
+     "origen": "generica",
+     "volumen": 10,
+     "por_que": "marca + tipo (10/mes)",
+     "volume": 10,
+     "impressions": null
+    }
+   ],
+   "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10) | descartadas: mami penta (ya hay dos de Search Console); floor to ceiling lamp (ya hay dos de Search Console); mami light (ya hay dos de Search Console); ceiling light (no cumple las reglas del SEO); glass lamp (no cumple las reglas del SEO); ceiling lamp (no cumple las reglas del SEO); contemporary ceiling lamp (no cumple las reglas del SEO); bronze lamp (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": false,
+    "issues": [
+     "El H1 dice 'Mami Floor to Glass Ceiling Lamp by Penta': el nombre real del producto es 'Mami Floor to Ceiling Lamp' y se le insertó 'Glass' en medio, dejando una denominación incoherente ('Floor to Glass Ceiling') que no describe correctamente qué es el producto ni su rasgo distintivo (lámpara extensible de suelo a techo con pantallas de vidrio soplado).",
+     "Aunque es menor, la apertura de la descripción lo llama 'a glass ceiling lamp', cuando la ficha lo define como lámpara extensible floor-to-ceiling y el vidrio corresponde solo a las pantallas, no al cuerpo (estructura metálica)."
+    ],
+    "razon": "Datos de luz, medidas, tamaños, acabados, diseñador y Made in Italy son correctos, pero el H1 está deformado ('Floor to Glass Ceiling Lamp'), lo que impide identificar bien el producto.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "ceiling lamp",
+    "url_categoria": "https://cassoni.com/product-category/lighting/floor-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 3,
+   "segundos": 104.8,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/cas-ci-pigalle-floor-lamp-01/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Pigalle Floor Lamp",
+   "h1": "Pigalle Glass Floor Lamp by Cattelan Italia",
+   "descripcion": "<p>The Pigalle is a Cattelan Italia lamp by Oriano Favaretto: a glass floor lamp with a handcrafted artistic glass shade. Made in Italy.</p><h2>STRUCTURE AND LIGHT</h2><ul><li>Titanium embossed lacquered steel frame.</li><li>Brushed iron grey details.</li><li>Integrated, energy-efficient LED lighting.</li></ul><h2>WHERE IT WORKS</h2><p>Place this Italian lamp in a living room or a reading corner. At Ø14 5/8\" and 50\" high, a glass lamp fits a corner without floor space. If you are comparing Cattelan lighting, the glass shade is the design here. See all <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
+   "descripcion_original": "<p>The stylish Pigalle floor lamp features a refined structure crafted from titanium embossed lacquered steel, accented with refined brushed iron grey details for a modern touch. The lamp is crowned with handcrafted artistic glass lampshades that diffuse light beautifully, creating a warm and inviting ambiance. Integrated energy-efficient LED lighting ensures long-lasting illumination while enhancing the lamp’s contemporary aesthetic. An elegant lighting piece, perfect to enhance living rooms, reading corners or upscale interiors. Made in Italy.</p>\n",
+   "keywords": [
+    "cattelan italia lamp",
+    "italian lamp",
+    "cattelan lighting",
+    "glass lamp"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "cattelan italia lamp",
+     "origen": "generica",
+     "volumen": 10,
+     "por_que": "marca + tipo (10/mes)",
+     "volume": 10,
+     "impressions": null
+    },
+    {
+     "keyword": "italian lamp",
+     "origen": "generica",
+     "volumen": 390,
+     "por_que": "el tipo de producto (390/mes)",
+     "volume": 390,
+     "impressions": null
+    },
+    {
+     "keyword": "cattelan lighting",
+     "origen": "gsc",
+     "impresiones": 2,
+     "posicion": 6,
+     "volumen": 20,
+     "por_que": "ya aparece en Google (2 impresiones; para llegar al mínimo de 3)",
+     "volume": 20,
+     "impressions": 2
+    },
+    {
+     "keyword": "glass lamp",
+     "origen": "generica",
+     "volumen": 6600,
+     "volume": 6600,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: cattelan italia lamp (generica, vol 10), italian lamp (generica, vol 390), cattelan lighting (gsc, vol 20) | descartadas: luxury floor lamp portugal (pocas impresiones); italia lamp (pocas impresiones); titanium lamp (pocas impresiones); floor lamp (no cumple las reglas del SEO); glass lamp (no cumple las reglas del SEO); glass floor lamp (no cumple las reglas del SEO); contemporary floor lamp (no cumple las reglas del SEO); iron floor lamp (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos coinciden con la ficha (titanio lacado embossed, detalles en hierro gris cepillado, pantalla de vidrio artístico hecho a mano, LED integrado, Made in Italy, diseñador Oriano Favaretto, medidas Ø14 5/8\" x 50\" H). El H1 dice qué es el producto y elige el rasgo distintivo (vidrio artístico), no un detalle menor. Las tres keywords aparecen usadas con su sentido correcto y en oraciones que aportan información. Único reparo menor, no motivo de rechazo: la frase 'fits a corner without floor space' es imprecisa, ya que una lámpara de pie sí ocupa espacio de suelo.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "floor lamp",
+    "url_categoria": "https://cassoni.com/product-category/lighting/floor-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 58.8,
+   "dfs_sin_presupuesto": false
+  },
+  {
+   "url": "https://cassoni.com/product/bubble-bobble-luxury-high-end-floor-lamp-arketipo/",
+   "status": "processed",
+   "reason": "dry_run (sin tocar WooCommerce)",
+   "h1_original": "Bubble Bobble Floor Lamp",
+   "h1": "Bubble Bobble Blown Glass Floor Lamp by Arketipo",
+   "descripcion": "<p>The Bubble Bobble floor lamp by Gino Carollo for Arketipo is an Italian lamp with three blown glass shades on a slim metal structure. Made in Italy.</p>\n<h2>METAL AND GLASS</h2>\n<ul>\n<li>Structure in brass, titanium or varnished micaceous brown.</li>\n<li>Shades from white to transparent, or from smoked glass to transparent.</li>\n</ul>\n<h2>HEIGHT AND BULBS</h2>\n<p>At 59\" high, with a 22 3/8\" wide and 22\" deep footprint, this blown glass lamp fits beside a sofa. Bulbs are not included for the Bobble lamp. Compare it with the other <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
+   "descripcion_original": "<p>Originality and appeal characterize the refined Italian Bubble Bobble floor lamp. This Contemporary lighting has a high-end structure in metal, either brass, titanium or varnished micaceous brown. The three lampshades made in blown glass, come with shades from white to transparent or from smoked glass to transparent. Bulbs are not included. The sophisticated Italian Bubble Bobble floor lamp is perfect to complement any luxury Contemporary area. Made in Italy.</p>\n",
+   "keywords": [
+    "bobble lamp",
+    "bobble floor lamp",
+    "italian lamp",
+    "blown glass lamp"
+   ],
+   "keywords_detalle": [
+    {
+     "keyword": "bobble lamp",
+     "origen": "gsc",
+     "impresiones": 61,
+     "posicion": 5.6,
+     "volumen": 170,
+     "por_que": "ya aparece en Google (61 impresiones)",
+     "volume": 170,
+     "impressions": 61
+    },
+    {
+     "keyword": "bobble floor lamp",
+     "origen": "gsc",
+     "impresiones": 32,
+     "posicion": 9.0,
+     "volumen": 140,
+     "por_que": "ya aparece en Google (32 impresiones)",
+     "volume": 140,
+     "impressions": 32
+    },
+    {
+     "keyword": "italian lamp",
+     "origen": "generica",
+     "volumen": 390,
+     "por_que": "el tipo de producto (390/mes)",
+     "volume": 390,
+     "impressions": null
+    },
+    {
+     "keyword": "blown glass lamp",
+     "origen": "generica",
+     "volumen": 590,
+     "volume": 590,
+     "por_que": "el material del H1 con el tipo"
+    }
+   ],
+   "seleccion": "elegidas: bobble lamp (gsc, vol 170), bobble floor lamp (gsc, vol 140), italian lamp (generica, vol 390) | descartadas: bobble light (ya hay dos de Search Console); bubble floor lamps (ya hay dos de Search Console); bobble lamp floor (ya hay dos de Search Console); glass bubble floor lamp (ya hay dos de Search Console); bubble floor lamp (ya hay dos de Search Console); floor lamp (no cumple las reglas del SEO); brass floor lamp (no cumple las reglas del SEO); brass lamp (no cumple las reglas del SEO)",
+   "validacion": {
+    "aprobado": true,
+    "issues": [],
+    "razon": "Todos los datos (diseñador Gino Carollo, estructura en latón/titanio/micáceo barnizado, tres pantallas de vidrio soplado, rangos de color, bombillas no incluidas, medidas 59\"x22 3/8\"x22\", Made in Italy) coinciden con la ficha; el H1 identifica producto, material y marca; las keywords se integran con sentido y no hay contradicciones.",
+    "omitidas": [],
+    "mismo_nombre": [],
+    "tipo": "floor lamp",
+    "url_categoria": "https://cassoni.com/product-category/lighting/floor-lamps/",
+    "h1_respaldo_usado": false
+   },
+   "intentos": 1,
+   "segundos": 42.6,
+   "dfs_sin_presupuesto": false
+  }
+ ]
+}
