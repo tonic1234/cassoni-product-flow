@@ -122,9 +122,19 @@ class DataForSEOFetcher:
         self._lock = threading.Lock()
         self._last_req = 0.0
         self.costo_usd = 0.0
+        # 9-dic: el gasto separado por tipo de pedido, para saber en qué se va
+        self.por_tipo: dict[str, dict] = {}
         self.sin_saldo = ""                # motivo si la cuenta no puede operar
         self.sin_presupuesto = False
         self._saldo_ok: Optional[bool] = None
+
+    def _anotar(self, tipo: str, costo: float) -> None:
+        """Suma un pedido pago al total y a su tipo (volumen, sugerencias, ...)."""
+        with self._lock:
+            self.costo_usd += costo
+            t = self.por_tipo.setdefault(tipo, {"pedidos": 0, "usd": 0.0})
+            t["pedidos"] += 1
+            t["usd"] = round(t["usd"] + costo, 6)
 
     def _alcanza(self, costo: float) -> bool:
         """Tope de gasto por corrida (CASSONI_DFS_PRESUPUESTO_USD; 0 = sin tope).
@@ -249,7 +259,7 @@ class DataForSEOFetcher:
                         break
                     time.sleep(2 ** attempt)
                     continue
-                self.costo_usd += float(data.get("cost") or 0)
+                self._anotar("volumen", float(data.get("cost") or 0))
                 tarea = (data.get("tasks") or [{}])[0]
                 if _tarea_bloqueada(tarea):
                     self.sin_saldo = _tarea_bloqueada(tarea)
@@ -294,7 +304,7 @@ class DataForSEOFetcher:
                 log.error("DataForSEO: %s. Sin %s.", self.sin_saldo, para)
                 return None
             if data and data.get("status_code") == 20000 and tarea.get("status_code") in (None, 20000):
-                self.costo_usd += float(data.get("cost") or 0)
+                self._anotar(para, float(data.get("cost") or 0))
                 return (tarea.get("result") or [{}])[0] or {}
             if "internal" in str(tarea.get("status_message") or "").lower():
                 data = None                  # error pasajero de DataForSEO: se reintenta

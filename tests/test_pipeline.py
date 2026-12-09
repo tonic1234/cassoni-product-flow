@@ -504,3 +504,19 @@ def test_keyword_de_categoria_se_reemplaza(tmp_path):
     res = pipe.process(URL)
     assert res.selected == []
     assert "búsqueda de categoría" in pipe.db.get_state(URL).selection_reason
+
+
+def test_en_modo_reglas_no_se_pagan_ideas_de_keywords(tmp_path):
+    """9-dic: en modo reglas las ideas no entran a la selección (no tienen impresiones);
+    se pedían igual, ~US$ 0,03 por ficha."""
+    inv = FakeInvestigacion([{"keyword": "leather chesterfield sofa", "volume": 1600,
+                              "origen": "investigacion"}])
+    cfg = _cfg(tmp_path)
+    cfg.modo_keywords = "reglas"
+    from cassoni.editor import Editor
+    llm = FakeLLM()
+    pipe = Pipeline(cfg, db=DB(cfg), woo=FakeWoo(), gsc=FakeGSC([]), volumenes=None,
+                    competidores=None, investigacion=inv, llm=llm, editor=Editor(cfg, llm))
+    from cassoni.extract import extract_slug
+    pipe._contexto(URL, pipe._producto(extract_slug(URL)[0]))
+    assert inv.semillas == []

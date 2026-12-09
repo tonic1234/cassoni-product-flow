@@ -162,7 +162,7 @@ DESCRIPCIÓN CORTA ACTUAL:
 DESCRIPCIÓN LARGA ACTUAL (fuente de datos; se reescribe):
 {strip_html(ficha.get('descripcion') or '')}
 
-{_bloque_rasgos(ficha)}{_bloque_opciones(ficha)}{_bloque_genericas(ficha)}{_bloque_marca_ajena(ficha)}KEYWORDS OBJETIVO (exactas, 1 o 2 veces cada una){' — las eligió el equipo SEO con datos. Tienen que entrar al menos 3 (más si están en la lista y entran natural), cada una en una oración que diga algo real del producto; no armes un listado de keywords. Omití una solo si contradice la ficha o no entra natural, con el motivo en omitidas' if ficha.get('keywords_obligatorias') else ''}:
+{_bloque_rasgos(ficha)}{_bloque_opciones(ficha)}{_bloque_secciones(ficha)}{_bloque_genericas(ficha)}{_bloque_marca_ajena(ficha)}KEYWORDS OBJETIVO (exactas, 1 o 2 veces cada una){' — las eligió el equipo SEO con datos. Tienen que entrar al menos 3 (más si están en la lista y entran natural), cada una en una oración que diga algo real del producto; no armes un listado de keywords. Omití una solo si contradice la ficha o no entra natural, con el motivo en omitidas' if ficha.get('keywords_obligatorias') else ''}:
 {chr(10).join(f'- {k}' for k in objetivo) or '(ninguna: escribí la ficha igual)'}
 
 Responde SOLO con JSON:
@@ -218,6 +218,87 @@ def _bloque_marca_ajena(ficha: dict) -> str:
             f"{completo.title()} (ese es su nombre completo). Una keyword con "
             f"«{completo}» nombra la misma marca que la ficha; no afirma nada nuevo. "
             f"El fabricante de la ficha sigue siendo {ficha.get('marca') or 'el de la ficha'}.\n\n")
+
+
+# De qué tratan las dos secciones según el tipo de producto, como en las 10 fichas de
+# Alex (9-dic). El esqueleto es fijo (apertura + 2 secciones); lo que cambia por tipo es
+# el tema de cada sección. Orden: la primera regla que coincide gana (outdoor antes que
+# sofá, coffee table antes que table). Los temas son guías: el título lo escribe el
+# redactor para ESTE producto y solo con datos de la ficha.
+GUIAS_DE_SECCIONES: tuple[tuple[str, str, str], ...] = (
+    (r"\boutdoor\b",
+     "1) qué lo deja estar afuera (materiales y telas que resisten, solo los de la ficha); "
+     "2) cómo se usa o se siente (altura del asiento, uso junto a la pileta o la terraza)",
+     "Cruise Teak Outdoor Sofa"),
+    (r"\b(sectional|sofa|couch|loveseat|daybed)s?\b",
+     "1) tamaño y configuración: profundidad, anchos o módulos, dónde entra (un dato para "
+     "decidir); 2) tapizado: telas y cueros con sus categorías, o C.O.M./C.O.L. si la ficha "
+     "lo dice",
+     "Club Sofa with Brass Tube Frame"),
+    (r"\bbeds?\b",
+     "1) antes de comprar: medida del colchón de EE. UU., qué incluye y qué no; "
+     "2) tapizado o acabados",
+     "Hermes Maxi Upholstered King Bed"),
+    (r"\b(chandelier|pendant|suspension|sconce|lamp|light|lighting)s?\b",
+     "1) LA LUZ: fuente, potencia, lúmenes, temperatura de color, si es dimerizable, "
+     "certificación (en lista <ul> si hay varios datos); 2) dónde funciona: medidas, "
+     "altura o largo del cable, para qué ambiente",
+     "Illan LED Wall Sconce"),
+    (r"\bmirrors?\b",
+     "1) cómo y dónde se cuelga (vertical u horizontal, sobre qué mueble); "
+     "2) acabados del marco (en lista o en una oración si son muchos)",
+     "Tiffany Large Rectangular Wall Mirror"),
+    (r"\b(coffee|side|end|cocktail)\s+tables?\b",
+     "1) la tapa o el material, y sus opciones si las hay (una línea por opción); "
+     "2) qué tamaño o altura para qué uso (frente al sofá, al lado de un sillón)",
+     "Rock Marble Coffee Table"),
+    (r"\b(console|foyer|entryway)s?\b",
+     "1) material y acabados; 2) medidas que deciden la compra: profundidad para un "
+     "pasillo o recibidor, largo",
+     "Rock Marble Coffee Table"),
+    (r"\b(tv|media|sideboard|buffet|credenza)s?\b",
+     "1) guardado: puertas, cajones, estantes, pasacables si la ficha lo dice; "
+     "2) materiales, acabados y medidas (ancho y profundidad)",
+     ""),
+    (r"\b(desk|drawer|chest|dresser|bookcase)(e?s)?\b",
+     "1) superficie de trabajo y guardado (cajones, estantes) según la ficha; "
+     "2) materiales, acabados y medidas",
+     ""),
+    (r"\b(bar|counter)\s+stools?\b|\bstools?\b",
+     "1) altura del asiento y para qué mesada sirve (solo con la altura que da la ficha); "
+     "2) estructura y tapizado",
+     "Cleopatra Wood and Leather Dining Chair"),
+    (r"\btables?\b",
+     "1) la tapa o el material: por qué ese material o sus opciones; 2) tamaños: medidas "
+     "y formas disponibles",
+     "Bakkarat Round Glass Dining Table"),
+    (r"\b(chair|armchair|seating)s?\b",
+     "una sección por material o parte (ESTRUCTURA / TAPIZADO, o WOOD / LEATHER) con sus "
+     "opciones",
+     "Cleopatra Wood and Leather Dining Chair"),
+)
+
+
+def guia_de_secciones(tipo: str, categorias: Iterable[str] = ()) -> tuple[str, str]:
+    """(temas de las dos secciones, ejemplo de Alex más parecido) para un tipo de
+    producto. Sin coincidencia: ('', '')."""
+    # primero el tipo (lo decide el código); la categoría, solo si el tipo no alcanza
+    for texto in ((tipo or "").lower(),
+                  " ".join(c for c in categorias or [] if c).lower()):
+        for patron, guia, ejemplo in GUIAS_DE_SECCIONES:
+            if texto and re.search(patron, texto):
+                return guia, ejemplo
+    return "", ""
+
+
+def _bloque_secciones(ficha: dict) -> str:
+    guia, ejemplo = guia_de_secciones(ficha.get("tipo") or "", ficha.get("categorias") or ())
+    if not guia:
+        return ""
+    parecido = f"El ejemplo más parecido es «{ejemplo}». " if ejemplo else ""
+    return (f"SECCIONES PARA ESTE TIPO DE PRODUCTO (como las arma el equipo SEO): {guia}. "
+            f"{parecido}Si la ficha no tiene datos para un "
+            "tema, usá otro tema real de la ficha; nunca inventes para llenar una sección.\n\n")
 
 
 def _bloque_genericas(ficha: dict) -> str:

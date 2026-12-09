@@ -105,6 +105,10 @@ Las abandonadas quedan en `cassoni_sched.json` → `abandonadas` para que SEO la
 | `CASSONI_DFS_PRESUPUESTO_USD` | tope de gasto de DataForSEO por corrida (`0` = sin tope) | `0` |
 | `CASSONI_DFS_CACHE_DIAS` | vigencia de la caché de volumen | `30` |
 | `CASSONI_FICHAS_POR_DIA` | cupo diario del scheduler | `10` |
+| `CASSONI_RELLENO_KEYWORDS` | relleno pago si la ficha no llega a 3: `marca_modelo` (1 consulta), `sugerencias` (2), `competencia`, `ninguno` (D-031) | `marca_modelo` |
+| `CASSONI_RELLENO_SI_MENOS_DE` | con `marca_modelo`: se paga solo si la ficha tiene menos de N keywords | `1` |
+| `CASSONI_REDIRECCIONES` | archivo «url_vieja,url_nueva»: Search Console suma la dirección vieja | — |
+| `CASSONI_LOTE_PARALELO` | fichas a la vez en `tools/correr_lote.py` | `1` |
 | `CASSONI_PROD_HOSTS` | hosts que `--env staging` no puede usar | `cassoni.com,www.cassoni.com` |
 | `CASSONI_LLM_*` | editor y validador | — |
 

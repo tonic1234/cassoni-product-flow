@@ -68,7 +68,18 @@ class Config:
     # keywords: 'seo' = imita las elecciones del documento del SEO (6-nov) con sus
     # fichas como ejemplos; 'filtros' = reglas de volumen/intención (v3.2)
     modo_keywords: str = "reglas"
-    relleno_keywords: str = "sugerencias"     # sugerencias | competencia | ninguno (23-nov)
+    # relleno pago cuando la ficha no llega a 3 keywords (9-dic: en las 10 fichas de Alex
+    # ninguna keyword suya salió de un relleno pago):
+    #   marca_modelo = UNA consulta «marca modelo», solo si la ficha quedó con menos de
+    #                  `relleno_si_menos_de` keywords (por defecto: con ninguna)
+    #   sugerencias  = dos consultas (modelo + tipo, marca + modelo) si no llega a 3
+    #   competencia | ninguno
+    relleno_keywords: str = "marca_modelo"
+    relleno_si_menos_de: int = 1
+    # «url_vieja,url_nueva» por línea: Search Console suma las búsquedas de la dirección
+    # vieja (fichas que se redirigen) a las de la ficha (9-dic)
+    redirecciones: str = ""
+    lote_paralelo: int = 1             # fichas redactadas a la vez en un lote en seco
     h1_umbral_nombre: int = 1000      # búsquedas/mes para que el nombre solo alcance (Alex, 17-nov)
     referencia_seo: str = str(Path(__file__).resolve().parent.parent / "evidencia"
                               / "referencia-seo.json")
@@ -145,6 +156,18 @@ class Config:
         c.anthropic_effort = g("CASSONI_ANTHROPIC_EFFORT", c.anthropic_effort)
         c.h1_umbral_nombre = int(g("CASSONI_H1_UMBRAL_NOMBRE", c.h1_umbral_nombre))
         c.relleno_keywords = g("CASSONI_RELLENO_KEYWORDS", c.relleno_keywords)
+        if c.relleno_keywords not in ("marca_modelo", "sugerencias", "competencia", "ninguno"):
+            raise ValueError(f"CASSONI_RELLENO_KEYWORDS inválido: {c.relleno_keywords!r}")
+        c.redirecciones = g("CASSONI_REDIRECCIONES", c.redirecciones)
+        if c.redirecciones and not Path(c.redirecciones).is_absolute():
+            c.redirecciones = str(base_dir / c.redirecciones)
+        for campo, clave in (("relleno_si_menos_de", "CASSONI_RELLENO_SI_MENOS_DE"),
+                             ("lote_paralelo", "CASSONI_LOTE_PARALELO")):
+            try:
+                setattr(c, campo, max(1 if campo == "lote_paralelo" else 0,
+                                      int(g(clave) or getattr(c, campo))))
+            except ValueError:
+                pass
         if c.modo_keywords not in ("reglas", "seo", "filtros"):
             raise ValueError(f"CASSONI_MODO_KEYWORDS inválido: {c.modo_keywords!r}")
         c.referencia_seo = g("CASSONI_REFERENCIA_SEO", c.referencia_seo)

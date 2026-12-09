@@ -58,3 +58,19 @@ Además de aprobadas y rechazadas:
 2. **Fichas sin keyword objetivo**: cada una debería traer el motivo escrito en `seleccion`. Si
    el motivo es «sin datos de Google», fue el presupuesto: `tools/rehacer_sin_presupuesto.py`.
 3. **Cantidad de intentos** por ficha: dos o tres significa que el validador rebotó y hubo re-trabajo.
+
+## Lote de una lista dada (9-dic, D-031)
+
+Para las fichas que manda Alex no se elige al azar: la lista ya está en
+`evidencia/2026-12-09-alex-340/` (`piloto-30.txt`, `lista-340.txt` y una por categoría en
+`categorias/`). Cada línea es `url [url_vieja]`: la dirección vieja suma su Search Console.
+
+```bash
+CASSONI_DB_URL=sqlite:////root/cassoni-eval/2026-12-09/piloto-30.db CASSONI_DFS_PRESUPUESTO_USD=3   ./venv/bin/python tools/correr_lote.py --urls evidencia/2026-12-09-alex-340/piloto-30.txt     --out piloto-30.json --paralelo 5
+./venv/bin/python tools/landing_evaluacion.py --json piloto-30.json --out index.html   --titulo "Piloto: 30 fichas de Alex, en seco"
+```
+
+Al final imprime el gasto de DataForSEO por tipo de pedido (`dfs_por_tipo` en el JSON).
+Estimado para las 340 (conteo sin gasto del 9-dic): volumen ~US$ 0,45 en 5 pedidos; relleno
+`marca_modelo` solo en las fichas sin keywords (US$ 0,016 cada una); redactor y validador
+con `deepseek-v4.1-flash` ~US$ 0,015-0,02 por ficha.

@@ -133,8 +133,9 @@ def test_la_competencia_completa_hasta_tres_en_la_seleccion():
     assert sel["competidores_leidos"] == [{"url": "https://otra.com/frog"}]
 
 
-def test_las_sugerencias_completan_hasta_tres_por_defecto():
+def test_las_sugerencias_completan_hasta_tres_con_relleno_sugerencias():
     pipe = _pipe({"frog coffee table": 30, "glass coffee table": 22200})
+    pipe.cfg.relleno_keywords = "sugerencias"
     pipe._sugerencias = lambda ctx: [
         {"keyword": "frog coffee table", "volume": 30},                 # repite el nombre
         {"keyword": "curved glass coffee table", "volume": 320},
@@ -147,3 +148,62 @@ def test_las_sugerencias_completan_hasta_tres_por_defecto():
     assert [e["keyword"] for e in sel["elegidas"]] == [
         "frog table", "modern glass coffee table", "curved glass coffee table"]
     assert sel["elegidas"][1]["origen"] == "sugerencia"
+
+
+# --- 9-dic: relleno pago solo para fichas casi sin keywords -------------------------
+
+FROG_DESC = ("<p>Frog coffee table with a tempered glass top and a curved glass base. "
+             "Modern design.</p>")
+SUG_FROG = [{"keyword": "sovet frog", "volume": 90},
+            {"keyword": "curved glass coffee table", "volume": 320},
+            {"keyword": "modern glass coffee table", "volume": 1900}]
+
+
+def test_por_defecto_una_ficha_con_keywords_no_paga_relleno():
+    pipe = _pipe({"frog coffee table": 30})
+    llamadas = []
+    pipe._sugerencias = lambda ctx, **kw: llamadas.append(kw) or SUG_FROG
+    ctx = _ctx("Frog Coffee Table", "Sovet Italia", "coffee table", FROG_DESC,
+               [{"keyword": "frog table", "impressions": 40, "position": 5}])
+    sel = pipe._seleccion_reglas("u", {}, ctx)
+    assert llamadas == []                                  # tiene 1: no se paga nada
+    assert [e["keyword"] for e in sel["elegidas"]] == ["frog table"]
+    assert sel["relleno_pago"] == ""
+
+
+def test_por_defecto_una_ficha_sin_keywords_pide_solo_marca_modelo():
+    pipe = _pipe({"frog coffee table": 30})
+    llamadas = []
+    pipe._sugerencias = lambda ctx, **kw: llamadas.append(kw) or SUG_FROG
+    ctx = _ctx("Frog Coffee Table", "Sovet Italia", "coffee table", FROG_DESC, [])
+    sel = pipe._seleccion_reglas("u", {}, ctx)
+    assert llamadas == [{"solo_marca_modelo": True}]
+    assert sel["relleno_pago"] == "marca_modelo"
+    assert sel["elegidas"] and all(e["origen"] == "sugerencia" for e in sel["elegidas"])
+
+
+def test_el_umbral_del_relleno_se_configura():
+    pipe = _pipe({"frog coffee table": 30})
+    pipe.cfg.relleno_si_menos_de = 2
+    llamadas = []
+    pipe._sugerencias = lambda ctx, **kw: llamadas.append(kw) or []
+    ctx = _ctx("Frog Coffee Table", "Sovet Italia", "coffee table", FROG_DESC,
+               [{"keyword": "frog table", "impressions": 40, "position": 5}])
+    pipe._seleccion_reglas("u", {}, ctx)
+    assert llamadas == [{"solo_marca_modelo": True}]       # 1 < 2: se paga
+
+
+def test_la_precarga_pide_todo_lo_que_la_ficha_necesita():
+    """La ficha no hace un pedido de volumen propio: todo salió en la precarga."""
+    from cassoni.orchestrator import Pipeline as P
+    pipe = _pipe({})
+    prod = {"name": "Frog Coffee Table", "description": FROG_DESC, "categories": [],
+            "brands": [{"name": "Sovet Italia"}], "attributes": []}
+    pipe._ruta = lambda product: []
+    pipe._genericas = lambda product: ["glass coffee table"]
+    ctx = _ctx("Frog Coffee Table", "Sovet Italia",
+               __import__("cassoni.h1", fromlist=["x"]).tipo_ee_uu("Frog Coffee Table", [], ()),
+               FROG_DESC, [])
+    assert set(P._consultas_reglas(pipe, prod)["consultas"]) == \
+        set(P._consultas_reglas(pipe, prod, ctx)["consultas"])
+    assert "glass coffee table" in P._consultas_reglas(pipe, prod)["consultas"]

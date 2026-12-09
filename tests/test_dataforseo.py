@@ -290,3 +290,24 @@ def test_error_interno_de_dataforseo_se_reintenta(cfg):
     m.time.sleep = lambda s: None
     out = f.serp_organico("x")
     assert len(llamadas) == 2 and out[0]["domain"] == "a.com" and f.sin_saldo == ""
+
+
+def test_el_gasto_queda_separado_por_tipo_de_pedido(cfg):
+    """9-dic: saber en qué se va la plata (volumen, sugerencias, ...)."""
+    cfg.dfs_saldo_minimo = 0
+
+    def fake_post(payload):
+        if "keywords" in payload[0]:
+            return {"status_code": 20000, "cost": 0.075,
+                    "tasks": [{"result": [{"keyword": k, "search_volume": 10}
+                                          for k in payload[0]["keywords"]]}]}
+        return {"status_code": 20000, "cost": 0.0123,
+                "tasks": [{"status_code": 20000, "result": [{"items": [
+                    {"keyword": "luceplan illan", "keyword_info": {"search_volume": 90}}]}]}]}
+    f = DataForSEOFetcher(cfg, _post=fake_post)
+    f.search_volume(["wall sconce", "wall light"])
+    f.sugerencias("luceplan illan")
+    f.sugerencias("luceplan illan")
+    assert f.por_tipo == {"volumen": {"pedidos": 1, "usd": 0.075},
+                          "sugerencias": {"pedidos": 2, "usd": 0.0246}}
+    assert f.costo_usd == pytest.approx(0.075 + 0.0246)

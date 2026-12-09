@@ -55,6 +55,65 @@ def norm_name(s: str) -> str:
     return _WS_RX.sub(" ", (s or "").strip().lower())
 
 
+def _clave_url(url: str) -> str:
+    return (url or "").strip().split("?")[0].rstrip("/").lower()
+
+
+def cargar_redirecciones(ruta: str) -> dict[str, list[str]]:
+    """{url nueva (normalizada): [urls viejas]} desde un archivo «url_vieja,url_nueva»
+    por línea (también separado por espacios o tabulador; '#' = comentario). Sin
+    archivo, vacío."""
+    out: dict[str, list[str]] = {}
+    if not ruta:
+        return out
+    from pathlib import Path
+    p = Path(ruta)
+    if not p.exists():
+        log.warning("Archivo de redirecciones no encontrado: %s", ruta)
+        return out
+    for linea in p.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        partes = [x for x in re.split(r"[,\s]+", linea) if x]
+        if len(partes) < 2 or not partes[0].startswith("http"):
+            continue
+        vieja, nueva = partes[0], partes[1]
+        if _clave_url(vieja) != _clave_url(nueva):
+            out.setdefault(_clave_url(nueva), []).append(vieja)
+    return out
+
+
+def unir_filas_gsc(listas: list[list[dict]]) -> list[dict]:
+    """Une las consultas de varias direcciones de la misma ficha: suma clics e
+    impresiones y promedia la posición ponderada por impresiones."""
+    por_kw: dict[str, dict] = {}
+    for filas in listas:
+        for f in filas:
+            kw = (f.get("keyword") or "").strip()
+            if not kw:
+                continue
+            k = kw.lower()
+            imp = f.get("impressions") or 0
+            if k not in por_kw:
+                por_kw[k] = {**f, "keyword": kw, "_pos_imp": (f.get("position") or 0) * imp}
+                continue
+            a = por_kw[k]
+            a["impressions"] = (a.get("impressions") or 0) + imp
+            a["clicks"] = (a.get("clicks") or 0) + (f.get("clicks") or 0)
+            a["_pos_imp"] += (f.get("position") or 0) * imp
+    out = []
+    for a in por_kw.values():
+        imp = a.get("impressions") or 0
+        pos_imp = a.pop("_pos_imp")
+        if imp:
+            a["position"] = pos_imp / imp
+            a["ctr"] = (a.get("clicks") or 0) / imp
+        out.append(a)
+    out.sort(key=lambda r: (r.get("impressions") or 0, r.get("clicks") or 0), reverse=True)
+    return out
+
+
 @dataclass
 class Result:
     url: str
@@ -174,6 +233,7 @@ class Pipeline:
         self.validator = Validator(config, self.llm)
         self._cat_names_cache: dict[int, tuple] = {}
         self._gsc_cache: dict[str, list[dict]] = {}
+        self._redirecciones = cargar_redirecciones(getattr(config, "redirecciones", ""))
         self._woo_cache: dict[str, dict] = {}
         self._comp_cache: dict[str, tuple[list[dict], list[dict]]] = {}
         self._ideas_cache: dict[str, list[dict]] = {}
@@ -207,6 +267,11 @@ class Pipeline:
         if url in self._gsc_cache:
             return self._gsc_cache[url]
         filas = self.gsc.top_keywords_for_url(url) if self.gsc is not None else []
+        viejas = self._redirecciones.get(_clave_url(url), [])
+        if viejas and self.gsc is not None:
+            # la ficha cambió de dirección: Search Console guarda la historia en la vieja
+            filas = unir_filas_gsc([filas or []] + [self.gsc.top_keywords_for_url(v) or []
+                                                    for v in viejas])
         self._gsc_cache[url] = filas or []
         return self._gsc_cache[url]
 
@@ -228,10 +293,10 @@ class Pipeline:
             if self.cfg.modo_keywords in ("seo", "reglas"):
                 try:
                     prod = self._producto(extract_slug(u)[0])
-                    todas.extend(self._genericas(prod))
                     if self.cfg.modo_keywords == "reglas":
-                        from .reglas_seo import nombre_de_busqueda
-                        todas.append(nombre_de_busqueda(prod.get("name", "")))
+                        todas.extend(self._consultas_reglas(prod)["consultas"])
+                    else:
+                        todas.extend(self._genericas(prod))
                 except Exception as exc:
                     log.warning("Genéricas no disponibles en la precarga de %s (%s)", u, exc)
             elif self.investigacion is not None:
@@ -290,7 +355,9 @@ class Pipeline:
         except Exception as exc:
             raise _FalloGSC(str(exc)) from exc
         kw_rows = self._con_volumen(kw_rows)
-        ideas = self._ideas(url, product, tipo)
+        # en modo reglas las ideas de DataForSEO Labs no entran a la selección (no tienen
+        # impresiones): pedirlas costaba ~US$ 0,03 por ficha para descartarlas (9-dic)
+        ideas = [] if self.cfg.modo_keywords == "reglas" else self._ideas(url, product, tipo)
         from .investigacion import materiales_del_texto
         materiales = materiales_del_texto(strip_html(desc_orig))
         elegir = dict(descripcion=desc_orig, texto_producto=texto_producto,
@@ -395,19 +462,37 @@ class Pipeline:
         tipo = tipo_ee_uu(nombre, [r["slug"] for r in self._ruta(product)], atributos)
         return genericas(nombre, marca, tipo, atributos, product.get("description", "") or "")
 
-    def _seleccion_reglas(self, url: str, product: dict, ctx: dict) -> dict:
-        from .criterio_seo import candidatas_gsc, con_volumen
+    def _consultas_reglas(self, product: dict, ctx: Optional[dict] = None) -> dict:
+        """Lo que el modo reglas necesita con volumen, en UN lugar: la precarga del lote
+        pide exactamente esto y la ficha no vuelve a pagar un pedido propio (9-dic: en
+        las 340 de Alex, 55 fichas pedían volumen de a una, US$ 0,09 cada pedido).
+        Con `ctx` (la ficha ya leída) usa sus datos; sin él, los arma del producto."""
         from .investigacion import materiales_del_texto
-        from .reglas_seo import (elegir_keywords, h1_por_datos, nombre_de_busqueda,
-                                 rasgos_con_volumen)
-        gen = self._genericas(product)
-        nombre_q = nombre_de_busqueda(ctx["nombre"])
-        tipo = ctx["tipo"]
+        from .reglas_seo import nombre_de_busqueda
+        if ctx is not None:
+            nombre, atributos, tipo = ctx["nombre"], ctx["atributos"], ctx["tipo"]
+            desc = ctx["desc_orig"]
+        else:
+            nombre = product.get("name", "")
+            _, atributos = _brand_y_atributos(product)
+            tipo = tipo_ee_uu(nombre, [r["slug"] for r in self._ruta(product)], atributos)
+            desc = product.get("description", "") or ""
         nucleo = tipo[len("outdoor "):] if tipo.startswith("outdoor ") else tipo
         # el rasgo sale primero de nombre + atributos; la descripción, solo si no hay
-        mats = (materiales_del_texto(" ".join([ctx["nombre"], *ctx["atributos"]]))
-                or materiales_del_texto(strip_html(ctx["desc_orig"])))
-        consultas = gen + [nombre_q] + [f"{m} {nucleo}" for m in mats]
+        mats = (materiales_del_texto(" ".join([nombre, *atributos]))
+                or materiales_del_texto(strip_html(desc)))
+        gen = self._genericas(product)
+        nombre_q = nombre_de_busqueda(nombre)
+        return {"gen": gen, "nombre_q": nombre_q, "nucleo": nucleo, "mats": mats,
+                "consultas": gen + [nombre_q] + [f"{m} {nucleo}" for m in mats]}
+
+    def _seleccion_reglas(self, url: str, product: dict, ctx: dict) -> dict:
+        from .criterio_seo import candidatas_gsc, con_volumen
+        from .reglas_seo import (elegir_keywords, h1_por_datos, rasgos_con_volumen)
+        q = self._consultas_reglas(product, ctx)
+        gen, nombre_q, nucleo, mats = q["gen"], q["nombre_q"], q["nucleo"], q["mats"]
+        tipo = ctx["tipo"]
+        consultas = q["consultas"]
         vol = self.volumenes.obtener(consultas) if self.volumenes is not None else {}
         rasgos = rasgos_con_volumen(mats, nucleo, vol)
         from .reglas_seo import (genericas_opcionales, keywords_de_opciones,
@@ -461,15 +546,32 @@ class Pipeline:
         sel["competidores_leidos"] = []
         from .reglas_seo import MIN_KEYWORDS, candidatas_de_competencia, techo_de_keywords
         relleno = self.cfg.relleno_keywords
-        # las fuentes pagas solo si no se llega al mínimo de 3 (no gastar de más)
-        if len(sel["elegidas"]) < MIN_KEYWORDS and relleno == "sugerencias":
+        n_sin_pagar = len(sel["elegidas"])
+        sel["relleno_pago"] = ""
+        # las fuentes pagas solo si no se llega al mínimo de 3 (no gastar de más).
+        # marca_modelo (9-dic): UNA consulta «marca modelo», como «luceplan illan» de Alex,
+        # y solo para las fichas que quedaron casi sin keywords
+        if relleno == "marca_modelo" and n_sin_pagar < min(MIN_KEYWORDS,
+                                                           self.cfg.relleno_si_menos_de):
+            sel["relleno_pago"] = "marca_modelo"
+            sug = self._sugerencias(ctx, solo_marca_modelo=True)
+            comp = candidatas_de_competencia(sug, h1=r["h1"], nombre=ctx["nombre"],
+                                             marca=ctx["marca"], tipo=tipo, texto_ficha=texto,
+                                             minimo=10, origen="sugerencia")
+            if comp:
+                sel = elegir_keywords(cands, **args, competencia=comp)
+                sel["relleno_pago"] = "marca_modelo"
+            sel["competidores_leidos"] = []
+        elif len(sel["elegidas"]) < MIN_KEYWORDS and relleno == "sugerencias":
             # búsquedas reales con el nombre del producto y el fabricante (23-nov)
+            sel["relleno_pago"] = "sugerencias"
             sug = self._sugerencias(ctx)
             comp = candidatas_de_competencia(sug, h1=r["h1"], nombre=ctx["nombre"],
                                              marca=ctx["marca"], tipo=tipo, texto_ficha=texto,
                                              minimo=10, origen="sugerencia")
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
+                sel["relleno_pago"] = "sugerencias"
             sel["competidores_leidos"] = []
         elif len(sel["elegidas"]) < MIN_KEYWORDS and relleno == "competencia" \
                 and self.competidores is not None:
@@ -551,7 +653,9 @@ class Pipeline:
             except Exception:
                 pass
         dfs = float(getattr(self.volumenes, "costo_usd", 0.0) or 0.0)
-        return {**llm, "dfs_usd": dfs}
+        por_tipo = getattr(getattr(self.volumenes, "fetcher", None), "por_tipo", None)
+        return {**llm, "dfs_usd": dfs,
+                "dfs_por_tipo": {k: dict(v) for k, v in (por_tipo or {}).items()}}
 
     # --- ciclo por ficha ---
     def process(self, url: str) -> Result:
@@ -754,9 +858,11 @@ class Pipeline:
                 "marca_ajena": ctx.get("marca_ajena", ""),
                 "keywords_obligatorias": self.cfg.modo_keywords == "reglas"}
 
-    def _sugerencias(self, ctx: dict) -> list[dict]:
+    def _sugerencias(self, ctx: dict, solo_marca_modelo: bool = False) -> list[dict]:
         """Búsquedas que contienen el modelo con el tipo y la marca con el modelo
-        («cruise sofa», «talenti cruise»), con caché de 30 días en la base."""
+        («cruise sofa», «talenti cruise»), con caché de 30 días en la base.
+        `solo_marca_modelo`: una sola consulta, «marca modelo» (o «modelo tipo» si la
+        ficha no tiene marca)."""
         from .reglas_seo import _norm, cabeza_de
         fetcher = getattr(self.volumenes, "fetcher", None)
         if fetcher is None or not hasattr(fetcher, "sugerencias"):
@@ -764,8 +870,11 @@ class Pipeline:
         modelo = _norm(modelo_de(ctx["nombre"], ctx["marca"]))
         marca = (_norm(ctx["marca"]).split() or [""])[0]
         cab = cabeza_de(ctx["tipo"]) or _norm(ctx["tipo"])
-        semillas = [x for x in dict.fromkeys([f"{modelo} {cab}".strip(), f"{marca} {modelo}".strip()])
-                    if len(x.split()) >= 2]
+        orden = ([f"{marca} {modelo}".strip(), f"{modelo} {cab}".strip()] if solo_marca_modelo
+                 else [f"{modelo} {cab}".strip(), f"{marca} {modelo}".strip()])
+        semillas = [x for x in dict.fromkeys(orden) if len(x.split()) >= 2]
+        if solo_marca_modelo:
+            semillas = semillas[:1]
         loc = self.cfg.dfs_location_code
         out: list[dict] = []
         for semilla in semillas:
@@ -835,6 +944,8 @@ class Pipeline:
         partes = [f"{e['keyword']} ({e.get('origen', 'gsc')}, vol {e.get('volume') or 's/d'})"
                   for e in sel["elegidas"]]
         texto = "elegidas: " + (", ".join(partes) or "ninguna")
+        if sel.get("relleno_pago"):
+            texto += f" | relleno pago: {sel['relleno_pago']}"
         if competidores:
             texto += " | competidores: " + ", ".join(c["url"] for c in competidores)
         if sel["descartadas"]:

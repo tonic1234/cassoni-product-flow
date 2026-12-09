@@ -42,35 +42,98 @@ def procesar(pipe, u: str) -> dict:
         "dfs_sin_presupuesto": bool(getattr(pipe, "dfs_sin_presupuesto", False))}
 
 
+def _sumar_costos(costos: list[dict]) -> dict:
+    """Costos de varios pipelines (uno por hilo) en uno solo."""
+    total: dict = {}
+    for c in costos:
+        for k, v in c.items():
+            if k == "dfs_por_tipo":
+                d = total.setdefault(k, {})
+                for tipo, t in v.items():
+                    a = d.setdefault(tipo, {"pedidos": 0, "usd": 0.0})
+                    a["pedidos"] += t.get("pedidos", 0)
+                    a["usd"] = round(a["usd"] + t.get("usd", 0.0), 6)
+            elif isinstance(v, (int, float)):
+                total[k] = round(total.get(k, 0) + v, 8)
+    return total
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--urls", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--env", default="prod")
+    ap.add_argument("--paralelo", type=int, default=0,
+                    help="fichas a la vez (por defecto CASSONI_LOTE_PARALELO, 1)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     cfg = Config.load(a.env, dry_run=True)
+    paralelo = max(1, a.paralelo or getattr(cfg, "lote_paralelo", 1))
     pipe = Pipeline(cfg, dry_run=True, forzar=True)
-    urls = [u.strip() for u in Path(a.urls).read_text(encoding="utf-8").splitlines()
-            if u.strip() and not u.startswith("#")]
+    # la lista acepta «url» o «url url_vieja» por línea: la vieja suma su Search Console
+    urls = []
+    for linea in Path(a.urls).read_text(encoding="utf-8").splitlines():
+        partes = linea.split()
+        if not partes or partes[0].startswith("#"):
+            continue
+        urls.append(partes[0])
+        for vieja in partes[1:2]:
+            from cassoni.orchestrator import _clave_url
+            pipe._redirecciones.setdefault(_clave_url(partes[0]), []).append(vieja)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                             text=True).stdout.strip()
     sucio = bool(subprocess.run(["git", "status", "--porcelain", "cassoni"],
                                 capture_output=True, text=True).stdout.strip())
-    pipe.precargar(urls)          # volumen en 2 pedidos para todo el lote
-    fichas = []
-    for u in urls:
-        fichas.append(procesar(pipe, u))
-        print(f"[{len(fichas)}/{len(urls)}] {fichas[-1]['status']:9} {fichas[-1]['h1']}  "
-              f"kw={fichas[-1]['keywords']}"
-              + ("  ⚠ DataForSEO sin presupuesto" if fichas[-1]["dfs_sin_presupuesto"] else ""),
-              flush=True)
+    pipe.precargar(urls)          # volumen en un pedido por cada 1.000 keywords, para todo el lote
+    pipes = [pipe]
+    if paralelo > 1:
+        # un pipeline por hilo (cada uno con su conexión a la base); el volumen ya quedó
+        # en la caché de la base con la precarga, así que los hilos no lo vuelven a pagar
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        local = threading.local()
+        lock = threading.Lock()
+
+        def _pipe_del_hilo():
+            if not hasattr(local, "pipe"):
+                p = Pipeline(cfg, dry_run=True, forzar=True)
+                p._redirecciones = pipe._redirecciones
+                with lock:
+                    pipes.append(p)
+                local.pipe = p
+            return local.pipe
+
+        hechas = [0]
+
+        def _una(u):
+            f = procesar(_pipe_del_hilo(), u)
+            with lock:
+                hechas[0] += 1
+                print(f"[{hechas[0]}/{len(urls)}] {f['status']:9} {f['h1']}  kw={f['keywords']}"
+                      + ("  ⚠ DataForSEO sin presupuesto" if f["dfs_sin_presupuesto"] else ""),
+                      flush=True)
+            return f
+
+        with ThreadPoolExecutor(max_workers=paralelo) as ex:
+            fichas = list(ex.map(_una, urls))         # mismo orden que la lista
+    else:
+        fichas = []
+        for u in urls:
+            fichas.append(procesar(pipe, u))
+            print(f"[{len(fichas)}/{len(urls)}] {fichas[-1]['status']:9} {fichas[-1]['h1']}  "
+                  f"kw={fichas[-1]['keywords']}"
+                  + ("  ⚠ DataForSEO sin presupuesto" if fichas[-1]["dfs_sin_presupuesto"] else ""),
+                  flush=True)
+    costos = _sumar_costos([p._costos() for p in pipes])
     out = {"meta": {"modo": cfg.modo_descripcion, "llm": cfg.llm_editor_model,
                     "commit": commit, "codigo_con_cambios_sin_commit": sucio,
-                    "dry_run": True, "costos": pipe._costos()},
+                    "dry_run": True, "paralelo": paralelo,
+                    "relleno": f"{cfg.relleno_keywords} (< {cfg.relleno_si_menos_de})",
+                    "costos": costos},
            "fichas": fichas}
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print("guardado en", a.out)
+    print("DataForSEO por tipo:", json.dumps(costos.get("dfs_por_tipo", {}), ensure_ascii=False))
     return 0
 
 

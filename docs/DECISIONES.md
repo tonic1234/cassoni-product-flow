@@ -453,3 +453,44 @@ solo si no se llega a 3; «italian + tipo» solo completa el mínimo. El tipo de
 no entra por encima de 100.000 búsquedas/mes (`MAX_VOL_TIPO`): «coffee table» (301.000) es
 categoría; «wall sconce» (60.500) es la que usa Alex.
 
+
+## D-031 · Lote de las 340 fichas de Alex: solo se paga lo que se usa
+**9-dic-2026**
+Alex mandó 340 fichas prioritarias en 10 categorías
+(`evidencia/2026-12-09-alex-340/`). Antes de correrlas se contó, **sin gastar** (todo pedido
+pago interceptado), qué pedía el agente a DataForSEO en cada una. Con el código del 23-nov:
+- **Ideas de keywords (Labs `keyword_ideas`) en las 339 fichas**, ~US$ 0,03 cada una
+  (~US$ 10): en modo reglas no entran a la selección (no tienen impresiones). Se pagaban y
+  se descartaban.
+- **55 pedidos de volumen de a una ficha** (US$ 0,09 cada uno): «material + tipo» no estaba
+  en la precarga del lote.
+- **Búsquedas con nombre y fabricante en 161 fichas** (2 consultas, US$ 0,032 por ficha):
+  todas las que no llegaban a 3 keywords.
+- 18 de las 32 fichas que cambiaron de dirección tienen su historia de Search Console en
+  la dirección vieja, que el agente no leía.
+En las 10 fichas de Alex, **ninguna** de sus keywords salió de una fuente paga por ficha:
+salen de Search Console y de genéricas armadas con la ficha (marca + tipo, material + tipo,
+tipo, «italian + tipo»), que solo necesitan el volumen del lote. Cambios:
+- En modo reglas **no se piden ideas de keywords**.
+- La precarga pide **exactamente** lo que la ficha usa (`Pipeline._consultas_reglas`): la
+  ficha no hace un pedido de volumen propio.
+- **Relleno pago por defecto `marca_modelo`**: UNA consulta «marca modelo» (como
+  «luceplan illan» de Alex), solo si la ficha quedó con menos de
+  `CASSONI_RELLENO_SI_MENOS_DE` keywords (1 = solo las que no tienen ninguna). El relleno
+  anterior (`sugerencias`, dos consultas hasta llegar a 3) sigue disponible.
+- **Redirecciones** (`CASSONI_REDIRECCIONES`, «url_vieja,url_nueva» por línea, o la vieja
+  como segunda columna de la lista de `correr_lote.py`): Search Console suma las búsquedas
+  de las dos direcciones.
+- **Guía de secciones por tipo de producto** en el prompt del redactor
+  (`redactor.GUIAS_DE_SECCIONES`): el esqueleto es fijo (apertura + 2 secciones) y el tema de
+  cada sección cambia por tipo, como en las fichas de Alex (sofá: tamaño + UPHOLSTERY;
+  lámpara: THE LIGHT + WHERE IT WORKS; espejo: cómo se cuelga + FRAME FINISHES...), con el
+  ejemplo de Alex más parecido. Va después de los ejemplos: el comienzo del prompt sigue
+  siendo igual para todas las fichas nuevas y DeepSeek lo puede reutilizar.
+- `correr_lote.py --paralelo N`: N fichas a la vez (un pipeline por hilo); el volumen ya
+  quedó en la caché de la base con la precarga.
+- **Gasto de DataForSEO por tipo de pedido** en cada corrida (`costos.dfs_por_tipo`) y el
+  relleno pago de cada ficha en `seleccion`.
+Abierto con Alex: el mínimo de 3 keywords. Sus 10 fichas promedian 2,2 (Tiffany y Cruise
+tienen una). Si prefiere 2 sólidas antes que una tercera forzada, el relleno pago queda solo
+para las fichas sin ninguna.
