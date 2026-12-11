@@ -268,3 +268,33 @@ class TopeGenericas:
             else:
                 ok.append(c)
         return ok, fuera
+
+
+RUTA_H1_EQUIPO = Path(__file__).resolve().parent.parent / "config" / "h1-equipo.txt"
+
+
+def cargar_h1_equipo(ruta) -> dict:
+    """{fragmento del slug: H1 sin «by Marca»} desde config/h1-equipo.txt. Una línea por
+    ficha: `slug = H1`. Es el H1 que decidió el equipo SEO (Alex, 11-dic: «Square
+    Vertical Glass Pendant Light» sale del PDF, no de la ficha): el agente no lo cambia."""
+    out: dict[str, str] = {}
+    try:
+        texto = Path(ruta).read_text(encoding="utf-8")
+    except (OSError, TypeError):
+        return out
+    for linea in texto.splitlines():
+        linea = linea.split("#", 1)[0].strip()
+        if "=" not in linea:
+            continue
+        slug, h1 = (x.strip() for x in linea.split("=", 1))
+        if slug and h1:
+            out[slug.strip("/").lower()] = " ".join(h1.split())
+    return out
+
+
+def h1_del_equipo(url: str, h1s: Optional[dict]) -> str:
+    """El H1 del equipo para esta ficha, o "". El fragmento tiene que ser el slug completo."""
+    if not h1s:
+        return ""
+    slug = (url or "").rstrip("/").rsplit("/", 1)[-1].lower()
+    return h1s.get(slug, "")

@@ -541,3 +541,12 @@ Reglas nuevas del agente:
    Marble Dining Table»).
 6. Tope de genéricas por lote (`--tope-genericas`, 3): «italian table» estaba en 18
    fichas. El tipo solo («pendant light») y las de la marca no cuentan.
+
+
+## D-034 · H1 decididos por el equipo SEO, ficha por ficha (11-dic)
+
+`config/h1-equipo.txt` (`CASSONI_H1_EQUIPO`): `slug = H1 sin «by Marca»`. El agente usa
+ese H1 tal cual: no lo cambia el redactor, no lo objeta el validador y no le aplica las
+reglas de rasgo ni de hermanas. Para lo que el equipo sabe y la ficha de la tienda no
+dice («Square Vertical Glass Pendant Light»: «vertical» sale del PDF) o para decisiones
+de criterio (Segno sin «Sofa»). Primeras cinco: Mami, Velis, Square, Segno, Aspettami.

@@ -105,3 +105,14 @@ def test_tope_de_genericas_del_lote():
     assert not t.agotada("dv home collection table", p)  # con la marca
     ok, fuera = t.filtrar([{"keyword": "italian table"}, {"keyword": "marble table"}], p)
     assert [c["keyword"] for c in ok] == ["marble table"] and fuera[0]["keyword"] == "italian table"
+
+
+def test_h1_del_equipo(tmp_path):
+    """D-034: el H1 que decidió el equipo SEO para una ficha, por slug completo."""
+    from cassoni.relacion import cargar_h1_equipo, h1_del_equipo
+    f = tmp_path / "h1.txt"
+    f.write_text("# comentario\ncas-pen-mami-01 = Mami  Extendable Lamp   # nota\n", encoding="utf-8")
+    h = cargar_h1_equipo(f)
+    assert h1_del_equipo("https://cassoni.com/product/cas-pen-mami-01/", h) == "Mami Extendable Lamp"
+    assert h1_del_equipo("https://cassoni.com/product/cas-pen-mami-01-b/", h) == ""
+    assert cargar_h1_equipo(tmp_path / "no-existe.txt") == {}

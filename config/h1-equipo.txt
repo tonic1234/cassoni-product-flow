@@ -1,0 +1,8 @@
+# H1 decididos por el equipo SEO, ficha por ficha (D-034). El agente los usa tal cual.
+# Formato: slug de la ficha = H1 sin «by Marca» (la plantilla de la tienda la agrega).
+# Devolución de Alex sobre la tanda 2 (11-dic):
+cas-pen-mami-floor-to-ceiling-lamp-01 = Mami Extendable Floor to Ceiling Lamp
+velis-distinctive-sophisticated-stool-potocco = Velis Upholstered Bar Stool
+cas-sl-square-suspension-lamp-01 = Square Vertical Glass Pendant Light   # «vertical»: del PDF
+cas-ra-segno-sofa-chaise-lounge-01 = Segno Leather Chaise Lounge
+cas-erb-aspettami_sofa-02 = Aspettami Sofa with Steel Frame   # cuero O tela: no «Leather and Fabric»

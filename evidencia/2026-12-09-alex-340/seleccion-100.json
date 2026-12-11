@@ -8,13 +8,13 @@
   "paralelo": 5,
   "relleno": "marca_modelo (< 1)",
   "costos": {
-   "dfs_usd": 10.25556,
-   "usd": 2.17693994,
-   "tokens_in": 1316914,
-   "tokens_out": 1696442,
-   "cache_hit": 863487,
-   "llamadas": 513,
-   "cache_miss": 453427,
+   "dfs_usd": 10.26756,
+   "usd": 2.2412408,
+   "tokens_in": 1363542,
+   "tokens_out": 1746836,
+   "cache_hit": 898046,
+   "llamadas": 532,
+   "cache_miss": 465496,
    "dfs_por_tipo": {
     "volumen": {
      "pedidos": 116,
@@ -26,7 +26,7 @@
     }
    }
   },
-  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic); 12 rehechas con los filtros de relación de keywords (9-dic); 49 rehechas con la devolución de Alex (11-dic)"
+  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic); 12 rehechas con los filtros de relación de keywords (9-dic); 49 rehechas con la devolución de Alex (11-dic); 5 con el H1 del equipo SEO (config/h1-equipo.txt)"
  },
  "fichas": [
   {
@@ -553,8 +553,8 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Segno Sofa Chaise Lounge",
-   "h1": "Segno Sofa Chaise Lounge with Metal Legs by Reflex",
-   "descripcion": "<p>The Segno Sofa Chaise Lounge by Reflex is a sofa with chaise designed by Pininfarina. It has a wooden structure, polyurethane seat cushions, feather back cushions and metal legs. Made in Italy.</p><h2>WIDTHS AND VERSIONS</h2><p>This Reflex sofa comes in six sizes, from 145 5/8\" W x 55 1/8\" D to 194 7/8\" W x 136 1/4\" D, and in Left or Right versions. Check the plan so the sofa and chaise fit the room.</p><h2>UPHOLSTERY AND CUSHIONS</h2><ul><li>Upholstery in fabric or leather.</li><li>The padded chaise lounge is covered in quilted Cat.C or Nabuk leather.</li><li>Seat cushions in polyurethane; back cushions in feather with a polyurethane insert.</li></ul><p>See more <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "h1": "Segno Leather Chaise Lounge by Reflex",
+   "descripcion": "<p>The Segno is a Reflex sofa with chaise designed by Pininfarina, with a wooden frame, polyurethane padding and fabric or leather upholstery. Made in Italy.</p>\n<h2>SIZE AND CONFIGURATION</h2>\n<p>The smallest layout is 145 5/8\" W x 55 1/8\" D; the largest reaches 194 7/8\" W x 136 1/4\" D. Pick Left (SX) or Right (DX).</p>\n<h2>UPHOLSTERY</h2>\n<ul>\n<li>Seat cushions in polyurethane; back cushions in feather with a polyurethane insert.</li>\n<li>Fabric or leather from the collection covers the sofa and chaise; the chaise lounge is in quilted Cat. C or Nabuk leather.</li>\n<li>Metal legs in bronze, brass, dark brass or titanium; platform in Canaletto Walnut, Canaletto Henné or a matching finish.</li>\n</ul>\n<p>See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
    "descripcion_original": "<p class=\"p1\">Segno is an Italian designer sofa with wooden structure, padded with polyurethane foam and upholstered with refined fabrics or leathers as per collection. Seat cushions in polyurethane. Back cushions in feather with polyurethane insert. Metal legs in bronze, brass, dark brass or titanium finish. This Contemporary piece features a platform in Canaletto Walnut, Canaletto Henné or in bronze, brass, dark brass or titanium finish. The padded Chaise-Lounge covered in Segno quilted Cat.C or Nabuk leather. A luxury Italian furniture collection that combines high-end materials in wood and metal with fine leather and fabric upholstery. Made in Italy.</p>\n<p>&nbsp;</p>\n",
    "keywords": [
     "sofa with chaise",
@@ -597,15 +597,15 @@
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (estructura de madera, cojines de poliuretano y pluma, patas metálicas, tapizado fabric/leather, chaise acolchado en Cat.C o Nabuk, seis medidas, versiones Left/Right, diseño de Pininfarina, Made in Italy) provienen de la ficha. El H1 identifica el producto y usa un rasgo real (patas metálicas). Keywords integradas con sentido natural y sin menciones de envío o stock.",
+    "razon": "Todos los datos (diseñador Pininfarina, estructura de madera, acolchado de poliuretano, cojines de asiento en poliuretano y de respaldo en pluma con inserto de poliuretano, patas metálicas en bronce/latón/latón oscuro/titanio, plataforma en Canaletto Walnut o Henné o acabado metálico, chaise lounge en cuero acolchado Cat. C o Nabuk, tapizado en tela o cuero, versiones Left/Right, medidas mínima y máxima, Made in Italy) provienen de la ficha. Las keywords (reflex sofa, sofa with chaise, sofa and chaise) aparecen integradas en oraciones naturales, sin mención de envíos ni stock y sin contradicciones.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "chaise",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
     "h1_respaldo_usado": false
    },
-   "intentos": 1,
-   "segundos": 103.3,
+   "intentos": 2,
+   "segundos": 136.9,
    "dfs_sin_presupuesto": false
   },
   {
@@ -1214,28 +1214,18 @@
   {
    "url": "https://cassoni.com/product/cas-erb-aspettami_sofa-02/",
    "status": "processed",
-   "reason": "dry_run (sin tocar WooCommerce)",
+   "reason": "dry_run (sin tocar WooCommerce) · sin keywords objetivo que una ficha pueda ganar",
    "h1_original": "Aspettami Sofa",
-   "h1": "Aspettami Leather and Fabric Sofa by Erba Idea",
-   "descripcion": "<p>Aspettami is a fabric and leather sofa designed by Giorgio Soressi for Erba Idea. The frame is metal with cylindrical steel bars on a solid wood base; the cushions are covered in cotton and filled with natural goose feather. Made in Italy.</p><h2>THREE WIDTHS</h2><p>All sizes share the 41 3/8\" depth and a 14 5/8\" seat height. Pick 82 5/8\", 94 1/2\" or 102 3/8\" wide to fit your wall. For other shapes, see our <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas</a>.</p><h2>UPHOLSTERY</h2><p>You choose between fabric and leather, both offered in a wide selection. The feet are black polypropylene and stay out of sight.</p>",
+   "h1": "Aspettami Sofa with Steel Frame by Erba Idea",
+   "descripcion": "<p>The Aspettami is a sofa by Erba Idea, designed by Giorgio Soressi, with a metal frame of cylindrical steel bars on a solid wood base. It has non-deformable polyurethane foam padding, a 100% cotton fabric cover and natural goose feather filling. Made in Italy.</p>\n<h2>WIDTHS AND PROPORTIONS</h2>\n<p>All three sizes are 41 3/8\" deep with a 14 5/8\" seat height, so only the width changes: 82 5/8\", 94 1/2\" or 102 3/8\". Measure the wall first, since the three widths change the footprint.</p>\n<h2>FABRICS AND LEATHER</h2>\n<p>Choose from a wide selection of fabrics and leathers. The non-visible feet are black polypropylene. Browse more <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas</a> in the category.</p>",
    "descripcion_original": "<p>Luxury Italian Aspettami Sectional is made of metal frame with cylindrical steel bars, solid wood base, springing system with elastic webbing, padded with non-deformable polyurethane foam and high-end covered with 100% cotton-fabric filled with natural goose feather. Non-visible feet in polypropylene black color. This Italian designer Contemporary furniture provided a wide selection of refined fabrics and leathers to choose. Made in Italy.</p>\n<p>QUICK SHIP: All options are available.</p>\n",
-   "keywords": [
-    "fabric and leather sofa"
-   ],
-   "keywords_detalle": [
-    {
-     "keyword": "fabric and leather sofa",
-     "origen": "generica",
-     "volumen": 590,
-     "volume": 590,
-     "por_que": "el material del H1 con el tipo"
-    }
-   ],
+   "keywords": [],
+   "keywords_detalle": [],
    "seleccion": "elegidas: ninguna | relleno pago: marca_modelo | descartadas: couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); fabric sofa (no cumple las reglas del SEO); wood sofa (no cumple las reglas del SEO); contemporary sofa (no cumple las reglas del SEO); leather and fabric sofa (no cumple las reglas del SEO); fabric and leather sofa (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (marco metálico con barras de acero, base de madera maciza, tapizado de algodón con relleno de pluma de ganso, pies de polipropileno negro no visibles, opciones de tela y cuero, tres anchos con profundidad y altura de asiento comunes, Made in Italy, diseñador Giorgio Soressi) provienen de la ficha; el H1 identifica el producto y su material, sin contradicciones, keywords forzadas ni menciones de envío.",
+    "razon": "Todos los datos (marco metálico con barras cilíndricas de acero, base de madera maciza, espuma de poliuretano no deformable, tapizado 100% algodón con relleno de pluma de ganso natural, pies no visibles de polipropileno negro, diseñador Giorgio Soressi, Made in Italy, y las tres medidas con profundidad y altura de asiento comunes) coinciden con la ficha; no hay contradicciones, keywords forzadas ni menciones de envío o stock.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sofa",
@@ -1243,7 +1233,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 356.0,
+   "segundos": 327.6,
    "dfs_sin_presupuesto": false
   },
   {
@@ -3905,8 +3895,8 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Square Suspension Lamp",
-   "h1": "Square Glass Pendant Light by Stillux",
-   "descripcion": "<p>The Square is a glass pendant light by Stillux, made in Italy. Two or three square white glass diffusers, smooth or with lines, sit inside a hammered metal frame joined by a metal tube. This square modern suspension lamp hangs from a rectangular canopy.</p>\n<h2>THE LIGHT</h2>\n<ul>\n<li>36W strip LED, 4000K, 3888 lumens.</li>\n<li>54W strip LED, 4000K, 5832 lumens.</li>\n<li>Ballast included.</li>\n</ul>\n<h2>TWO HEIGHTS</h2>\n<p>Both versions are 7 7/8\" wide and include 51 1/8\" of cable and a canopy. The 24 3/4\" body hangs lower than the 16 1/2\", so pick by how low you want the pendant lamp to sit. Browse all <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">chandeliers and suspension lamps</a>.</p>",
+   "h1": "Square Vertical Glass Pendant Light by Stillux",
+   "descripcion": "<p>The Square is a square modern suspension lamp by Stillux: a hammered metal frame around 2 or 3 white glass diffusers, smooth or lined, linked by a metal tube to the rectangular canopy. Made in Italy.</p><h2>THE LIGHT</h2><ul><li>Square 21100: 36W strip LED, 4000K, 3888 lumen.</li><li>Square 21101: 54W strip LED, 4000K, 5832 lumen.</li></ul><p>The ballast is included with this pendant lamp.</p><h2>TWO HEIGHTS</h2><p>Both versions are 7 7/8\" wide. One is 16 1/2\" H, the other 24 3/4\" H, each with 51 1/8\" of cable. Check the drop you have before you choose. The canopy comes with this pendant light. See more <a href=\"https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/\">pendant lights</a> in the category.</p>",
    "descripcion_original": "<p>Square is an exclusive Italian collection of lamps inspired by this geometric shape as a symbol of constructive rationality, capable of combining order and harmony. This stylish suspension lamp features a hammered metal frame around 2 or 3 square white glass diffusers (smooth or with lines) connected to each other by a metal tube and suspended from a rectangular canopy. With a simple but elegant design, this refined lighting piece is perfect to embellish your home with sophistication. Made in Italy.</p>\n<p>Light source<br />\nSquare 21100: 36W Strip LED 4000K - 3888 lumen<br />\nBallast included</p>\n<p>Square 21101: 54W Strip LED 4000K - 5832 lumen<br />\nBallast included</p>\n<p>Product code: 21100/S2 - 21101/S3</p>\n",
    "keywords": [
     "square modern suspension lamp",
@@ -3945,7 +3935,7 @@
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción respeta los datos de la ficha (formas cuadradas, cristal blanco liso o con líneas, marco de metal martillado, tubo de metal, dosel rectangular, Made in Italy, 36W/54W 4000K, balasto incluido, dos alturas y cable de 51 1/8\"). El H1 identifica el producto (lámpara colgante de cristal Square de Stillux) y las keywords aparecen de forma natural, sin mención a envíos.",
+    "razon": "Todos los datos (marco de metal martillado, 2 o 3 difusores de vidrio blanco lisos o rayados, tubo de metal, dosel rectangular, Made in Italy, alturas 16 1/2\" y 24 3/4\", ancho 7 7/8\", cable 51 1/8\", 36W/54W LED 4000K 3888/5832 lumen, balasto incluido) coinciden con la ficha; no hay contradicciones, ni envíos, ni relleno genérico, y la keyword se integra con sentido en una oración coherente con el H1 del equipo SEO.",
     "omitidas": [],
     "mismo_nombre": [
      {
@@ -4009,8 +3999,8 @@
     "url_categoria": "https://cassoni.com/product-category/lighting/chandeliers-suspension-lamps/",
     "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 200.9,
+   "intentos": 2,
+   "segundos": 118.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5368,14 +5358,13 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Velis Stool",
-   "h1": "Velis Wood Bar Stool by Potocco",
-   "descripcion": "<p>The Potocco Velis stool is a wood bar stool by Mario Ferrarini for Potocco, with a visible ash or Canaletto walnut frame and an upholstered seat and backrest. Made in Italy.</p><h2>SEAT HEIGHT</h2><p>Choose the 25 5/8\" seat height for counter-height use or the 30 1/8\" version for a bar-height surface.</p><h2>FRAME AND UPHOLSTERY</h2><p>The wood stool frame has a metal footrest. Seat and backrest use fire-retardant polyurethane foam, in mono- or bi-material versions with fabric, eco-leather or leather. Browse all <a href=\"https://cassoni.com/product-category/entertainment/home-bar/bar-stools/\">bar stools</a>.</p>",
+   "h1": "Velis Upholstered Bar Stool by Potocco",
+   "descripcion": "<p>Designed by Mario Ferrarini, the Potocco Velis stool is an upholstered bar stool with a backrest and ash or Canaletto walnut legs. Made in Italy.</p><h2>TWO SEAT HEIGHTS</h2><p>One stool has a 25 5/8\" seat height; the other has 30 1/8\". Check the height against your counter or table before you order.</p><h2>FRAME AND UPHOLSTERY</h2><p>The Potocco Velis frame uses ash wood with a variety of finishes, or Canaletto walnut, and has a metal footrest. The seat and back are upholstered in fire-retardant polyurethane foam, in single-material or double-material versions, with fabric, eco-leather or leather covers.</p><p>See all <a href=\"https://cassoni.com/product-category/entertainment/home-bar/bar-stools/\">bar stools</a>.</p>",
    "descripcion_original": "<p>The classy Velis bar and counter stools feature legs in ash or Canaletto walnut with a metal footrest, that meet the seat and backrest, upholstered in fire retardant polyurethane foam. Available in mono or bi-material versions.</p>\n<p>Velis is a luxury seating collection designed to meet the different needs of day-to-day living, available in the following versions: chair, armchair, tub armchair, lounger chair, two-seater sofa, single or double stool and bench. This Italian furniture family explores and meets the best relationship between the upholstery -in high-end fabrics or leathers- and the structure: the legs and the seat join up in an ash or Canaletto walnut frame, left visible to give finesse to the innovative design.</p>\n<p>A versatile Italian designer collection that fits any Transitional project. Made in Italy.</p>\n",
    "keywords": [
     "potocco velis stool",
     "potocco velis",
-    "bar stool",
-    "wood stool"
+    "bar stool"
    ],
    "keywords_detalle": [
     {
@@ -5405,20 +5394,13 @@
      "por_que": "el tipo de producto (90500/mes)",
      "volume": 90500,
      "impressions": null
-    },
-    {
-     "keyword": "wood stool",
-     "origen": "generica",
-     "volumen": 14800,
-     "volume": 14800,
-     "por_que": "el material del H1 con el tipo"
     }
    ],
    "seleccion": "elegidas: potocco velis stool (gsc, vol 10), potocco velis (gsc, vol 20), bar stool (generica, vol 90500) | descartadas: velis (es el nombre recortado); wood stool (no cumple las reglas del SEO); wood bar stool (no cumple las reglas del SEO); leather bar stool (no cumple las reglas del SEO); leather stool (no cumple las reglas del SEO); bar stool in walnut (no cumple las reglas del SEO); fabric stool (no cumple las reglas del SEO); walnut stool (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (maderas ash/Canaletto walnut, base de patas, reposapiés metálico, espuma de poliuretano ignífuga, versiones mono/bi-material, tapizados fabric/eco-leather/leather, alturas de asiento 25 5/8\" y 30 1/8\" con su uso counter/bar, diseñador Mario Ferrarini y Made in Italy) provienen de la ficha. El H1 identifica el producto y su material, y las keywords aparecen de forma natural. Solo se detecta una redundancia menor de estilo (\"Potocco\" repetido), que no es motivo de rechazo.",
+    "razon": "Todos los datos (diseñador Mario Ferrarini, alturas de asiento 25 5/8\" y 30 1/8\", patas de fresno o nogal Canaletto, reposapiés metálico, espuma de poliuretano ignífuga, versiones mono/bi-material, tapizados fabric/eco-leather/leather, Made in Italy, respaldo) provienen de la ficha. No hay contradicciones, ni enumeraciones mal contadas, ni mención a envíos/stock/plazos, y las keywords se integran con sentido.",
     "omitidas": [],
     "mismo_nombre": [
      {
@@ -5442,8 +5424,8 @@
     "url_categoria": "https://cassoni.com/product-category/entertainment/home-bar/bar-stools/",
     "h1_respaldo_usado": false
    },
-   "intentos": 1,
-   "segundos": 87.3,
+   "intentos": 2,
+   "segundos": 101.2,
    "dfs_sin_presupuesto": false
   },
   {
@@ -5547,14 +5529,13 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Mami Floor to Ceiling Lamp",
-   "h1": "Mami Floor to Ceiling Lamp by Penta",
-   "descripcion": "<p>The Penta Mami floor lamp is a glass lamp that extends from floor to ceiling, designed by Umberto Asnago. The metal structure comes in matt black or brushed bronze; the shades are blown white glass. Made in Italy.</p>\n<h2>THE LIGHT</h2>\n<ul>\n<li>6x6W or 8x6W.</li>\n<li>2700K (warmer) or 3000K (whiter).</li>\n</ul>\n<h2>CHOOSING THE HEIGHT</h2>\n<p>Penta Mami comes in three sizes. The smallest Penta lamp extends from 86 5/8\" to 98 3/8\" high, the largest from 106 1/4\" to 118 1/8\"; all three share a 12 5/8\" diameter. Check your ceiling height before you choose, then browse all <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a>.</p>",
+   "h1": "Mami Extendable Floor to Ceiling Lamp by Penta",
+   "descripcion": "<p>The Penta Mami floor lamp is an extendable floor-to-ceiling lamp designed by Umberto Asnago. Its metal structure comes in matt black or brushed bronze, with blown white glass shades. Made in Italy.</p><h2>THE LIGHT</h2><p>Light source: 6 x 6W or 8 x 6W, in 2700K or 3000K.</p><h2>HEIGHT AND DEPTH</h2><p>Because it extends, this Penta lamp reaches ceilings from 86 5/8\" to 118 1/8\" high, in three sizes: extra small, small and large. Depth is 19 5/8\" or 23 5/8\", so check the space beside the sofa. See all <a href=\"https://cassoni.com/product-category/lighting/floor-lamps/\">floor lamps</a> in the category.</p>",
    "descripcion_original": "<p>This high-end Mamì extendable floor to ceiling lamp belongs to the luxury Italian Mamì lighting Collection. Matching the rest elements of this elegant collection, it comes with a metal structure in the finishes: matt black or brushed bronze and the refined shades are also in blown white glass. Available in three sizes: extra small, small and large, this Contemporary Italian lamp, with a retro touch, is ideal for sophisticated Interior Design projects. Made in Italy.</p>\n",
    "keywords": [
     "penta mami",
     "penta mami floor lamp",
-    "penta lamp",
-    "glass lamp"
+    "penta lamp"
    ],
    "keywords_detalle": [
     {
@@ -5584,21 +5565,13 @@
      "por_que": "marca + tipo (10/mes)",
      "volume": 10,
      "impressions": null
-    },
-    {
-     "keyword": "glass lamp",
-     "origen": "generica",
-     "volumen": 6600,
-     "volume": 6600,
-     "por_que": "el material del H1 con el tipo"
     }
    ],
    "seleccion": "elegidas: penta mami (gsc, vol 20), penta mami floor lamp (gsc, vol 20), penta lamp (generica, vol 10) | descartadas: mami penta (ya hay dos de Search Console); mami light (ya hay dos de Search Console); floor lamp (no cumple las reglas del SEO); glass lamp (no cumple las reglas del SEO); glass floor lamp (no cumple las reglas del SEO); bronze floor lamp (no cumple las reglas del SEO); contemporary floor lamp (no cumple las reglas del SEO); floor lamp in bronze (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos coinciden con la ficha: estructura metálica en negro mate o bronce cepillado, pantallas de vidrio soplado blanco, Made in Italy, diseñador Umberto Asnago, potencia y temperaturas de color, y las tres alturas con diámetro común de 12 5/8\". El H1 identifica el producto (lámpara de suelo a techo) y las keywords se integran con naturalidad, sin menciones a envíos ni plazos.",
-    "h1_corregido": "palabra repetida: floor; «Glass Floor» quedó dentro de «ceiling lamp»",
+    "razon": "Todos los datos (diseñador, materiales y acabados, vidrio soplado, Made in Italy, fuentes de luz, tres tamaños, rangos de altura y profundidades) coinciden con la ficha. El H1 identifica el producto por marca, colección y tipología, y las keywords se integran con naturalidad sin frases forzadas ni menciones a envíos.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "floor lamp",
@@ -5606,7 +5579,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 72.8,
+   "segundos": 75.0,
    "dfs_sin_presupuesto": false
   },
   {

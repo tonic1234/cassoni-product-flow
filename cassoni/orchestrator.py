@@ -236,6 +236,8 @@ class Pipeline:
         self._redirecciones = cargar_redirecciones(getattr(config, "redirecciones", ""))
         from .relacion import cargar_prohibidas
         self._prohibidas = cargar_prohibidas(getattr(config, "keywords_prohibidas", "") or "")
+        from .relacion import cargar_h1_equipo
+        self._h1_equipo = cargar_h1_equipo(getattr(config, "h1_equipo", "") or "")
         self._woo_cache: dict[str, dict] = {}
         self._comp_cache: dict[str, tuple[list[dict], list[dict]]] = {}
         self._ideas_cache: dict[str, list[dict]] = {}
@@ -525,7 +527,14 @@ class Pipeline:
                  + "): nombre tal cual"}
         # con el armado descartado (Mami: «Floor to Ceiling» no se parte) también: el
         # rasgo va antes del tipo y revisar_h1 controla de nuevo lo que vuelva del redactor
-        if r["fijo"] and not r["rasgo"] and self.cfg.h1_siempre_rasgo:
+        from .relacion import h1_del_equipo
+        del_equipo = h1_del_equipo(url, getattr(self, "_h1_equipo", None))
+        ctx["h1_equipo"] = bool(del_equipo)
+        if del_equipo:
+            # D-034: el H1 que decidió el equipo SEO para esta ficha, tal cual
+            r = {"h1": f"{del_equipo} by {ctx['marca']}" if ctx["marca"] else del_equipo,
+                 "regla": "H1 del equipo SEO (config/h1-equipo.txt)", "rasgo": "", "fijo": True}
+        elif r["fijo"] and not r["rasgo"] and self.cfg.h1_siempre_rasgo:
             # 11-dic (Alex): «no añade ningún rasgo». Modelo + tipo solo no alcanza: el
             # redactor suma 1 o 2 palabras de la ficha (material, forma, construcción o
             # función: «Velvet Tufted Sectional», «Smart Armless Sofa»)
@@ -834,7 +843,7 @@ class Pipeline:
             if self.cfg.modo_keywords == "reglas":
                 # 9-dic: el mismo control sobre el H1 que eligió el redactor
                 from .reglas_seo import h1_de_respaldo, revisar_h1
-                probs_h1 = revisar_h1(h1, nombre, marca)
+                probs_h1 = [] if ficha.get("h1_equipo") else revisar_h1(h1, nombre, marca)
                 if probs_h1:
                     h1 = h1_de_respaldo(nombre, marca)
                     vres = dict(vres, h1_corregido="; ".join(probs_h1))
@@ -944,10 +953,11 @@ class Pipeline:
                 "corta": corta, "mismo_nombre": mismo, "h1_respaldo": ctx["h1"],
                 # con una hermana (misma marca y modelo, otra variante) el H1 tiene que
                 # decir la variante: no hay H1 fijo (Alex, 11-dic)
-                "h1_fijo": "" if mismo else ctx.get("h1_fijo", ""),
+                "h1_fijo": "" if (mismo and not ctx.get("h1_equipo")) else ctx.get("h1_fijo", ""),
                 "h1_regla": ctx.get("h1_regla", "") + (
-                    "; hay otra ficha con el mismo nombre: el rasgo la distingue" if mismo else ""),
-                "h1_rasgos": ctx.get("h1_rasgos", []),
+                    "; hay otra ficha con el mismo nombre: el rasgo la distingue"
+                    if mismo and not ctx.get("h1_equipo") else ""),
+                "h1_rasgos": ctx.get("h1_rasgos", []), "h1_equipo": ctx.get("h1_equipo", False),
                 "genericas_opcionales": ctx.get("genericas_opcionales", []),
                 "opciones": ctx.get("opciones", []),
                 "marca_ajena": ctx.get("marca_ajena", ""),

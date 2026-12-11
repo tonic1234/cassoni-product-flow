@@ -81,6 +81,8 @@ class Config:
     redirecciones: str = ""
     lote_paralelo: int = 1             # fichas redactadas a la vez en un lote en seco
     # 9-dic: que las keywords sean de ESTE producto (cassoni/relacion.py)
+    # H1 decididos por el equipo SEO, ficha por ficha (D-034)
+    h1_equipo: str = str(Path(__file__).resolve().parent.parent / "config" / "h1-equipo.txt")
     keywords_prohibidas: str = str(Path(__file__).resolve().parent.parent / "config"
                                    / "keywords-prohibidas.txt")
     control_keywords_llm: bool = True
@@ -181,6 +183,9 @@ class Config:
             raise ValueError(f"CASSONI_MODO_DESCRIPCION inválido: {c.modo_descripcion!r} "
                              f"(use reescritura o quirurgica)")
         c.dfs_intencion = g("CASSONI_DFS_INTENCION", "1") not in ("0", "no", "false")
+        c.h1_equipo = g("CASSONI_H1_EQUIPO", c.h1_equipo)
+        if c.h1_equipo and not Path(c.h1_equipo).is_absolute():
+            c.h1_equipo = str(base_dir / c.h1_equipo)
         c.keywords_prohibidas = g("CASSONI_KEYWORDS_PROHIBIDAS", c.keywords_prohibidas)
         if c.keywords_prohibidas and not Path(c.keywords_prohibidas).is_absolute():
             c.keywords_prohibidas = str(base_dir / c.keywords_prohibidas)
