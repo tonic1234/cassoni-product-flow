@@ -224,18 +224,28 @@ def revisar_con_llm(llm, model: str, p: Producto, keywords: list[str]) -> dict[s
 
 
 class TopeGenericas:
-    """Devolución de Alex (11-dic): «italian table» en 18 fichas, «italian sofa» en 10,
-    «wood table» en 7. Las genéricas se pisan entre sí y dan frases de relleno («This
-    Italian table is made in Italy»). Una genérica (sin el modelo ni la marca) entra en
-    hasta `tope` fichas por lote. El tipo solo («pendant light», «wall mirror») no cuenta:
-    Alex lo acepta si la frase dice algo. Lo comparten todos los hilos del lote."""
+    """Registro de genéricas (D-035, Alex 11-dic). Una genérica (sin el modelo ni la marca)
+    va a `tope` fichas de toda la tienda: con 1, a una sola; la ficha siguiente busca otra,
+    más específica (`variantes_especificas`). El tipo solo («pendant light», «wall
+    mirror») no cuenta: Alex lo acepta si la frase dice algo. Una búsqueda que la ficha
+    ya trae de Search Console es suya aunque otra la tenga. Con `db`, el registro vive en
+    la base (todas las tandas); sin `db`, solo en memoria. Lo comparten los hilos del lote."""
 
-    def __init__(self, tope: int = 3):
+    def __init__(self, tope: int = 1, db=None):
         import threading
-        from collections import Counter
+        from collections import defaultdict
         self.tope = tope
-        self.uso: "Counter[str]" = Counter()
+        self.db = db
+        self.duenos: "defaultdict[str, set]" = defaultdict(set)
         self._lock = threading.Lock()
+        self._anon = 0
+        if db is not None:
+            for clave, url in db.genericas_asignadas():
+                self.duenos[clave].add(url)
+
+    @property
+    def uso(self) -> dict:
+        return {k: len(v) for k, v in self.duenos.items()}
 
     @staticmethod
     def clave(kw: str) -> str:
@@ -244,27 +254,79 @@ class TopeGenericas:
     @staticmethod
     def es_generica(kw: str, p: Producto) -> bool:
         ws = set(_palabras(kw)) - {"by", "in", "and", "with", "for", "the", "a", "of"}
-        if not ws or ws & (p.modelo | p.marca):
+        # el modelo sin las palabras del tipo: en «Mondial Transformable Coffee Table to …»
+        # el modelo traía «table» y «italian table» parecía nombrarlo (11-dic)
+        propio = (p.modelo - p.tipo - _NEUTRAS) | (p.marca - _MARCA_COMUN)
+        if not ws or ws & propio:
             return False
-        return not ws <= p.tipo
+        # «italian» viene de categorías como «Italian Tables»: no es parte del tipo
+        # («italian table» en Mondial, 11-dic)
+        return not ws <= (p.tipo - _NEUTRAS)
 
-    def agotada(self, kw: str, p: Producto) -> bool:
+    def agotada(self, kw: str, p: Producto, url: str = "") -> bool:
         with self._lock:
-            return self.es_generica(kw, p) and self.uso[self.clave(kw)] >= self.tope
+            otras = self.duenos.get(self.clave(kw), set()) - {url}
+            return self.es_generica(kw, p) and len(otras) >= self.tope
 
-    def registrar(self, keywords: Iterable[str], p: Optional[Producto] = None) -> None:
+    def dueno(self, kw: str, url: str = "") -> str:
+        with self._lock:
+            otras = sorted(self.duenos.get(self.clave(kw), set()) - {url})
+        return otras[0] if otras else ""
+
+    def registrar(self, keywords: Iterable[str], p: Optional[Producto] = None, url: str = "",
+                  origen: str = "") -> None:
         with self._lock:
             for kw in keywords:
-                if p is None or self.es_generica(kw, p):
-                    self.uso[self.clave(kw)] += 1
+                if p is not None and not self.es_generica(kw, p):
+                    continue
+                dueno = url
+                if not dueno:
+                    self._anon += 1
+                    dueno = f"#{self._anon}"
+                self.duenos[self.clave(kw)].add(dueno)
+                if self.db is not None and url:
+                    try:
+                        self.db.asignar_generica(self.clave(kw), kw, url, origen)
+                    except Exception as exc:          # el registro no frena una ficha
+                        log.warning("No se pudo guardar la genérica %r (%s)", kw, exc)
 
-    def filtrar(self, cands: list[dict], p: Producto) -> tuple[list[dict], list[dict]]:
+    def reclamar(self, kw: str, p: Producto, url: str, origen: str = "") -> bool:
+        """Mira y reserva en un solo paso (con el lote en paralelo, dos fichas no se llevan
+        la misma: «fabric sofa» en Mate y en Tudor, 11-dic). True si la ficha puede usarla."""
+        if not self.es_generica(kw, p):
+            return True
+        with self._lock:
+            otras = self.duenos.get(self.clave(kw), set()) - {url}
+            if origen != "gsc" and len(otras) >= self.tope:
+                return False
+            self.duenos[self.clave(kw)].add(url or f"#{id(kw)}")
+        if self.db is not None and url:
+            try:
+                self.db.asignar_generica(self.clave(kw), kw, url, origen)
+            except Exception as exc:
+                log.warning("No se pudo guardar la genérica %r (%s)", kw, exc)
+        return True
+
+    def liberar(self, url: str) -> None:
+        """La ficha se rehace: sus genéricas vuelven a estar libres."""
+        with self._lock:
+            for urls in self.duenos.values():
+                urls.discard(url)
+            if self.db is not None and url:
+                try:
+                    self.db.liberar_genericas(url)
+                except Exception as exc:
+                    log.warning("No se pudieron liberar las genéricas de %s (%s)", url, exc)
+
+    def filtrar(self, cands: list[dict], p: Producto, url: str = "") -> tuple[list[dict], list[dict]]:
         ok, fuera = [], []
         for c in cands:
             kw = c.get("keyword") or ""
-            if self.agotada(kw, p):
-                fuera.append({"keyword": kw, "motivo": f"genérica que ya está en {self.tope} "
-                                                      "fichas del lote"})
+            # Search Console manda: si la ficha ya aparece por esa búsqueda, es suya
+            if c.get("origen") != "gsc" and self.agotada(kw, p, url):
+                quien = self.dueno(kw, url)
+                fuera.append({"keyword": kw, "motivo": "genérica que ya usa otra ficha"
+                              + (f" ({quien})" if quien and not quien.startswith("#") else "")})
             else:
                 ok.append(c)
         return ok, fuera

@@ -238,6 +238,10 @@ class Pipeline:
         self._prohibidas = cargar_prohibidas(getattr(config, "keywords_prohibidas", "") or "")
         from .relacion import cargar_h1_equipo
         self._h1_equipo = cargar_h1_equipo(getattr(config, "h1_equipo", "") or "")
+        # D-035: registro de genéricas de toda la tienda (una genérica, una ficha)
+        from .relacion import TopeGenericas
+        tope = int(getattr(config, "tope_genericas", 1) or 0)
+        self.tope_genericas = TopeGenericas(tope, db=self.db) if tope else None
         self._woo_cache: dict[str, dict] = {}
         self._comp_cache: dict[str, tuple[list[dict], list[dict]]] = {}
         self._ideas_cache: dict[str, list[dict]] = {}
@@ -487,8 +491,15 @@ class Pipeline:
                 or materiales_del_texto(strip_html(desc)))
         gen = self._genericas(product)
         nombre_q = nombre_de_busqueda(nombre)
+        # D-035: variantes más específicas, por si la genérica ya la usa otra ficha. Van en
+        # la precarga (el volumen solo desempata; con 0 también entran)
+        from .control_texto import rasgos_de_la_ficha, sin_filtros, variantes_especificas
+        formas, funciones = rasgos_de_la_ficha(" ".join([nombre, *sin_filtros(atributos),
+                                                         strip_html(desc)]))
+        variantes = variantes_especificas(nucleo, mats, formas, funciones)
         return {"gen": gen, "nombre_q": nombre_q, "nucleo": nucleo, "mats": mats,
-                "consultas": gen + [nombre_q] + [f"{m} {nucleo}" for m in mats]}
+                "variantes": variantes,
+                "consultas": gen + [nombre_q] + [f"{m} {nucleo}" for m in mats] + variantes}
 
     def _seleccion_reglas(self, url: str, product: dict, ctx: dict) -> dict:
         from .criterio_seo import candidatas_gsc, con_volumen
@@ -573,15 +584,16 @@ class Pipeline:
         # 11-dic (Alex): la misma genérica no en todas las fichas del lote
         tope_gen = getattr(self, "tope_genericas", None)
         if tope_gen is not None:
-            cands, g1 = tope_gen.filtrar(cands, prod_rel)
-            kw_opciones, g2 = tope_gen.filtrar(kw_opciones, prod_rel)
-            gen_h1, g3 = tope_gen.filtrar(gen_h1, prod_rel)
+            tope_gen.liberar(url)          # si la ficha se rehace, sus genéricas vuelven
+            cands, g1 = tope_gen.filtrar(cands, prod_rel, url)
+            kw_opciones, g2 = tope_gen.filtrar(kw_opciones, prod_rel, url)
+            gen_h1, g3 = tope_gen.filtrar(gen_h1, prod_rel, url)
             fuera_opc = [g for g in ctx.get("genericas_opcionales") or []
-                         if tope_gen.agotada(g[0], prod_rel)]
+                         if tope_gen.agotada(g[0], prod_rel, url)]
             ctx["genericas_opcionales"] = [g for g in ctx.get("genericas_opcionales") or []
                                            if g not in fuera_opc]
-            no_rel += g1 + g2 + g3 + [{"keyword": g[0], "motivo": "genérica que ya está en "
-                                       f"{tope_gen.tope} fichas del lote"} for g in fuera_opc]
+            no_rel += g1 + g2 + g3 + [{"keyword": g[0], "motivo": "genérica que ya usa otra ficha"}
+                                      for g in fuera_opc]
         from .reglas_seo import techo_de_keywords
         args = dict(nombre=ctx["nombre"], marca=ctx["marca"], tipo=tipo, h1=r["h1"],
                     rasgo=r["rasgo"], texto_ficha=texto, opciones=kw_opciones,
@@ -609,7 +621,7 @@ class Pipeline:
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
             if tope_gen is not None:
-                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                comp, fuera = tope_gen.filtrar(comp, prod_rel, url)
                 no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
@@ -625,7 +637,7 @@ class Pipeline:
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
             if tope_gen is not None:
-                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                comp, fuera = tope_gen.filtrar(comp, prod_rel, url)
                 no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
@@ -640,11 +652,37 @@ class Pipeline:
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
             if tope_gen is not None:
-                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                comp, fuera = tope_gen.filtrar(comp, prod_rel, url)
                 no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
             sel["competidores_leidos"] = leidos
+        # D-035: si faltan keywords para el mínimo, una variante específica de la ficha que
+        # nadie más usa, aunque DataForSEO le dé 0 (Alex: se mide en Search Console)
+        from .reglas_seo import MIN_KEYWORDS as _MIN
+        if len(sel["elegidas"]) < _MIN and q.get("variantes"):
+            ya = {" ".join(sorted(e["keyword"].lower().split())) for e in sel["elegidas"]}
+            vs = [{"keyword": v, "origen": "variante",
+                   "volumen": int((vol.get(v) or {}).get("volume") or 0)}
+                  for v in q["variantes"] if " ".join(sorted(v.split())) not in ya]
+            vs, fuera = filtrar(vs, prod_rel, getattr(self, "_prohibidas", None))
+            no_rel += fuera
+            if tope_gen is not None:
+                vs, fuera = tope_gen.filtrar(vs, prod_rel, url)
+                no_rel += fuera
+            # la más específica primero; el volumen solo desempata (Alex: 0 no descarta)
+            vs.sort(key=lambda c: (-len(c["keyword"].split()), -c["volumen"]))
+            sumadas, faltan = 0, min(2, _MIN - len(sel["elegidas"]))
+            for c in vs:
+                if sumadas >= faltan:
+                    break
+                if tope_gen is not None and not tope_gen.reclamar(c["keyword"], prod_rel, url,
+                                                                  "variante"):
+                    continue
+                sel["elegidas"].append({**c, "por_que": (
+                    f"variante específica de la ficha ({c['volumen']}/mes en DataForSEO; "
+                    "se mide en Search Console)")})
+                sumadas += 1
         # 9-dic: filtro 3, una pregunta corta a DeepSeek («crystal light» es una bebida)
         if getattr(self.cfg, "control_keywords_llm", False) and getattr(self, "llm", None) is not None:
             from .relacion import revisar_con_llm
@@ -659,7 +697,19 @@ class Pipeline:
                 no_rel += [{"keyword": k, "motivo": f"control con el LLM: {m}"}
                            for k, m in malas.items()]
         if tope_gen is not None:
-            tope_gen.registrar([e["keyword"] for e in sel["elegidas"]], prod_rel)
+            # reservar en un paso: si otro hilo se la llevó mientras tanto, sale
+            quedan = []
+            for e in sel["elegidas"]:
+                if tope_gen.reclamar(e["keyword"], prod_rel, url, e.get("origen") or ""):
+                    quedan.append(e)
+                else:
+                    no_rel.append({"keyword": e["keyword"],
+                                   "motivo": "genérica que otra ficha del lote tomó antes"})
+            sel["elegidas"] = quedan
+            # las reservas también (el redactor las usa si omite una: «italian table» en
+            # Mondial, 11-dic)
+            sel["reservas"], fuera = tope_gen.filtrar(sel.get("reservas") or [], prod_rel, url)
+            no_rel += fuera
         sel["no_relacionadas"] = no_rel
         sel["descartadas"] = list(sel.get("descartadas") or []) + no_rel
         for e in sel["elegidas"]:
@@ -838,6 +888,14 @@ class Pipeline:
             # las que quedaron: sin las omitidas por no entrar natural, con las genéricas
             # del H1 que usó el redactor y, si hizo falta, las reservas (23-nov)
             objetivos = val["objetivos"]
+            # D-035: las genéricas que sumó el redactor (las del material del H1) también
+            # quedan a nombre de esta ficha
+            # quedan a nombre de esta ficha; lo que el redactor omitió se libera
+            if getattr(self, "tope_genericas", None) is not None:
+                self.tope_genericas.liberar(url)
+                self.tope_genericas.registrar(
+                    [o.get("keyword") or "" for o in objetivos if o.get("keyword")], None, url,
+                    "final")
             if val.get("reservas_usadas"):
                 vres = dict(vres, reservas_usadas=val["reservas_usadas"])
             if self.cfg.modo_keywords == "reglas":

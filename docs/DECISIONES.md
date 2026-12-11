@@ -550,3 +550,31 @@ ese H1 tal cual: no lo cambia el redactor, no lo objeta el validador y no le apl
 reglas de rasgo ni de hermanas. Para lo que el equipo sabe y la ficha de la tienda no
 dice («Square Vertical Glass Pendant Light»: «vertical» sale del PDF) o para decisiones
 de criterio (Segno sin «Sofa»). Primeras cinco: Mami, Velis, Square, Segno, Aspettami.
+
+
+## D-035 · Una genérica, una ficha, en toda la tienda (11-dic)
+
+Reemplaza el tope de 3 por tanda de D-033. Alex: «no repetir la misma genérica en varias
+fichas»; una vez usada, la ficha siguiente busca otra. Y sobre el volumen: «no le paremos
+bola a las keywords de volumen 0; estos volúmenes en algunos casos no son así, y se miden
+realmente en GSC».
+
+1. Registro en la base (`cassoni_generica_asignada`): genérica, ficha, origen. Cuenta las
+   corridas en seco (lo que espera la aprobación ya la reservó). Al rehacer una ficha se
+   liberan las suyas; al terminar, el registro queda igual a sus keywords finales.
+   `CASSONI_TOPE_GENERICAS` (1; 0 = sin registro).
+2. Genérica = sin el modelo ni la marca, y no es el tipo solo («pendant light» y «wall
+   mirror» quedan libres, como dijo Alex). «italian» no cuenta como tipo aunque lo diga la
+   categoría.
+3. Si falta para el mínimo, una variante específica armada con datos de la ficha (forma,
+   función y material: «round marble dining table», «extendable dining table»), de 2 a 4
+   palabras, con el tipo completo («folding table» no es una mesa de centro). La más
+   específica primero; el volumen de DataForSEO solo desempata y 0 no descarta.
+4. Search Console manda: una búsqueda que la ficha ya trae es suya aunque otra la tenga.
+   Si no, gana la que llega antes, y el lote va en el orden de prioridad de Alex.
+5. Con el lote en paralelo se reserva en un solo paso (en la prueba, «fabric sofa» quedó
+   en dos fichas a la vez antes de este cambio).
+
+Las 100 primeras quedaron cargadas tal como están (`--sembrar-genericas`): «italian table»
+figura en 6 de ellas. Pendiente para cuando haya fichas publicadas: a los 60–90 días, la
+variante sin impresiones en Search Console se libera y la ficha prueba otra.

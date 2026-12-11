@@ -137,6 +137,19 @@ class KeywordObjetivo(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 
+class GenericaAsignada(Base):
+    """D-035 (Alex, 11-dic): cada genérica («marble table», «italian sofa») va a UNA sola
+    ficha de toda la tienda. Cuenta también las corridas en seco: lo que espera la
+    aprobación del SEO ya la reservó. Si la ficha se rehace, libera las suyas."""
+    __tablename__ = "cassoni_generica_asignada"
+    id = Column(Integer, primary_key=True)
+    clave = Column(String(255), index=True, nullable=False)   # palabras normalizadas
+    keyword = Column(String(255), nullable=False)
+    url = Column(String(500), index=True, nullable=False)
+    origen = Column(String(20))
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
 # columnas agregadas después de la primera versión del schema
 _COLUMNAS_NUEVAS = [
     ("baseline_keyword", "VARCHAR(255)"),
@@ -298,6 +311,24 @@ class DB:
                 KeywordObjetivo.aplicada == 1,
                 KeywordObjetivo.url != excepto_url)).scalars().all()
             return {" ".join(f.keyword.lower().split()): f.url for f in filas}
+
+    def genericas_asignadas(self) -> list[tuple[str, str]]:
+        """[(clave, url)] de todo el registro de genéricas (D-035)."""
+        with self.Session() as s:
+            return [(f.clave, f.url) for f in s.execute(select(GenericaAsignada)).scalars()]
+
+    def asignar_generica(self, clave: str, keyword: str, url: str, origen: str = "") -> None:
+        with self.Session() as s:
+            existe = s.execute(select(GenericaAsignada).where(
+                GenericaAsignada.clave == clave, GenericaAsignada.url == url)).scalar_one_or_none()
+            if existe is None:
+                s.add(GenericaAsignada(clave=clave, keyword=keyword, url=url, origen=origen))
+                s.commit()
+
+    def liberar_genericas(self, url: str) -> None:
+        with self.Session() as s:
+            s.query(GenericaAsignada).filter_by(url=url).delete()
+            s.commit()
 
     def summary(self) -> dict:
         with self.Session() as s:

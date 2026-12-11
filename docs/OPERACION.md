@@ -113,6 +113,7 @@ Las abandonadas quedan en `cassoni_sched.json` → `abandonadas` para que SEO la
 | `CASSONI_CONTROL_KEYWORDS_LLM` | pregunta corta al LLM por ficha: ¿la keyword es de este producto? | `1` |
 | `CASSONI_H1_SIEMPRE_RASGO` | el H1 nunca queda en modelo + tipo: suma un rasgo de la ficha | `1` |
 | `CASSONI_H1_EQUIPO` | H1 decididos por el equipo SEO, por slug (D-034) | `config/h1-equipo.txt` |
+| `CASSONI_TOPE_GENERICAS` | fichas de toda la tienda que pueden llevar la misma genérica (D-035) | `1` |
 | `CASSONI_PROD_HOSTS` | hosts que `--env staging` no puede usar | `cassoni.com,www.cassoni.com` |
 | `CASSONI_LLM_*` | editor y validador | — |
 

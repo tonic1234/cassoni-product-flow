@@ -80,24 +80,34 @@ def _compartir_dataforseo(base, otro) -> None:
         otro.competidores.fetcher = fetcher
 
 
-def _tope_genericas(tope: int, sembrar: str, urls: list[str]):
-    """El tope de genéricas del lote (Alex, 11-dic), compartido por los hilos. Con
-    `sembrar`, las keywords de las fichas de otra corrida que NO se rehacen ya cuentan."""
-    if not tope:
-        return None
+def _tope_genericas(pipe, tope, sembrar: str, urls: list[str]):
+    """El registro de genéricas (D-035) que comparten todos los hilos: el del pipeline
+    base, con la base de datos. `sembrar`: un JSON de corridas hechas antes del registro;
+    sus fichas (salvo las que se rehacen ahora) quedan cargadas en la base."""
     from cassoni.relacion import TopeGenericas
-    t = TopeGenericas(tope)
-    if sembrar:
-        rehacer = {u.rstrip("/") for u in urls}
-        datos = json.loads(Path(sembrar).read_text(encoding="utf-8"))
-        for f in datos.get("fichas") or []:
-            if f.get("status") == "processed" and (f.get("url") or "").rstrip("/") not in rehacer:
-                # sin el producto a mano: cuentan solo las que no tienen la marca de la ficha
-                h1 = (f.get("h1") or "").lower()
-                marca = h1.rsplit(" by ", 1)[-1] if " by " in h1 else ""
-                t.registrar([k for k in f.get("keywords") or []
-                             if not (marca and marca.split()[0] in k.lower())
-                             and k.lower().split()[0] not in h1.split()[:1]])
+    if tope is not None:
+        pipe.tope_genericas = TopeGenericas(tope, db=pipe.db) if tope else None
+    t = getattr(pipe, "tope_genericas", None)
+    if t is None or not sembrar:
+        return t
+    rehacer = {u.rstrip("/") for u in urls}
+    datos = json.loads(Path(sembrar).read_text(encoding="utf-8"))
+    cargadas = 0
+    for f in datos.get("fichas") or []:
+        url = (f.get("url") or "").rstrip("/") + "/"
+        if f.get("status") != "processed" or url.rstrip("/") in rehacer:
+            continue
+        # sin el producto a mano: fuera las que nombran la marca o el modelo del H1
+        h1 = (f.get("h1") or "").lower()
+        marca = h1.rsplit(" by ", 1)[-1] if " by " in h1 else ""
+        modelo = (f.get("h1_original") or "").lower().split()[:1]
+        for k in f.get("keywords") or []:
+            kl = k.lower()
+            if (marca and marca.split()[0] in kl) or (modelo and modelo[0] in kl.split()):
+                continue
+            t.registrar([k], None, url, "carga inicial")
+            cargadas += 1
+    print(f"Registro de genéricas: {cargadas} cargadas de {sembrar}", flush=True)
     return t
 
 
@@ -127,12 +137,12 @@ def main() -> int:
                          "US$ 0,02 por ficha, y nunca más que CASSONI_DFS_PRESUPUESTO_USD)")
     ap.add_argument("--paralelo", type=int, default=0,
                     help="fichas a la vez (por defecto CASSONI_LOTE_PARALELO, 1)")
-    ap.add_argument("--tope-genericas", type=int, default=3,
-                    help="fichas del lote que pueden llevar la misma genérica («italian table»); "
-                         "0 = sin tope")
+    ap.add_argument("--tope-genericas", type=int, default=None,
+                    help="fichas de toda la tienda que pueden llevar la misma genérica "
+                         "(por defecto CASSONI_TOPE_GENERICAS, 1; 0 = sin registro)")
     ap.add_argument("--sembrar-genericas", default="",
-                    help="JSON de una corrida anterior: sus fichas cuentan para el tope (las que "
-                         "se rehacen ahora no)")
+                    help="JSON de una corrida anterior al registro: sus genéricas quedan "
+                         "cargadas en la base (las fichas que se rehacen ahora no)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     cfg = Config.load(a.env, dry_run=True)
@@ -158,8 +168,7 @@ def main() -> int:
         fetcher.volumen_cerrado = True
         print(f"DataForSEO: precarga US$ {fetcher.costo_usd:.2f}; volumen cerrado para el resto "
               f"de la corrida (tope US$ {fetcher.cfg.dfs_presupuesto_usd:.2f})", flush=True)
-    tope_gen = _tope_genericas(a.tope_genericas, a.sembrar_genericas, urls)
-    pipe.tope_genericas = tope_gen
+    tope_gen = _tope_genericas(pipe, a.tope_genericas, a.sembrar_genericas, urls)
     pipes = [pipe]
     if paralelo > 1:
         # un pipeline por hilo (cada uno con su conexión a la base); el volumen ya quedó

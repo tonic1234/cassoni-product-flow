@@ -110,3 +110,57 @@ def formas_y_materiales_sin_respaldo(desc: str, fuentes: str) -> list[str]:
     malas = [w for w in sorted(dichas)
              if (w in FORMAS or w in _MATERIAL_SUELTO) and not _respaldada(w, fuente)]
     return malas
+
+
+# construcción o función que cambia qué busca la gente («extendable dining table»)
+FUNCIONES = frozenset({
+    "extendable", "extending", "transformable", "modular", "swivel", "reclining", "recliner",
+    "sleeper", "stackable", "adjustable", "folding", "nesting", "convertible", "rotating",
+    "upholstered", "tufted", "quilted", "cantilever", "cantilevered", "armless", "freestanding"})
+_FORMA_CANONICA = {"rectangle": "rectangular", "ellipse": "oval", "elliptical": "oval",
+                   "circular": "round", "rounded": "round", "circle": "round"}
+_FORMAS_VARIANTE = {"round", "oval", "rectangular", "square", "curved"}
+
+
+def rasgos_de_la_ficha(fuentes: str) -> tuple[list[str], list[str]]:
+    """(formas, funciones) que la ficha dice, sin las cubetas de los filtros: el que llama
+    pasa las fuentes ya limpias (`sin_filtros`)."""
+    ws = [w for w in re.split(r"[^a-z0-9]+", _plano(fuentes or "")) if w]
+    formas, funciones = [], []
+    for w in ws:
+        f = _FORMA_CANONICA.get(w, w)
+        if f in _FORMAS_VARIANTE and f not in formas:
+            formas.append(f)
+        if w in FUNCIONES and w not in funciones:
+            funciones.append(w)
+    return formas[:3], funciones[:3]
+
+
+def variantes_especificas(nucleo: str, materiales, formas, funciones,
+                          max_palabras: int = 4) -> list[str]:
+    """D-035 (Alex, 11-dic): cuando la genérica ya la usa otra ficha, una más precisa
+    armada SOLO con datos de esta ficha: «round marble dining table», «extendable dining
+    table». De 2 a 4 palabras; el volumen de DataForSEO solo desempata (en búsquedas
+    largas marca 0 aunque se busquen: se mide en Search Console)."""
+    nucleo = " ".join((nucleo or "").lower().split())
+    if not nucleo:
+        return []
+    cabeza = nucleo.split()[-1]
+    mats = [" ".join(m.lower().split()) for m in materiales or [] if m][:3]
+    out: list[str] = []
+    # con un tipo de dos palabras, la cabeza sola cambia el producto («folding table» no es
+    # una mesa de centro): siempre el tipo completo
+    for r in list(formas or []) + list(funciones or []):
+        out.append(f"{r} {nucleo}")
+        for m in mats:
+            out.append(f"{r} {m} {nucleo}" if len(nucleo.split()) == 1
+                       or len(f"{r} {m} {nucleo}".split()) <= max_palabras else f"{r} {m} {cabeza}")
+    for m in mats:
+        out.append(f"{m} {nucleo}")
+    vistas, limpio = set(), []
+    for v in out:
+        n = len(v.split())
+        if 2 <= n <= max_palabras and v not in vistas:
+            vistas.add(v)
+            limpio.append(v)
+    return limpio

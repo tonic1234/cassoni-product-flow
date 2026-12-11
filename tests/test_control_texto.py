@@ -61,3 +61,66 @@ def test_rangos_de_un_filtro_no_son_medidas():
     attrs = ['Size: 45"1/4W x 29"1/2D', 'Filter by Top Size: 47" - 55", 55" - 63"',
              "Filter by Top Material: Wood"]
     assert sin_filtros(attrs) == ['Size: 45"1/4W x 29"1/2D', "Filter by Top Material: Wood"]
+
+
+def test_variantes_especificas():
+    """D-035: «round marble dining table», de 2 a 4 palabras, solo con datos de la ficha."""
+    from cassoni.control_texto import rasgos_de_la_ficha, variantes_especificas
+    formas, funciones = rasgos_de_la_ficha("An extendable table with a round marble top.")
+    assert formas == ["round"] and funciones == ["extendable"]
+    v = variantes_especificas("dining table", ["marble"], formas, funciones)
+    assert "round marble dining table" in v and "extendable dining table" in v
+    assert all(2 <= len(x.split()) <= 4 for x in v)
+    assert variantes_especificas("", ["marble"], ["round"], []) == []
+
+
+def test_registro_de_genericas_en_la_base(tmp_path):
+    """D-035: una genérica, una ficha, en toda la tienda; Search Console manda; rehacer libera."""
+    from cassoni.config import Config
+    from cassoni.db import DB
+    from cassoni.relacion import Producto, TopeGenericas
+    db = DB(Config(env="staging", db_url=f"sqlite:///{tmp_path / 'r.db'}"))
+    p = Producto.de_ficha(nombre="Rock Table", marca="Rugiano", tipo="coffee table",
+                          categorias=["Coffee Tables"], atributos=[], descripcion="Marble top.")
+    t = TopeGenericas(1, db=db)
+    t.registrar(["marble table", "rugiano table"], p, "https://x/a/")
+    t2 = TopeGenericas(1, db=db)                       # otra tanda: lo lee de la base
+    assert t2.agotada("marble table", p, "https://x/b/")
+    assert not t2.agotada("marble table", p, "https://x/a/")   # la suya
+    assert not t2.agotada("rugiano table", p, "https://x/b/")  # con la marca no cuenta
+    ok, fuera = t2.filtrar([{"keyword": "marble table", "origen": "gsc"},
+                            {"keyword": "marble table", "origen": "generica"}], p, "https://x/b/")
+    assert [c["origen"] for c in ok] == ["gsc"] and "https://x/a/" in fuera[0]["motivo"]
+    t2.liberar("https://x/a/")
+    assert not TopeGenericas(1, db=db).agotada("marble table", p, "https://x/b/")
+
+
+def test_reclamar_es_atomico():
+    """11-dic: «fabric sofa» quedó en Mate y en Tudor (dos hilos a la vez)."""
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Tudor Sofa", marca="4 Mariani", tipo="sofa",
+                          categorias=["Sofas"], atributos=[], descripcion="Fabric or leather.")
+    t = TopeGenericas(1)
+    assert t.reclamar("fabric sofa", p, "https://x/mate/")
+    assert not t.reclamar("fabric sofa", p, "https://x/tudor/")
+    assert t.reclamar("fabric sofa", p, "https://x/tudor/", "gsc")   # Search Console manda
+    assert t.reclamar("tudor sofa", p, "https://x/otra/")             # el modelo no cuenta
+
+
+def test_italian_de_la_categoria_no_hace_tipo():
+    """11-dic: «italian table» pasaba en Mondial porque su categoría dice «Italian …»."""
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Mondial Coffee Table", marca="Ozzio Italia", tipo="coffee table",
+                          categorias=["Italian Transformable Tables"], atributos=[], descripcion="")
+    assert TopeGenericas.es_generica("italian table", p)
+    assert not TopeGenericas.es_generica("coffee table", p)
+
+
+def test_modelo_con_palabras_del_tipo_no_libera_la_generica():
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Mondial Transformable Coffee Table to Dining Table",
+                          marca="Ozzio Italia", tipo="dining table",
+                          categorias=["Coffee & Side Tables"], atributos=[], descripcion="")
+    assert TopeGenericas.es_generica("italian table", p)
+    assert not TopeGenericas.es_generica("mondial table", p)
+    assert not TopeGenericas.es_generica("ozzio table", p)

@@ -174,7 +174,9 @@ def test_por_defecto_una_ficha_con_keywords_no_paga_relleno():
                [{"keyword": "frog table", "impressions": 40, "position": 5}])
     sel = pipe._seleccion_reglas("u", {}, ctx)
     assert llamadas == []                                  # tiene 1: no se paga nada
-    assert [e["keyword"] for e in sel["elegidas"]] == ["frog table"]
+    # D-035: el resto hasta el mínimo son variantes de la ficha (sin pagar nada)
+    assert [e["keyword"] for e in sel["elegidas"] if e["origen"] != "variante"] == ["frog table"]
+    assert all(e["origen"] == "variante" for e in sel["elegidas"][1:])
     assert sel["relleno_pago"] == ""
 
 
@@ -186,7 +188,8 @@ def test_por_defecto_una_ficha_sin_keywords_pide_solo_marca_modelo():
     sel = pipe._seleccion_reglas("u", {}, ctx)
     assert llamadas == [{"solo_marca_modelo": True}]
     assert sel["relleno_pago"] == "marca_modelo"
-    assert sel["elegidas"] and all(e["origen"] == "sugerencia" for e in sel["elegidas"])
+    assert sel["elegidas"] and all(e["origen"] in ("sugerencia", "variante") for e in sel["elegidas"])
+    assert sel["elegidas"][0]["origen"] == "sugerencia"
 
 
 def test_el_umbral_del_relleno_se_configura():

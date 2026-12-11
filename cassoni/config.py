@@ -87,7 +87,9 @@ class Config:
                                    / "keywords-prohibidas.txt")
     control_keywords_llm: bool = True
     # 11-dic (Alex): el H1 nunca queda en modelo + tipo; suma un rasgo de la ficha
-    h1_siempre_rasgo: bool = True  # una pregunta corta a DeepSeek por ficha
+    h1_siempre_rasgo: bool = True
+    # D-035: fichas de toda la tienda que pueden llevar la misma genérica (0 = sin registro)
+    tope_genericas: int = 1  # una pregunta corta a DeepSeek por ficha
     h1_umbral_nombre: int = 1000      # búsquedas/mes para que el nombre solo alcance (Alex, 17-nov)
     referencia_seo: str = str(Path(__file__).resolve().parent.parent / "evidencia"
                               / "referencia-seo.json")
@@ -191,6 +193,7 @@ class Config:
             c.keywords_prohibidas = str(base_dir / c.keywords_prohibidas)
         c.control_keywords_llm = g("CASSONI_CONTROL_KEYWORDS_LLM", "1") not in ("0", "no", "false")
         c.h1_siempre_rasgo = g("CASSONI_H1_SIEMPRE_RASGO", "1") not in ("0", "no", "false")
+        c.tope_genericas = int(g("CASSONI_TOPE_GENERICAS", str(c.tope_genericas)) or 0)
         try:
             c.dfs_presupuesto_usd = float(g("CASSONI_DFS_PRESUPUESTO_USD") or 0)
             c.dfs_saldo_minimo = float(g("CASSONI_DFS_SALDO_MINIMO", str(c.dfs_saldo_minimo)) or 0)
