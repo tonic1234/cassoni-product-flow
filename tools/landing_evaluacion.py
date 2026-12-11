@@ -92,7 +92,10 @@ ul.limpia{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;max-width:78ch}
 .h1 del{color:var(--muted);text-decoration-color:#C9C2D6}
 .h1 ins{text-decoration:none;font-weight:700}
 .h1 ins em{font-style:normal;color:var(--violet)}
-.kws{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.rotulo{display:grid;gap:2px;padding:14px 18px 0}
+.rotulo .l{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rotulo .ayuda{font-size:.76rem;color:var(--muted);line-height:1.4}
+.kws{display:flex;gap:8px;flex-wrap:wrap;padding:8px 18px 0}
 .kw{display:inline-flex;flex-direction:column;gap:1px;background:var(--violet-50);border:1px solid #E2D2F7;
   border-radius:10px;padding:6px 10px}
 .kw b{font-size:.84rem;font-weight:700;color:#3A1670}
@@ -405,7 +408,8 @@ def main() -> int:
             f'{(" · pos " + format(float(k["posicion"]), ".1f")) if k.get("posicion") else ""}</small></span>'
             for k in kws) or '<span class="pill gris">ninguna keyword pasó los filtros</span>'
         desc = descartadas(f.get("seleccion") or "")
-        det = (f'<details class="desc"><summary>Las {len(desc)} descartadas y por qué</summary><ul>' +
+        # la página para Alex no lleva las descartadas (12-dic: ocupaban la mitad de la hoja)
+        det = "" if a.solo_fichas else (f'<details class="desc"><summary>Las {len(desc)} descartadas y por qué</summary><ul>' +
                "".join(f"<li><b>{esc(d[0])}</b> — {esc(d[1])}</li>" for d in desc) + "</ul></details>") if desc else ""
         motivo = " ".join(val.get("issues") or []) or val.get("razon") or f.get("reason") or ""
         perdidas = f.get("perdidas_h1") or []
@@ -424,7 +428,13 @@ def main() -> int:
   <div class="h1"><span class="l">H1 en la tienda</span><del>{esc(html.unescape(f.get('h1_original') or ''))}</del>
     <span class="l">H1 propuesto</span><ins>{resaltar_agregado(f.get('h1') or '', f.get('h1_original') or '')}</ins>
     {_se_escribe(f.get('h1') or '')}</div>
+  <div class="rotulo"><span class="l">Keywords objetivo</span>
+    <span class="ayuda">Búsquedas de Google por las que queremos que aparezca esta ficha. Debajo de cada una:
+    búsquedas por mes · de dónde salió (gsc: la ficha ya aparece en Google por esa búsqueda; variante: armada
+    con datos de la ficha; generica: el tipo de producto) · posición actual en Google.</span></div>
   <div class="kws">{chips}</div>
+  <div class="rotulo"><span class="l">Long description (campo «Description» de WooCommerce)</span>
+    <span class="ayuda">El texto nuevo, tal como se escribe en la tienda. Lo amarillo son las keywords objetivo.</span></div>
   <div class="texto">{texto_de_desc(f.get('descripcion') or f.get('descripcion_original') or '', [k.get('keyword') or '' for k in kws])}</div>
   {det}
   {aviso}
