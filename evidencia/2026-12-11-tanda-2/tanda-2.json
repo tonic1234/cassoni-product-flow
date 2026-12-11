@@ -12,9 +12,9 @@
    "tokens_out": 1142926,
    "cache_hit": 640896,
    "cache_miss": 342336,
-   "usd": 1.506074,
-   "llamadas": 403,
-   "dfs_usd": 0.38748,
+   "usd": 1.53779,
+   "llamadas": 412,
+   "dfs_usd": 0.47748,
    "dfs_por_tipo": {
     "volumen": {
      "pedidos": 3,
@@ -2763,12 +2763,13 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Tudor Sofa",
-   "h1": "Tudor Sofa by 4 Mariani",
-   "descripcion": "<p>The Tudor is a quilted sofa by Alessandro Dubini for 4 Mariani. Its capitonné backrest uses large lozenges, soft padding and a covering under lower tension than traditional tufting, so the Tudor sofa sits less rigid. Made in Italy.</p><h2>FOUR WIDTHS</h2><p>All four are 33 1/8\" deep with a 17\" seat height, and only the length changes, from 78\" to 106 1/4\".</p><h2>FABRIC OR LEATHER</h2><p>Each of the four widths comes as a leather sofa or in fabric, with the same padded lozenges.</p><p>The line also includes an armchair, a pouf and beds; see all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
+   "h1": "Tudor Capitonné Sofa by 4 Mariani",
+   "descripcion": "<p>The Tudor sofa by 4 Mariani, designed by Alessandro Dubini, comes in fabric or leather and revisits the capitonné workmanship on its backrest. Made in Italy.</p>\n<h2>CAPITONNÉ BACKREST</h2>\n<p>Larger lozenges, soft padding and a cover under less tension: a capitonne leather sofa or a capitonne fabric sofa from this line is softer than the rigid tufted models of the past.</p>\n<h2>FOUR WIDTHS</h2>\n<p>All four sizes are 33 1/8\" D x 27 1/2\" H, with a 17\" seat height, so the choice is only about length: 78\" to 106 1/4\" W. The same line includes an armchair, a pouf and beds. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
    "descripcion_original": "<p>Tudor, whose name already evokes British atmospheres, is a rigorous line of sofas, armchair, pouf and beds, with a timeless style; it is in fact the perfect combination between the classicism of structured and elegant shapes and contemporary design oriented towards maximum comfort, obtained thanks to a revisitation of the capitonné workmanship. The large size of the lozenges, the soft padding and the lower tension of the covering allow greater comfort, far from the traditional rigidity typical of similar models of the past.</p>\n<p>The shapes are lightened thanks to the clean and linear profile of the seat; while the particular workmanship of the backrest, in addition to making the product extremely elegant, produces an effect of greater depth in the surfaces. Tudor thus becomes not only a furnishing element of extreme beauty and comfort but also a product with great scenic impact, protagonist and fulcrum of the entire relaxation area of the house. Made in Italy.</p>\n",
    "keywords": [
     "tudor sofa",
-    "leather sofa"
+    "capitonne leather sofa",
+    "capitonne fabric sofa"
    ],
    "keywords_detalle": [
     {
@@ -2782,27 +2783,35 @@
      "impressions": 38
     },
     {
-     "keyword": "leather sofa",
+     "keyword": "capitonne leather sofa",
      "origen": "variante",
-     "volumen": 33100,
-     "por_que": "variante específica de la ficha (33100/mes en DataForSEO; se mide en Search Console)",
-     "volume": 33100,
+     "volumen": 0,
+     "por_que": "variante específica de la ficha (0/mes en DataForSEO; se mide en Search Console)",
+     "volume": 0,
+     "impressions": null
+    },
+    {
+     "keyword": "capitonne fabric sofa",
+     "origen": "variante",
+     "volumen": 0,
+     "por_que": "variante específica de la ficha (0/mes en DataForSEO; se mide en Search Console)",
+     "volume": 0,
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: tudor sofa (gsc, vol 20), leather sofa (variante, vol 33100) | descartadas: sofa tudor (orden invertido (tipo antes del modelo): no entra natural); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); leather and fabric sofa (no cumple las reglas del SEO); fabric and leather sofa (no cumple las reglas del SEO); fabric sofa (genérica que ya usa otra ficha (https://cassoni.com/product/cas-bl-mate-sofabed-01/)); italian sofa (genérica que ya usa otra ficha (https://cassoni.com/product/cas-mdf-array-modular-sofa-01/))",
+   "seleccion": "elegidas: tudor sofa (gsc, vol 20), capitonne leather sofa (variante, vol s/d), capitonne fabric sofa (variante, vol s/d) | descartadas: sofa tudor (orden invertido (tipo antes del modelo): no entra natural); couch (no cumple las reglas del SEO); sofa (no cumple las reglas del SEO); leather sofa (no cumple las reglas del SEO); leather and fabric sofa (no cumple las reglas del SEO); fabric sofa (genérica que ya usa otra ficha (https://cassoni.com/product/cas-bl-mate-sofabed-01/)); italian sofa (genérica que ya usa otra ficha (https://cassoni.com/product/cas-mdf-array-modular-sofa-01/)); fabric and leather sofa (genérica que ya usa otra ficha (https://cassoni.com/product/atelier-sofa/))",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción se ajusta a los datos de la ficha: cuatro anchos (78\" a 106 1/4\") con 33 1/8\" de fondo y 17\" de altura de asiento, capitonné con rombos grandes, acolchado suave y menor tensión del tapizado, autor Alessandro Dubini, colección de la línea con sillón, pouf y camas, y Made in Italy. Los acabados Fabric/Leather provienen del atributo Cover. El H1 identifica producto y marca; las keywords aparecen con sentido natural y no hay menciones de envío ni stock.",
+    "razon": "Todos los datos (tapizado en fabric o leather, capitonné en el respaldo, Made in Italy, cuatro anchos con la misma profundidad/altura y SH 17\", línea con armchair, pouf y beds) salen de la ficha; el H1 identifica el producto y elige el rasgo distintivo (capitonné); sin menciones de envío ni contradicciones. La frase de cierre de la primera sección es algo repetitiva con las keywords, pero aporta información y no justifica rechazo.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sofa",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
-    "h1_respaldo_usado": true
+    "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 72.2,
+   "intentos": 2,
+   "segundos": 113.1,
    "dfs_sin_presupuesto": false
   },
   {
@@ -3091,8 +3100,8 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Larsen Sectional",
-   "h1": "Larsen Sectional by Verzelloni",
-   "descripcion": "<p>The Larsen is a modular sectional by Verzelloni, designed by CRD Verzelloni. The frame is solid wood and plywood, sprung with interwoven elastic bands over differentiated density polyurethane.</p><h2>SIZE AND CONFIGURATION</h2><p>Modules combine freely. Straight versions are 61 3/8\" D, in 124\" W or 134 5/8\" W; the corner versions measure 130 3/4\" W x 130 3/4\" D or 130 3/4\" W x 87\" D. Measure that depth against your floor plan, then compare other <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sectionals</a>.</p><h2>UPHOLSTERY</h2><p>Covers come in fabric or leather, and the fabric version is completely removable. Seat cushions are polyurethane or polyurethane with feather. The line also includes armless modules: an armless fabric sectional and an armless leather sectional are both possible.</p>",
+   "h1": "Larsen Elastic Band Sectional by Verzelloni",
+   "descripcion": "<p>The Larsen is an elastic-band sectional by Verzelloni, designed by CRD Verzelloni, with a solid wood and plywood frame. You can order an armless leather sectional or a version with armrests.</p><h2>SIZE AND LAYOUT</h2><p>Straight and L-shaped versions are available. The shallowest sofa version is 61 3/8\" D; the deepest layout is 130 3/4\" D, so measure the corner before you choose.</p><h2>UPHOLSTERY AND FEET</h2><p>Fabric covers are completely removable. Leather, textile and wool come in a range of colors. Seat cushions are polyurethane or polyurethane with feather; feet are bronze-finished or polished cast aluminum. An armless fabric sectional is also possible. See other <a href=\"https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/\">sofas and sectionals</a>.</p>",
    "descripcion_original": "<p>Rationalist and modern style for this new sofa that takes us back to the 1960's. Interwoven elastic bands. Under-covering in cotton canvas coupled with polyester fibre.</p>\n<p>During the 1960's, the year of the economic boom, products had to be manufactured in series, but with accurate design and functionality: that was probably the best period when design, quality, and innovation were combined together. Wide range of high quality upholstery: leather, textile and wool, and wide range of colors. Cover in fabric is completely removable. Beside sofas the collection Larsen offers a wide range of modules that can be freely combined with each other. Frame in solid wood and plywood, padded with differentiated density non-deformable foamed polyurethane, sprung with interwoven elastic bands. Under-covering in cotton canvas coupled with polyester fibre.Feet available in bronze finished aluminium cast, or in polished aluminium cast.</p>\n",
    "keywords": [
     "armless leather sectional",
@@ -3116,19 +3125,19 @@
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: armless leather sectional (variante, vol 30), armless fabric sectional (variante, vol s/d) | relleno pago: marca_modelo | descartadas: sectional (no cumple las reglas del SEO); leather sectional (no cumple las reglas del SEO); modern sectional (no cumple las reglas del SEO); fabric sectional (no cumple las reglas del SEO); wood sectional (no cumple las reglas del SEO); leather and fabric sectional (no cumple las reglas del SEO); fabric and leather sectional (no cumple las reglas del SEO); polyurethane sectional (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: armless leather sectional (variante, vol 30), armless fabric sectional (variante, vol s/d) | relleno pago: marca_modelo | descartadas: sectional (no cumple las reglas del SEO); modern sectional (no cumple las reglas del SEO); wood sectional (no cumple las reglas del SEO); leather and fabric sectional (no cumple las reglas del SEO); fabric and leather sectional (no cumple las reglas del SEO); polyurethane sectional (no cumple las reglas del SEO); leather and wood sectional (no cumple las reglas del SEO); wood and leather sectional (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador CRD Verzelloni, bastidor de madera maciza y contrachapado, cinchas elásticas, poliuretano de densidad diferenciada, tapizados fabric/piel, funda de tela desenfundable, cojines de poliuretano o poliuretano con pluma, módulos combinables, opción armless y medidas citadas) provienen de la ficha. El H1 identifica el producto y las keywords se usan con sentido correcto (módulos sin brazos en tela y en piel), sin mención de envíos.",
+    "razon": "Todos los datos (frame de madera y contrachapado, elastic bands, funda de tela desmontable, tapizados leather/textile/wool, cojines polyurethane o polyurethane+feather, patas de aluminio bronceado o pulido, formas Straight/L-Shaped, opciones armless/con armrestos) provienen de la ficha. No hay contradicciones, ni datos inventados, ni menciones de envío; el H1 dice qué es el producto y usa un rasgo distintivo (elastic band, sectional, marca).",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "sectional",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/sofas-sectionals/",
-    "h1_respaldo_usado": true
+    "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 152.6,
+   "intentos": 2,
+   "segundos": 128.9,
    "dfs_sin_presupuesto": false
   },
   {

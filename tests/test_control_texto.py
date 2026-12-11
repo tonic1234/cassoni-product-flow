@@ -143,3 +143,17 @@ def test_palabra_de_forma_en_el_modelo_no_libera_la_variante():
                           categorias=["Fixed Tables"], atributos=[], descripcion="")
     assert TopeGenericas.es_generica("round wood dining table", p)
     assert not TopeGenericas.es_generica("fang table", p)
+
+
+def test_respaldo_con_rasgo():
+    """Tanda 2: Tudor y Larsen quedaban «modelo + tipo» al usar el H1 de respaldo."""
+    from cassoni.control_texto import respaldo_con_rasgo
+    assert respaldo_con_rasgo("Tudor Sofa by 4 Mariani", "4 Mariani",
+                              "Tudor Sofa. Capitonné with large diamonds.") == \
+        "Tudor Capitonné Sofa by 4 Mariani"
+    assert respaldo_con_rasgo("Larsen Sectional by Verzelloni", "Verzelloni",
+                              "Modular elements, armless option.") == \
+        "Larsen Modular Sectional by Verzelloni"
+    # ya tiene rasgo, o la ficha no dice ninguno: igual
+    assert respaldo_con_rasgo("Mate Modular Sofa by X", "X", "modular, round") == "Mate Modular Sofa by X"
+    assert respaldo_con_rasgo("Belt Sofa by Y", "Y", "Comfortable sofa.") == "Belt Sofa by Y"

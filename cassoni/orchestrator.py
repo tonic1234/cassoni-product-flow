@@ -903,7 +903,10 @@ class Pipeline:
                 from .reglas_seo import h1_de_respaldo, revisar_h1
                 probs_h1 = [] if ficha.get("h1_equipo") else revisar_h1(h1, nombre, marca)
                 if probs_h1:
-                    h1 = h1_de_respaldo(nombre, marca)
+                    # el respaldo con rasgo si pasa el mismo control; si no, el nombre solo
+                    con_rasgo = ficha.get("h1_respaldo") or ""
+                    h1 = (con_rasgo if con_rasgo and not revisar_h1(con_rasgo, nombre, marca)
+                          else h1_de_respaldo(nombre, marca))
                     vres = dict(vres, h1_corregido="; ".join(probs_h1))
             vres = dict(vres, omitidas=edited.get("omitidas") or [], mismo_nombre=ficha["mismo_nombre"], tipo=ficha["tipo"],
                         url_categoria=ficha["url_categoria"],
@@ -989,6 +992,7 @@ class Pipeline:
         base = re.sub(r"/wp-json.*$", "", base)
         url_cat = (f"{base}/product-category/{'/'.join(r['slug'] for r in ruta)}/"
                    if ruta and all(r.get("slug") for r in ruta) else "")
+        from .control_texto import respaldo_con_rasgo, sin_filtros
         mismo = []
         fn = getattr(self.woo, "mismo_nombre", None)
         if callable(fn):
@@ -1008,7 +1012,11 @@ class Pipeline:
                 "tipo": ctx["tipo"], "categorias": [html.unescape(r["name"]) for r in ruta],
                 "url_categoria": url_cat, "atributos": list(ctx["atributos"]),
                 "medidas": medidas_ee_uu(ctx["atributos"]), "descripcion": ctx["desc_orig"],
-                "corta": corta, "mismo_nombre": mismo, "h1_respaldo": ctx["h1"],
+                "corta": corta, "mismo_nombre": mismo,
+                "h1_respaldo": ctx["h1"] if (ctx.get("h1_equipo") or not self.cfg.h1_siempre_rasgo)
+                else respaldo_con_rasgo(ctx["h1"], ctx["marca"], " ".join(
+                    [html.unescape(ctx["nombre"]), *sin_filtros(ctx["atributos"]),
+                     re.sub(r"<[^>]+>", " ", ctx["desc_orig"] or "")])),
                 # con una hermana (misma marca y modelo, otra variante) el H1 tiene que
                 # decir la variante: no hay H1 fijo (Alex, 11-dic)
                 "h1_fijo": "" if (mismo and not ctx.get("h1_equipo")) else ctx.get("h1_fijo", ""),

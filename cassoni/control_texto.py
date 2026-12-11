@@ -113,7 +113,7 @@ def formas_y_materiales_sin_respaldo(desc: str, fuentes: str) -> list[str]:
 
 
 # construcción o función que cambia qué busca la gente («extendable dining table»)
-FUNCIONES = frozenset({
+FUNCIONES = frozenset({"capitonne", 
     "extendable", "extending", "transformable", "modular", "swivel", "reclining", "recliner",
     "sleeper", "stackable", "adjustable", "folding", "nesting", "convertible", "rotating",
     "upholstered", "tufted", "quilted", "cantilever", "cantilevered", "armless", "freestanding"})
@@ -169,3 +169,24 @@ def variantes_especificas(nucleo: str, materiales, formas, funciones,
 def descriptivas() -> frozenset:
     """Forma, función y material: describen, no identifican un modelo («Fang Round Table»)."""
     return FORMAS | FUNCIONES | frozenset(w for ws in FAMILIAS.values() for w in ws) | {"leather"}
+
+
+def respaldo_con_rasgo(h1: str, marca: str, fuentes: str) -> str:
+    """El H1 de respaldo (el nombre + marca) con un rasgo que la ficha dice, antes del
+    tipo: «Tudor Sofa» → «Tudor Tufted Sofa». Alex (D-033): modelo + tipo solo no alcanza,
+    tampoco cuando el H1 del redactor falla el control y se usa el de respaldo (Tudor y
+    Larsen, tanda 2). Sin rasgo en la ficha, queda como estaba."""
+    base, sep, resto = h1.rpartition(" by ")
+    if not sep:
+        base, resto = h1, ""
+    palabras = base.split()
+    if len(palabras) < 2:
+        return h1
+    tiene = {w.lower() for w in palabras}
+    formas, funciones = rasgos_de_la_ficha(fuentes)
+    rasgo = next((r for r in [*funciones, *formas] if r not in tiene), "")
+    if not rasgo or tiene & (FORMAS | FUNCIONES):
+        return h1
+    nuevo = " ".join([*palabras[:-1], {"capitonne": "Capitonné"}.get(rasgo, rasgo.capitalize()),
+                      palabras[-1]])
+    return f"{nuevo} by {resto}" if sep else nuevo
