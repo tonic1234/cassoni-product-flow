@@ -121,3 +121,27 @@ def test_el_resaltado_del_h1_no_pega_palabras():
     out = mod.resaltar_agregado("Pebble Rubble Fabric Sofa by Moroso", "Pebble Rubble Sofa")
     assert "<em>Fabric</em> Sofa" in out
     assert "<em>by Moroso</em>" in out
+
+
+def _modulo_landing():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "landing_evaluacion", RAIZ / "tools" / "landing_evaluacion.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_la_descripcion_muestra_enlaces_y_no_escapa_dos_veces():
+    """11-dic (Alex): «62 fichas cierran sin enlace» y «&amp; sin limpiar» eran de la página."""
+    mod = _modulo_landing()
+    out = mod.texto_de_desc('<p>Browse our <a href="https://cassoni.com/c/sofas/">sofas &amp; '
+                            'sectionals</a>.</p>', ["sofas"])
+    assert '<a href="https://cassoni.com/c/sofas/"' in out
+    assert "&amp;amp;" not in out and "sofas</mark> &amp; sectionals" in out
+
+
+def test_la_pagina_dice_que_se_escribe_sin_la_marca():
+    mod = _modulo_landing()
+    out = mod._se_escribe("Pebble Rubble Fabric Sofa by Moroso")
+    assert "Pebble Rubble Fabric Sofa</span>" in out and "by Moroso" in out

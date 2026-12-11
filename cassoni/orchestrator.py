@@ -523,6 +523,15 @@ class Pipeline:
             r = {**r, "h1": h1_de_respaldo(ctx["nombre"], ctx["marca"]), "rasgo": "", "fijo": True,
                  "regla": r["regla"] + "; armado descartado (" + "; ".join(probs_h1)
                  + "): nombre tal cual"}
+        # con el armado descartado (Mami: «Floor to Ceiling» no se parte) también: el
+        # rasgo va antes del tipo y revisar_h1 controla de nuevo lo que vuelva del redactor
+        if r["fijo"] and not r["rasgo"] and self.cfg.h1_siempre_rasgo:
+            # 11-dic (Alex): «no añade ningún rasgo». Modelo + tipo solo no alcanza: el
+            # redactor suma 1 o 2 palabras de la ficha (material, forma, construcción o
+            # función: «Velvet Tufted Sectional», «Smart Armless Sofa»)
+            r = {**r, "fijo": False,
+                 "regla": r["regla"] + "; con un rasgo real de la ficha (material, forma, "
+                                       "construcción o función)"}
         ctx["h1_regla"] = r["regla"]
         # H1 fijo: el nombre solo, sin tipo o la opción más buscada. Con rasgo libre: el
         # redactor elige entre los rasgos con su volumen el que tienen TODAS las versiones
@@ -552,6 +561,18 @@ class Pipeline:
         kw_opciones, f2 = filtrar(kw_opciones, prod_rel, getattr(self, "_prohibidas", None))
         gen_h1, f3 = filtrar(gen_h1, prod_rel, getattr(self, "_prohibidas", None))
         no_rel: list[dict] = f1 + f2 + f3
+        # 11-dic (Alex): la misma genérica no en todas las fichas del lote
+        tope_gen = getattr(self, "tope_genericas", None)
+        if tope_gen is not None:
+            cands, g1 = tope_gen.filtrar(cands, prod_rel)
+            kw_opciones, g2 = tope_gen.filtrar(kw_opciones, prod_rel)
+            gen_h1, g3 = tope_gen.filtrar(gen_h1, prod_rel)
+            fuera_opc = [g for g in ctx.get("genericas_opcionales") or []
+                         if tope_gen.agotada(g[0], prod_rel)]
+            ctx["genericas_opcionales"] = [g for g in ctx.get("genericas_opcionales") or []
+                                           if g not in fuera_opc]
+            no_rel += g1 + g2 + g3 + [{"keyword": g[0], "motivo": "genérica que ya está en "
+                                       f"{tope_gen.tope} fichas del lote"} for g in fuera_opc]
         from .reglas_seo import techo_de_keywords
         args = dict(nombre=ctx["nombre"], marca=ctx["marca"], tipo=tipo, h1=r["h1"],
                     rasgo=r["rasgo"], texto_ficha=texto, opciones=kw_opciones,
@@ -578,6 +599,9 @@ class Pipeline:
                                              minimo=10, origen="sugerencia")
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
+            if tope_gen is not None:
+                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
                 sel["relleno_pago"] = "marca_modelo"
@@ -591,6 +615,9 @@ class Pipeline:
                                              minimo=10, origen="sugerencia")
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
+            if tope_gen is not None:
+                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
                 sel["relleno_pago"] = "sugerencias"
@@ -603,6 +630,9 @@ class Pipeline:
                                              tipo=tipo, texto_ficha=texto, minimo=10)
             comp, fuera = filtrar(comp, prod_rel, getattr(self, "_prohibidas", None))
             no_rel += fuera
+            if tope_gen is not None:
+                comp, fuera = tope_gen.filtrar(comp, prod_rel)
+                no_rel += fuera
             if comp:
                 sel = elegir_keywords(cands, **args, competencia=comp)
             sel["competidores_leidos"] = leidos
@@ -619,6 +649,8 @@ class Pipeline:
                                    if r["keyword"] not in malas]
                 no_rel += [{"keyword": k, "motivo": f"control con el LLM: {m}"}
                            for k, m in malas.items()]
+        if tope_gen is not None:
+            tope_gen.registrar([e["keyword"] for e in sel["elegidas"]], prod_rel)
         sel["no_relacionadas"] = no_rel
         sel["descartadas"] = list(sel.get("descartadas") or []) + no_rel
         for e in sel["elegidas"]:
@@ -894,7 +926,13 @@ class Pipeline:
         fn = getattr(self.woo, "mismo_nombre", None)
         if callable(fn):
             try:
-                mismo = fn(html.unescape(ctx["nombre"]).strip(), product.get("id") or 0)
+                try:
+                    marca_id = next((b.get("id") for b in (product.get("brands") or [])
+                                     if isinstance(b, dict) and b.get("id")), 0)
+                    mismo = fn(html.unescape(ctx["nombre"]).strip(), product.get("id") or 0,
+                               marca=ctx["marca"], marca_id=marca_id)
+                except TypeError:
+                    mismo = fn(html.unescape(ctx["nombre"]).strip(), product.get("id") or 0)
             except Exception as exc:
                 log.warning("No se pudo buscar fichas con el mismo nombre (%s)", exc)
         return {"url": url, "nombre": html.unescape(ctx["nombre"]), "marca": ctx["marca"],
@@ -904,7 +942,11 @@ class Pipeline:
                 "url_categoria": url_cat, "atributos": list(ctx["atributos"]),
                 "medidas": medidas_ee_uu(ctx["atributos"]), "descripcion": ctx["desc_orig"],
                 "corta": corta, "mismo_nombre": mismo, "h1_respaldo": ctx["h1"],
-                "h1_fijo": ctx.get("h1_fijo", ""), "h1_regla": ctx.get("h1_regla", ""),
+                # con una hermana (misma marca y modelo, otra variante) el H1 tiene que
+                # decir la variante: no hay H1 fijo (Alex, 11-dic)
+                "h1_fijo": "" if mismo else ctx.get("h1_fijo", ""),
+                "h1_regla": ctx.get("h1_regla", "") + (
+                    "; hay otra ficha con el mismo nombre: el rasgo la distingue" if mismo else ""),
                 "h1_rasgos": ctx.get("h1_rasgos", []),
                 "genericas_opcionales": ctx.get("genericas_opcionales", []),
                 "opciones": ctx.get("opciones", []),

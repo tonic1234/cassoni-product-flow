@@ -91,3 +91,17 @@ def test_control_con_llm():
         def complete_json(self, *a, **k):
             raise RuntimeError("402")
     assert revisar_con_llm(Roto(), "m", hermes, ["crystal light"]) == {}
+
+
+def test_tope_de_genericas_del_lote():
+    """11-dic (Alex): «italian table» en 18 fichas. El tipo solo y la marca no cuentan."""
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Hermes Table", marca="DV Home Collection", tipo="dining table",
+                          categorias=["Dining Tables"], atributos=[], descripcion="A marble table.")
+    t = TopeGenericas(2)
+    t.registrar(["italian table", "italian table", "dining table", "dv home table"])
+    assert t.agotada("italian table", p)
+    assert not t.agotada("dining table", p)          # el tipo solo
+    assert not t.agotada("dv home collection table", p)  # con la marca
+    ok, fuera = t.filtrar([{"keyword": "italian table"}, {"keyword": "marble table"}], p)
+    assert [c["keyword"] for c in ok] == ["marble table"] and fuera[0]["keyword"] == "italian table"

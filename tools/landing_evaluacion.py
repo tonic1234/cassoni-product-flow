@@ -73,6 +73,7 @@ section[hidden]{display:none}
 .card p{margin:0 0 10px;max-width:74ch}
 .card p:last-child{margin-bottom:0}
 ul.limpia{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;max-width:78ch}
+.nota-h1{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .ficha{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid}
 .ficha .cab{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;padding:16px 18px 0}
@@ -158,15 +159,40 @@ def texto_de_desc(desc: str, kws: list[str]) -> str:
         partes = []
         for b in bloques:
             es_h2 = bool(re.search(r"<h2", b, re.IGNORECASE))
-            limpio = re.sub(r"<[^>]+>", "", b).strip()
+            # 11-dic (Alex): los enlaces a la categoría no se veían y «&amp;» salía escapado
+            # dos veces. Se conservan los <a href> y se decodifican las entidades antes de escapar.
+            enlaces = []
+
+            def _guardar(m):
+                enlaces.append((m.group(1), m.group(2)))
+                return f"\x00{len(enlaces) - 1}\x00"
+
+            b = re.sub(r'<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>', _guardar, b,
+                       flags=re.IGNORECASE | re.DOTALL)
+            limpio = html.unescape(re.sub(r"<[^>]+>", "", b)).strip()
             if not limpio:
                 continue
-            marca = esc(limpio)
-            marca = marcar(marca, kws)
+            marca = marcar(esc(limpio), kws)
+            marca = re.sub(
+                r"\x00(\d+)\x00",
+                lambda m: (f'<a href="{esc(html.unescape(enlaces[int(m.group(1))][0]))}" target="_blank" '
+                           f'rel="noopener">{marcar(esc(html.unescape(re.sub("<[^>]+>", "", enlaces[int(m.group(1))][1]))), kws)}</a>'),
+                marca)
             partes.append(f"<h4>{marca}</h4>" if es_h2 else f"<p>{marca}</p>")
         return "".join(partes)
     parrafos = [p.strip() for p in re.split(r"\n{1,}", crudo) if p.strip()]
     return "".join(f"<p>{marcar(esc(p), kws)}</p>" for p in parrafos)
+
+
+def _se_escribe(h1: str) -> str:
+    """11-dic (Alex creyó que la marca quedaba dos veces): en la tienda se escribe el nombre
+    sin «by Marca», porque la plantilla la agrega con el logo (cassoni.h1.nombre_para_woo)."""
+    i = h1.rfind(" by ")
+    if i <= 0:
+        return ""
+    return (f'<span class="l">Se escribe en la tienda</span><span class="mono">{esc(h1[:i])}</span>'
+            f'<small class="nota-h1">La plantilla de Cassoni agrega «{esc(h1[i + 1:])}» con el logo: '
+            f'la marca no queda dos veces.</small>')
 
 
 def descartadas(sel: str) -> list[tuple[str, str]]:
@@ -388,15 +414,16 @@ def main() -> int:
                  f'Es un término de búsqueda que se pierde.</p>') if perdidas else ""
         cuerpo.append(f"""<article class="ficha">
   <div class="cab">{foto}<div>
-    <h3><a href="{esc(f.get('url'))}" target="_blank" rel="noopener">{esc(f.get('h1_original') or f.get('url'))}</a></h3>
+    <h3><a href="{esc(f.get('url'))}" target="_blank" rel="noopener">{esc(html.unescape(f.get('h1_original') or '') or f.get('url'))}</a></h3>
     <div class="meta-linea">
       <span class="pill {'ok' if ok else 'bad'}">{'Aprobada' if ok else 'Rechazada'}</span>
       <span class="pill gris">{esc(f.get('intentos') or 1)} intento(s)</span>
       <span class="pill gris">{float(f.get('segundos') or 0):.0f} s</span>
     </div>
   </div></div>
-  <div class="h1"><span class="l">H1 en la tienda</span><del>{esc(f.get('h1_original'))}</del>
-    <span class="l">H1 propuesto</span><ins>{resaltar_agregado(f.get('h1') or '', f.get('h1_original') or '')}</ins></div>
+  <div class="h1"><span class="l">H1 en la tienda</span><del>{esc(html.unescape(f.get('h1_original') or ''))}</del>
+    <span class="l">H1 propuesto</span><ins>{resaltar_agregado(f.get('h1') or '', f.get('h1_original') or '')}</ins>
+    {_se_escribe(f.get('h1') or '')}</div>
   <div class="kws">{chips}</div>
   <div class="texto">{texto_de_desc(f.get('descripcion') or f.get('descripcion_original') or '', [k.get('keyword') or '' for k in kws])}</div>
   {det}
@@ -420,7 +447,7 @@ def main() -> int:
             val = f.get("validacion") or {}
             motivo = " ".join(val.get("issues") or []) or val.get("razon") or f.get("reason") or ""
             filas.append(f"""<article class="ficha"><div class="cab"><div>
-  <h3><a href="{esc(f.get('url'))}" target="_blank" rel="noopener">{esc(f.get('h1_original'))}</a></h3>
+  <h3><a href="{esc(f.get('url'))}" target="_blank" rel="noopener">{esc(html.unescape(f.get('h1_original') or ''))}</a></h3>
   <div class="meta-linea"><span class="pill bad">Rechazada</span>
   <span class="pill gris">{esc(f.get('h1'))}</span></div></div></div>
   <p class="val">{esc(motivo)}</p></article>""")

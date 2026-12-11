@@ -7,3 +7,6 @@ painted feet           # no es una búsqueda de muebles
 italian stand          # «stand» solo no dice qué producto es
 moroso fabrics         # catálogo de telas, no un sofá
 oak console @ lexington   # OAK es la marca; la Lexington es de nogal
+# 11-dic: el nombre de la categoría y la marca a medias (Aspettami de Erba Idea)
+italian sofas & sectionals
+erba sofa

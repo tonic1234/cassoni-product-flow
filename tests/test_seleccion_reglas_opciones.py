@@ -89,7 +89,9 @@ def test_club_sofa_dos_grupos_no_tocan_h1_ni_keywords():
                [{"keyword": "club couch", "impressions": 40, "position": 6},
                 {"keyword": "club style sofa", "impressions": 25, "position": 7}])
     sel = pipe._seleccion_reglas("u", {}, ctx)
-    assert ctx["h1_fijo"] == "Club Sofa by Rugiano"
+    # 11-dic (Alex): el nombre buscado ya no deja el H1 en modelo + tipo; el redactor
+    # suma un rasgo de la ficha
+    assert ctx["h1_fijo"] == "" and "rasgo real" in ctx["h1_regla"]
     kws = [e["keyword"] for e in sel["elegidas"]]
     assert "club couch" in kws and "club style sofa" in kws
     assert not any(e["origen"] == "opcion" for e in sel["elegidas"])
@@ -98,6 +100,11 @@ def test_club_sofa_dos_grupos_no_tocan_h1_ni_keywords():
 def test_hermes_maxi_no_es_marca_ajena_y_su_nombre_manda():
     pipe = _pipe({"hermes maxi bed": 1300})
     ctx = _ctx("Hermes Maxi Bed", "Cava", "bed", "<p>A leather bed.</p>", [])
+    pipe._seleccion_reglas("u", {}, ctx)
+    # el volumen del nombre cuenta (Hermès no es marca ajena acá); desde el 11-dic el H1
+    # suma igual un rasgo de la ficha
+    assert "el nombre ya se busca (1300/mes)" in ctx["h1_regla"]
+    pipe.cfg.h1_siempre_rasgo = False
     pipe._seleccion_reglas("u", {}, ctx)
     assert ctx["h1_fijo"] == "Hermes Maxi Bed by Cava"
 

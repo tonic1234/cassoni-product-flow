@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+import html
+import re
+
 import requests
 
 from .config import Config
@@ -88,23 +91,44 @@ class WooCommerce:
             cid = c["parent"]
         return ruta
 
-    def mismo_nombre(self, nombre: str, excluir_id: int = 0) -> list[dict]:
+    def mismo_nombre(self, nombre: str, excluir_id: int = 0, marca: str = "",
+                     marca_id: int = 0) -> list[dict]:
         """Otras fichas publicadas que se llaman igual ('Rock Coffee Table' de
-        Rugiano y de VENICEM): el H1 tiene que distinguirlas. Solo lectura."""
-        got = self._get("products", {"search": nombre, "status": "publish",
-                                     "per_page": 20})
-        objetivo = " ".join(nombre.lower().split())
-        out = []
-        for p in got or []:
-            if p.get("id") == excluir_id:
-                continue
-            if " ".join((p.get("name") or "").lower().split()) != objetivo:
-                continue
-            marca = next((b.get("name", "") for b in (p.get("brands") or []) if b), "")
-            medida = next((", ".join(a.get("options") or []) for a in
-                           (p.get("attributes") or []) if (a.get("name") or "") == "Size"), "")
-            out.append({"id": p.get("id"), "name": p.get("name", ""), "marca": marca,
-                        "url": p.get("permalink", ""), "medida": medida})
+        Rugiano y de VENICEM) o, de la misma marca, el mismo modelo y la misma clase de
+        producto con otra variante ('Air Table - Glass' / 'Air Table - Wood', la Hermes
+        rectangular y la redonda: devolución de Alex, 11-dic). El H1 tiene que
+        distinguirlas. Solo lectura."""
+        from .h1 import modelo_de
+        objetivo = _nombre_plano(nombre)
+        modelo = (modelo_de(nombre, marca) or "").lower() if marca else ""
+        # la búsqueda de WooCommerce también mira las descripciones y ordena por fecha: sin
+        # filtrar por marca, la hermana queda fuera de los primeros resultados (Pinnacle)
+        busquedas = [(nombre, {})]
+        if modelo:
+            busquedas.append((modelo, {"brand": marca_id, "per_page": 100} if marca_id else {}))
+        vistos, out = {excluir_id}, []
+        for q, extra in busquedas:
+            got = self._get("products", {"search": q, "status": "publish", "per_page": 20,
+                                         **extra})
+            for p in got or []:
+                if p.get("id") in vistos:
+                    continue
+                pm = next((b.get("name", "") for b in (p.get("brands") or []) if b), "")
+                igual = _nombre_plano(p.get("name") or "") == objetivo
+                hermana = (marca and pm.lower() == marca.lower() and modelo
+                           and (modelo_de(p.get("name") or "", pm) or "").lower() == modelo
+                           and _clase(p.get("name") or "") == _clase(nombre))
+                if not (igual or hermana):
+                    continue
+                vistos.add(p.get("id"))
+                attrs = {(a.get("name") or ""): ", ".join(a.get("options") or [])
+                         for a in (p.get("attributes") or [])}
+                datos = "; ".join(f"{k}: {v}" for k, v in attrs.items()
+                                  if k == "Version" or "Shape" in k or "Material" in k
+                                  or k in ("Cover", "Filter by Cover"))
+                out.append({"id": p.get("id"), "name": p.get("name", ""), "marca": pm,
+                            "url": p.get("permalink", ""), "medida": attrs.get("Size", ""),
+                            "datos": datos})
         return out
 
     def get_product_by_url(self, url: str) -> dict:
@@ -139,3 +163,15 @@ class WooCommerce:
             return r.json()
         except (requests.RequestException, ValueError) as exc:
             raise WooError(f"POST products/{product_id}: {exc}") from exc
+
+
+def _nombre_plano(nombre: str) -> str:
+    return " ".join(html.unescape(nombre or "").lower().split())
+
+
+def _clase(nombre: str) -> str:
+    """La última palabra del nombre sin variante ni código: 'Air Table - Glass' → 'table',
+    'Square Suspension Lamp (-01)' → 'lamp'."""
+    base = re.split(r"\s[-–—]\s|\(", html.unescape(nombre or ""))[0]
+    palabras = re.findall(r"[A-Za-z]+", base)
+    return palabras[-1].lower() if palabras else ""

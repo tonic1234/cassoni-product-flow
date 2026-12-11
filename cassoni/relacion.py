@@ -221,3 +221,50 @@ def revisar_con_llm(llm, model: str, p: Producto, keywords: list[str]) -> dict[s
         if k:
             res[k] = str(r.get("motivo") or "no es de este producto")
     return res
+
+
+class TopeGenericas:
+    """Devolución de Alex (11-dic): «italian table» en 18 fichas, «italian sofa» en 10,
+    «wood table» en 7. Las genéricas se pisan entre sí y dan frases de relleno («This
+    Italian table is made in Italy»). Una genérica (sin el modelo ni la marca) entra en
+    hasta `tope` fichas por lote. El tipo solo («pendant light», «wall mirror») no cuenta:
+    Alex lo acepta si la frase dice algo. Lo comparten todos los hilos del lote."""
+
+    def __init__(self, tope: int = 3):
+        import threading
+        from collections import Counter
+        self.tope = tope
+        self.uso: "Counter[str]" = Counter()
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def clave(kw: str) -> str:
+        return " ".join(_palabras(kw))
+
+    @staticmethod
+    def es_generica(kw: str, p: Producto) -> bool:
+        ws = set(_palabras(kw)) - {"by", "in", "and", "with", "for", "the", "a", "of"}
+        if not ws or ws & (p.modelo | p.marca):
+            return False
+        return not ws <= p.tipo
+
+    def agotada(self, kw: str, p: Producto) -> bool:
+        with self._lock:
+            return self.es_generica(kw, p) and self.uso[self.clave(kw)] >= self.tope
+
+    def registrar(self, keywords: Iterable[str], p: Optional[Producto] = None) -> None:
+        with self._lock:
+            for kw in keywords:
+                if p is None or self.es_generica(kw, p):
+                    self.uso[self.clave(kw)] += 1
+
+    def filtrar(self, cands: list[dict], p: Producto) -> tuple[list[dict], list[dict]]:
+        ok, fuera = [], []
+        for c in cands:
+            kw = c.get("keyword") or ""
+            if self.agotada(kw, p):
+                fuera.append({"keyword": kw, "motivo": f"genérica que ya está en {self.tope} "
+                                                      "fichas del lote"})
+            else:
+                ok.append(c)
+        return ok, fuera

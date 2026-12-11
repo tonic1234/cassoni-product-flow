@@ -515,3 +515,29 @@ marca OAK, «velvet sectional sofas» en el sofá Velvet (tela o cuero), «itali
 Sobre las ~300 keywords de las 100 fichas, los filtros 1 y 2 sacan las 9 malas y ninguna
 buena; las keywords de las 10 fichas de referencia de Alex siguen pasando. Una ficha puede
 quedar con menos de 3 keywords: es preferible a rellenar con otra cosa.
+
+
+## D-033 · Devolución de Alex sobre la tanda 2 (11-dic)
+
+Alex revisó las 100 fichas contra cassoni.com, sus PDF y las fichas que se llaman igual.
+
+Tres puntos eran de la página de revisión, no del agente:
+- «la marca queda dos veces en el H1»: en la tienda se escribe el nombre sin «by Marca»
+  (`nombre_para_woo`); la página ahora muestra «Se escribe en la tienda».
+- «62 fichas cierran sin enlace»: las 96 tienen el enlace; la página sacaba las etiquetas.
+- «&amp; sin limpiar»: la página escapaba dos veces.
+
+Reglas nuevas del agente:
+1. Formas y materiales, no solo cifras (`cassoni/control_texto.py` y el validador): toda
+   forma o material del texto está en la ficha, contando familias (walnut → wood). Los
+   filtros «Filter by …» de la tienda no respaldan cubetas combinadas («Curved &
+   Elliptical» en la Hermes rectangular) ni rangos («47" - 55"» en Su&Giù).
+2. Sin envíos ni plazos de entrega (la tienda los muestra junto al botón de compra).
+3. Sin rayas (—): se cambian por coma en código.
+4. H1 con rasgo siempre (`CASSONI_H1_SIEMPRE_RASGO`): modelo + tipo solo no alcanza,
+   aunque el nombre ya se busque («Velvet Tufted Sectional», «Smart Armless Sofa»).
+5. Fichas hermanas: misma marca, mismo modelo, misma clase de producto
+   (`WooCommerce.mismo_nombre`, gratis): el H1 dice la variante («Hermes Rectangular
+   Marble Dining Table»).
+6. Tope de genéricas por lote (`--tope-genericas`, 3): «italian table» estaba en 18
+   fichas. El tipo solo («pendant light») y las de la marca no cuentan.

@@ -42,12 +42,20 @@ Rechazá (aprobado=false) si encontrás CUALQUIERA de estas cosas, y decí cuál
    ni los atributos (un material, un acabado, un uso, una certificación, "Made in
    Italy" sin que la ficha diga Italy/Italian, una cantidad de opciones mal
    contada). Es lo más grave.
+   Incluye FORMAS y MATERIALES, no solo cifras: una forma (elliptical, curved, round)
+   o un material que la ficha no dice, o un material puesto en la pieza equivocada
+   (madera solo en la base y el texto dice "wood table"). En los atributos "Filter by …"
+   (filtros del buscador de la tienda) las cubetas combinadas ("Curved & Elliptical") y
+   los rangos de medidas ("47" - 55"") no prueban nada; un valor simple ("Top Material:
+   Marble, Wood") sí cuenta como dato de la ficha.
 2. CONTRADICCIÓN con la ficha (la descripción afirma algo que un atributo niega).
 3. KEYWORD FORZADA: la keyword está pero la oración existe solo para meterla, o la
    usa con otro sentido.
 4. H1 que no dice qué es el producto, o que elige un rasgo menor (el color de una
    costura) en vez del que distingue al producto (material, forma, técnica).
-5. TONO: frases de catálogo genérico, relleno, la misma idea repetida.
+5. TONO: frases de catálogo genérico, relleno, la misma idea repetida, o una
+   genérica metida sin decir nada ("This Italian table is made in Italy").
+6. ENVÍOS: cualquier mención a envío, stock o plazos de entrega.
 
 No rechaces por estilo o por gustos si los datos son correctos y se lee bien.
 """
@@ -174,6 +182,10 @@ Responde SOLO con JSON:
         redactado, val, mecanicas = {}, None, []
         for intento in range(1, max_passes + 1):
             redactado = redactor.redactar(ficha=ficha, keywords=keywords, feedback=feedback)
+            from .control_texto import sin_rayas
+            for campo in ("description", "h1"):
+                if redactado.get(campo):
+                    redactado[campo] = sin_rayas(redactado[campo])
             mecanicas = controles(ficha, redactado, objetivo)
             # la genérica que falta es la del H1 propuesto: si el H1 no sirve, tampoco
             # cuenta (Boulevard: H1 con «Wood» inventado + «falta wood chair», 23-nov)

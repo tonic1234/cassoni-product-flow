@@ -71,7 +71,10 @@ H1 — fórmula: {Modelo} + {rasgo} + {Tipo} + by {Marca}
 - Nunca un rasgo vago ("Shaped", "Stylish", "Elegant", "Refined", "Exclusive",
   "Designer") ni el estilo de catálogo ("Glamour", "Contemporary").
 - Sin códigos de catálogo, sin la marca repetida, máximo 9 palabras antes de "by".
-- Si hay otra ficha con el mismo nombre, el rasgo tiene que distinguirla.
+- Si hay otra ficha con el mismo nombre (OTRAS FICHAS CON EL MISMO NOMBRE), el rasgo
+  tiene que distinguirla: la forma (Rectangular / Round), el material o la versión
+  ("Outdoor"). Con una hermana, el H1 puede llevar dos rasgos ("Hermes Rectangular
+  Marble Dining Table").
 
 DESCRIPCIÓN — HTML con solo <p>, <h2>, <ul>, <li>, <strong>, <a>:
 1. Apertura (<p>, 1 a 3 oraciones, hasta 45 palabras): qué es (rasgo + tipo), quién
@@ -96,6 +99,15 @@ DESCRIPCIÓN — HTML con solo <p>, <h2>, <ul>, <li>, <strong>, <a>:
    afuera y ponela en "omitidas" con el motivo. Una keyword forzada es peor que
    ninguna.
 7. Entre 60 y 110 palabras en total, como las fichas del equipo SEO: corto y concreto.
+
+8. Sin envíos ni plazos de entrega ("quick ship", "ships in", "delivery"): la tienda
+   ya los muestra junto al botón de compra.
+9. Sin rayas (—): coma o punto.
+10. Los atributos "Filter by …" son filtros del buscador de la tienda: un valor simple
+   ("Top Material: Marble, Wood") cuenta, pero una cubeta combinada ("Curved &
+   Elliptical") o un rango ("47" - 55"") no es un dato: no lo afirmes. Cada
+   material va con la pieza que lo tiene (si la madera es solo la base, no es una
+   "wood table").
 
 TONO: sobrio, concreto, oraciones cortas. Prohibido: "presence", "focal point",
 "statement piece", "elevate", "to the room", "any interior", "brings a", "adds a
@@ -127,6 +139,7 @@ class Redactor:
         hermanas = "\n".join(
             f"- {h['name']} de {h['marca'] or '(sin marca)'}"
             + (f", medidas {h['medida']}" if h.get("medida") else "")
+            + (f", {h['datos']}" if h.get("datos") else "")
             for h in ficha.get("mismo_nombre") or []) or "(ninguna)"
         bloque_feedback = ""
         if feedback:
@@ -183,8 +196,14 @@ Responde SOLO con JSON:
 def _bloque_rasgos(ficha: dict) -> str:
     """Rasgos candidatos para el H1 con su volumen (reglas del SEO, 17-nov)."""
     rasgos = ficha.get("h1_rasgos") or []
-    if ficha.get("h1_fijo") or not rasgos:
+    if ficha.get("h1_fijo"):
         return ""
+    if not rasgos:
+        return ("RASGO DEL H1 — obligatorio (el equipo SEO no acepta modelo + tipo solos): 1 o 2 "
+                "palabras de la ficha que distingan al producto y que tengan TODAS sus versiones: "
+                "el material de la parte principal, la forma, la construcción o la función "
+                "(ejemplos inventados: «Tufted», «Armless», «Extendable», «Tilting», «Upholstered»). "
+                "No repitas palabras que el nombre ya tiene.\n\n")
     lista = ", ".join(f"{m} ({v}/mes como '{m} {ficha.get('tipo', '')}')" for m, v in rasgos)
     return ("RASGO DEL H1 — candidatos con su volumen de búsqueda: " + lista + ".\n"
             "Elegí el que tienen TODAS las versiones del producto (no una opción de "
@@ -314,11 +333,16 @@ def _bloque_genericas(ficha: dict) -> str:
             "corta. Si el H1 no tiene material, ninguna: " + lista + ".\n\n")
 
 
-def fuentes_de(ficha: dict) -> str:
-    """Todo lo que la ficha dice: contra esto se controlan números y palabras."""
+def fuentes_de(ficha: dict, con_filtros: bool = True) -> str:
+    """Todo lo que la ficha dice: contra esto se controlan números y palabras. Sin los
+    filtros de la tienda («Filter by Top Shape: …») para formas y materiales."""
+    from .control_texto import sin_filtros
+    atributos = ficha.get("atributos") or []
+    if not con_filtros:
+        atributos = sin_filtros(atributos)
     return " ".join([ficha.get("nombre") or "", ficha.get("marca") or "",
                      *(ficha.get("categorias") or []),
-                     *(html.unescape(a) for a in ficha.get("atributos") or []),
+                     *(html.unescape(a) for a in atributos),
                      *(ficha.get("medidas") or []),
                      strip_html(ficha.get("descripcion") or ""),
                      strip_html(ficha.get("corta") or "")])
@@ -348,8 +372,20 @@ def controles(ficha: dict, redactado: dict, keywords: list[str]) -> list[str]:
             w = " ".join(re.findall(r"[a-z0-9]+", parte.lower()))
             if w and f" {w} " not in h1_plano:
                 issues.append(f"H1: perdió {que}: '{parte}'")
-    issues += check_reescritura(redactado, keywords=keywords, fuentes=fuentes,
+    issues += check_reescritura(redactado, keywords=keywords, fuentes=fuentes_de(ficha, con_filtros=False),
                                 url_categoria=ficha.get("url_categoria") or "")
+    # devolución de Alex (11-dic): envíos, y formas o materiales que la ficha no dice
+    from .control_texto import envios, formas_y_materiales_sin_respaldo
+    texto = strip_html(redactado.get("description") or "")
+    env = envios(texto)
+    if env:
+        issues.append("Sin envíos ni plazos de entrega (la tienda ya los muestra junto al botón "
+                      f"de compra): sacá {', '.join(repr(e) for e in env)}")
+    malas = formas_y_materiales_sin_respaldo(
+        texto + " " + (redactado.get("h1") or ""), fuentes_de(ficha, con_filtros=False))
+    if malas:
+        issues.append("Forma o material que la ficha no dice (dato inventado; los filtros "
+                      f"«Filter by …» de la tienda no cuentan): {', '.join(malas)}")
     if ficha.get("genericas_opcionales"):
         from .reglas_seo import genericas_para_h1, genericas_usadas
         h1 = redactado.get("h1") or ""
