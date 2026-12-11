@@ -164,3 +164,8 @@ def variantes_especificas(nucleo: str, materiales, formas, funciones,
             vistas.add(v)
             limpio.append(v)
     return limpio
+
+
+def descriptivas() -> frozenset:
+    """Forma, función y material: describen, no identifican un modelo («Fang Round Table»)."""
+    return FORMAS | FUNCIONES | frozenset(w for ws in FAMILIAS.values() for w in ws) | {"leather"}

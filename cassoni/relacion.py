@@ -77,6 +77,10 @@ class Producto:
     estructura: set = field(default_factory=set)  # valores de atributos (wall-mounted, ...)
     texto: set = field(default_factory=set)       # atributos y descripción, sin marca ni modelo
     resumen: str = ""
+    # solo el tipo (sin las categorías): para decidir si una keyword es «el tipo solo»
+    # en el registro de genéricas («Round Wood Dining Tables» como categoría no hace de
+    # «round wood dining table» un tipo, 11-dic)
+    tipo_base: set = field(default_factory=set)
 
     @classmethod
     def de_ficha(cls, *, nombre: str, marca: str, tipo: str, categorias: Iterable[str],
@@ -89,6 +93,9 @@ class Producto:
         atributos = list(atributos)
         nom_w = _palabras(sin_codigos(nombre))
         tipo_w = set(_palabras(tipo))
+        base_w = set(tipo_w)
+        for w in list(base_w):
+            base_w |= _EQUIVALENTES.get(w, set())
         for c in categorias:
             tipo_w |= set(_palabras(c)) - _NEUTRAS
         # el tipo que dice el nombre («Sofa Chaise Lounge», «TV Mirror»)
@@ -105,7 +112,8 @@ class Producto:
                    f"Atributos: {'; '.join(atributos)[:600]}. "
                    f"Descripción: {re.sub(r'<[^>]+>', ' ', descripcion or '')[:900]}")
         return cls(slug=slug, modelo=mod_w, marca=mar_w, tipo=tipo_w, estructura=estructura,
-                   texto=texto - mod_w - mar_w, resumen=re.sub(r"\s+", " ", resumen))
+                   texto=texto - mod_w - mar_w, resumen=re.sub(r"\s+", " ", resumen),
+                   tipo_base=base_w)
 
 
 def _material_respaldado(m: str, p: Producto) -> bool:
@@ -256,12 +264,15 @@ class TopeGenericas:
         ws = set(_palabras(kw)) - {"by", "in", "and", "with", "for", "the", "a", "of"}
         # el modelo sin las palabras del tipo: en «Mondial Transformable Coffee Table to …»
         # el modelo traía «table» y «italian table» parecía nombrarlo (11-dic)
-        propio = (p.modelo - p.tipo - _NEUTRAS) | (p.marca - _MARCA_COMUN)
+        # ni las palabras descriptivas: «Fang Round Table» trae «round» en el modelo y
+        # «round wood dining table» no lo nombra (11-dic)
+        from .control_texto import descriptivas
+        propio = (p.modelo - p.tipo - _NEUTRAS - descriptivas()) | (p.marca - _MARCA_COMUN)
         if not ws or ws & propio:
             return False
         # «italian» viene de categorías como «Italian Tables»: no es parte del tipo
         # («italian table» en Mondial, 11-dic)
-        return not ws <= (p.tipo - _NEUTRAS)
+        return not ws <= ((p.tipo_base or p.tipo) - _NEUTRAS)
 
     def agotada(self, kw: str, p: Producto, url: str = "") -> bool:
         with self._lock:

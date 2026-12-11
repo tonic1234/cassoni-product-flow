@@ -8,13 +8,13 @@
   "paralelo": 5,
   "relleno": "marca_modelo (< 1)",
   "costos": {
-   "dfs_usd": 10.26756,
-   "usd": 2.2412408,
-   "tokens_in": 1363542,
-   "tokens_out": 1746836,
-   "cache_hit": 898046,
-   "llamadas": 532,
-   "cache_miss": 465496,
+   "dfs_usd": 10.35756,
+   "usd": 2.29578762,
+   "tokens_in": 1405705,
+   "tokens_out": 1788117,
+   "cache_hit": 924030,
+   "llamadas": 551,
+   "cache_miss": 481675,
    "dfs_por_tipo": {
     "volumen": {
      "pedidos": 116,
@@ -26,7 +26,7 @@
     }
    }
   },
-  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic); 12 rehechas con los filtros de relación de keywords (9-dic); 49 rehechas con la devolución de Alex (11-dic); 5 con el H1 del equipo SEO (config/h1-equipo.txt)"
+  "nota": "piloto-30 + nuevas-70 (misma base, mismo commit de código); 7 rehechas con el control de H1 (9-dic); 12 rehechas con los filtros de relación de keywords (9-dic); 49 rehechas con la devolución de Alex (11-dic); 5 con el H1 del equipo SEO (config/h1-equipo.txt); 5 rehechas para que «italian table» quede en una sola ficha (D-035)"
  },
  "fichas": [
   {
@@ -1793,12 +1793,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Box Transformable Coffee Table to Dining Table",
    "h1": "Box Transformable Coffee Table to Rectangular Dining Table by Ozzio Italia",
-   "descripcion": "<p>The Box coffee to dining table is designed by Studio Ozeta for Ozzio Italia, with a metal base and extensions hidden inside the top. Made in Italy.</p>\n<h2>TOP AND EXTENSIONS</h2>\n<p>The top comes in wood, glass or Marble Glass, with extensions stored inside it: melamine for glass and Marble Glass, wood for wooden tops. The telescopic mechanism is synchronized.</p>\n<h2>HEIGHT AND MOVEMENT</h2>\n<p>Check the closed height first: at 9 7/8\" H and 47 1/4\" W, this box coffee table to dining table sits in front of a sofa. A gas piston holds the top at any height, and hidden wheels let you move this Italian table easily. Browse the <a href=\"https://cassoni.com/product-category/furniture/dining-room/extendable-tables/\">extendable tables</a>.</p>",
+   "descripcion": "<p>The Ozzio Box coffee table to dining table is a transformable piece designed by Studio Ozeta, with a metal base, a rectangular top and a gas piston lift that stops at any height. Made in Italy.</p>\n<h2>CHOOSING THE TOP</h2>\n<p>Wood, glass or Marble Glass. The extensions inside every Box coffee to dining table match the top: wood for wood, melamine for glass and Marble Glass. They open on a synchronized telescopic mechanism, and the wheels are hidden.</p>\n<h2>CLOSED SIZE</h2>\n<p>Closed, it is 47 1/4\" W x 29 1/2\" D x 9 7/8\" H, low in front of a sofa. Check that width against your seating, then see our <a href=\"https://cassoni.com/product-category/furniture/dining-room/extendable-tables/\">extendable dining tables</a>.</p>",
    "descripcion_original": "<p class=\"p1\">Box is a transformable coffee table that turns into a dining table. Metal base, gas lifting device. Adjustable at any height, hidden wheels, inside extensions: in melamine for glass and Marble Glass top and in wood for wooden top. Synchronized telescopic extension mechanism. The top seller “Box” is renewed through the precious Marble Glass finishing. Iconic and multifunctional, this transformable table with an essential appearance is the beating heart of domestic conviviality. Extensions cleverly hidden inside the top, synchronized telescopic opening, millimeter-assisted lift with gas piston and hidden wheels for an easy movement in the living area. Made in Italy.</p>\n",
    "keywords": [
     "box coffee to dining table",
     "box coffee table to dining table",
-    "italian table"
+    "ozzio box"
    ],
    "keywords_detalle": [
     {
@@ -1822,19 +1822,21 @@
      "impressions": 7
     },
     {
-     "keyword": "italian table",
-     "origen": "generica",
-     "volumen": 1600,
-     "por_que": "el tipo de producto (1600/mes)",
-     "volume": 1600,
-     "impressions": null
+     "keyword": "ozzio box",
+     "origen": "gsc",
+     "impresiones": 5,
+     "posicion": 11,
+     "volumen": 10,
+     "por_que": "ya aparece en Google (5 impresiones)",
+     "volume": 10,
+     "impressions": 5
     }
    ],
-   "seleccion": "elegidas: box coffee to dining table (gsc, vol 90), box coffee table to dining table (gsc, vol 10), italian table (generica, vol 1600) | descartadas: transformable coffee table (ya lo dice el H1 o es solo el modelo); coffee table that converts to dining table (la ficha no dice 'converts'); ozzio box (ya hay dos de Search Console); dining and coffee table convertible (orden invertido (tipo antes del modelo): no entra natural); box coffee dining table (ya hay dos de Search Console); dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: box coffee to dining table (gsc, vol 90), box coffee table to dining table (gsc, vol 10), ozzio box (gsc, vol 10) | descartadas: transformable coffee table (ya lo dice el H1 o es solo el modelo); coffee table that converts to dining table (la ficha no dice 'converts'); dining and coffee table convertible (orden invertido (tipo antes del modelo): no entra natural); box coffee dining table (ya hay dos de Search Console); dining table (no cumple las reglas del SEO); marble dining table (no cumple las reglas del SEO); glass dining table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (medidas 47 1/4\" W x 9 7/8\" H, base de metal, pistón de gas, ruedas ocultas, extensiones sincronizadas ocultas en el tapa, melamina para vidrio/Marble Glass y madera para tapas de madera, diseñador Studio Ozeta, Made in Italy) provienen de la ficha. Las tres keywords aparecen de forma natural y el H1 identifica el producto y su rasgo distintivo (transformable coffee table to rectangular dining table, marca).",
+    "razon": "Todos los datos (diseñador Studio Ozeta, base de metal, tapa rectangular, gas piston ajustable en altura, ruedas ocultas, extensiones en madera/melamina según la tapa, medidas cerradas y Made in Italy) provienen de la ficha. El H1 identifica el producto y su rasgo distintivo (transformable, rectangular). Keywords integradas con naturalidad, sin menciones a envío ni contradicciones.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "dining table",
@@ -1842,7 +1844,7 @@
     "h1_respaldo_usado": false
    },
    "intentos": 1,
-   "segundos": 110.7,
+   "segundos": 136.3,
    "dfs_sin_presupuesto": false
   },
   {
@@ -1909,13 +1911,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Maverick Coffee Table",
    "h1": "Maverick Glass Coffee Table by Arketipo",
-   "descripcion": "<p>The Maverick is a round glass coffee table by Studio Bigg for Arketipo. The profile comes from supersonic aircraft, with softened edges. Made in Italy.</p>\n<h2>GLASS TOP AND METAL BASE</h2>\n<p>Every size of this Arketipo coffee table is a round glass table with a metal base; the choice is only about diameter and height.</p>\n<h2>WHICH SIZE</h2>\n<p>The two Ø19 5/8\" versions are side tables, 17 3/8\" and 23 1/4\" high. The Ø47 1/4\" Arketipo table is the coffee table, 14 3/4\" high, in front of a sofa.</p>\n<p>If you want an Italian table at full scale, take the Ø47 1/4\"; browse all <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a>.</p>",
+   "descripcion": "<p>The Maverick is an Arketipo coffee table designed by Studio Bigg, with a round glass top on a metal base. Made in Italy. This Arketipo table comes in three sizes, and all three share the glass top and metal base.</p><h2>COFFEE TABLE OR SIDE TABLE</h2><p>A round glass coffee table at Ø47 1/4\" x 14 3/4\" H sits in front of a sofa. The two Ø19 5/8\" versions, at 17 3/8\" and 23 1/4\" H, work beside an armchair. See all <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a>.</p>",
    "descripcion_original": "<p>\"Maverick: Beyond Boundaries of Style.\"</p>\n<p>Just saying the word, Maverick, and you should feel the goosebumps. Boldness, rebellion, counter-culture or a character we need never mention. Never be like the others, do what has never been done or tried before.</p>\n<p>To that we tip our hat. To that we say, here you go. Inspired by supersonic aircraft and their aerodynamic design, our Maverick dares to push with distinctive colors and unparalleled elegance; concorde design with softened edges. In two unique sizes, Maverick is for those who scoff at the rule book and feel comfortable at their pulse going that bit faster at doing so. Made in Italy.</p>\n",
    "keywords": [
     "arketipo coffee table",
     "arketipo table",
-    "italian table",
-    "glass table"
+    "round glass coffee table"
    ],
    "keywords_detalle": [
     {
@@ -1937,34 +1938,27 @@
      "impressions": null
     },
     {
-     "keyword": "italian table",
-     "origen": "generica",
-     "volumen": 1600,
-     "por_que": "el tipo de producto (1600/mes)",
-     "volume": 1600,
+     "keyword": "round glass coffee table",
+     "origen": "variante",
+     "volumen": 3600,
+     "por_que": "variante específica de la ficha (3600/mes en DataForSEO; se mide en Search Console)",
+     "volume": 3600,
      "impressions": null
-    },
-    {
-     "keyword": "glass table",
-     "origen": "generica",
-     "volumen": 6600,
-     "volume": 6600,
-     "por_que": "el material del H1 con el tipo"
     }
    ],
-   "seleccion": "elegidas: arketipo coffee table (gsc, vol 20), arketipo table (generica, vol 10), italian table (generica, vol 1600) | descartadas: coffee table for entrepreneurs (pocas impresiones); coffee table (no cumple las reglas del SEO); glass coffee table (no cumple las reglas del SEO); coffee table in glass (no cumple las reglas del SEO); glass table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO); metal coffee table (no cumple las reglas del SEO); contemporary coffee table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: arketipo coffee table (gsc, vol 20), arketipo table (generica, vol 10), round glass coffee table (variante, vol 3600) | descartadas: coffee table for entrepreneurs (pocas impresiones); coffee table (no cumple las reglas del SEO); glass coffee table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO); metal coffee table (no cumple las reglas del SEO); contemporary coffee table (no cumple las reglas del SEO); contemporary table (no cumple las reglas del SEO); arketipo tables (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador Studio Bigg, vidrio, base metálica, forma redonda, las tres medidas con sus alturas, inspiración en aviones supersónicos y Made in Italy) están en la ficha. El H1 identifica el producto por material y marca, y las keywords aparecen de forma natural.",
+    "razon": "El H1 identifica producto, material y marca; la descripción usa solo datos de la ficha (vidrio, base de metal, forma redonda, tres medidas, Studio Bigg, Made in Italy) sin inventar materiales ni acabados, sin contradicciones, sin menciones a envíos y con las keywords integradas de forma natural.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "coffee table",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/",
     "h1_respaldo_usado": false
    },
-   "intentos": 1,
-   "segundos": 105.0,
+   "intentos": 3,
+   "segundos": 171.5,
    "dfs_sin_presupuesto": false
   },
   {
@@ -2040,12 +2034,12 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Moon Coffee Table",
    "h1": "Moon Marble Coffee Table by Rugiano",
-   "descripcion": "<p>The Moon is a coffee table by Rugiano with the base and one half of the top covered in leather. The other half of this marble table comes in marble or ebony wood. Made in Italy.</p>\n<h2>TOP AND BASE</h2>\n<ul>\n<li><strong>Leather:</strong> base and one half of the top.</li>\n<li><strong>Marble:</strong> the other half of the top.</li>\n<li><strong>Ebony wood:</strong> the wood coffee table option for the other half of the top.</li>\n</ul>\n<p>Metal details come in a bronze finish on this italian table.</p>\n<h2>TWO DIAMETERS</h2>\n<p>Both are 13 3/8\" high; the only difference is the diameter, Ø47 1/4\" or Ø55 1/8\". See our <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a>.</p>",
+   "descripcion": "<p>The Moon coffee table by Rugiano has a base fully covered in leather and a top in two halves: one in leather, the other in marble or ebony wood. Metal details come in a bronze finish. Made in Italy.</p><h2>MARBLE OR WOOD</h2><ul><li>The marble coffee table version pairs a marble half top with the leather half.</li><li>The wood coffee table version uses ebony wood on that half.</li></ul><h2>WHICH SIZE</h2><p>Both sizes stand 13 3/8\" high. Choose Ø47 1/4\" for a compact seating group or Ø55 1/8\" under a long sofa. Browse all <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a> to compare.</p>",
    "descripcion_original": "<p>Moon is the name of this luxury Italian designer coffee table fully covered in leather (base and one half of the top) and the other half of the top is available in marble or ebony wood. Metal details come in bronze finish. The perfect high-end Italian furniture to complete any Glamorous living area.Made in Italy.</p>\n",
    "keywords": [
     "wood coffee table",
-    "marble table",
-    "italian table"
+    "moon coffee table",
+    "marble coffee table"
    ],
    "keywords_detalle": [
     {
@@ -2058,36 +2052,37 @@
      "impressions": null
     },
     {
-     "keyword": "marble table",
-     "origen": "opcion",
-     "volumen": 9900,
-     "material": "marble",
-     "por_que": "opción de la ficha (9900/mes)",
-     "volume": 9900,
-     "impressions": null
+     "keyword": "moon coffee table",
+     "origen": "gsc",
+     "impresiones": 58,
+     "posicion": 5.6,
+     "volumen": 140,
+     "por_que": "ya aparece en Google (58 impresiones; para llegar al mínimo de 3)",
+     "volume": 140,
+     "impressions": 58
     },
     {
-     "keyword": "italian table",
-     "origen": "generica",
-     "volumen": 1600,
-     "por_que": "el tipo de producto (1600/mes)",
-     "volume": 1600,
+     "keyword": "marble coffee table",
+     "origen": "variante",
+     "volumen": 33100,
+     "por_que": "variante específica de la ficha (33100/mes en DataForSEO; se mide en Search Console)",
+     "volume": 33100,
      "impressions": null
     }
    ],
-   "seleccion": "elegidas: wood coffee table (opcion, vol 27100), marble table (opcion, vol 9900), italian table (generica, vol 1600) | descartadas: moon coffee table (es el nombre tal cual (queda de reserva para el mínimo)); moon shaped coffee table (la ficha no dice 'shaped'); sun and moon coffee table (la ficha no dice 'sun'); coffee table (no cumple las reglas del SEO); marble coffee table (no cumple las reglas del SEO); coffee table in marble (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO); metal coffee table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: wood coffee table (opcion, vol 27100), moon coffee table (gsc, vol 140), marble coffee table (variante, vol 33100) | descartadas: moon shaped coffee table (la ficha no dice 'shaped'); sun and moon coffee table (la ficha no dice 'sun'); coffee table (no cumple las reglas del SEO); marble coffee table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO); metal coffee table (no cumple las reglas del SEO); leather coffee table (no cumple las reglas del SEO); coffee table in leather (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "La descripción se ajusta a la ficha: leather en base y mitad del top, otra mitad en mármol o ébano, detalles metálicos en bronce, Made in Italy y las dos medidas con la misma altura. No hay datos inventados ni contradicciones; las keywords (marble table, wood coffee table, italian table) aparecen en contexto descriptivo y el H1 identifica el producto como coffee table según la regla SEO indicada.",
+    "razon": "La descripción respeta la ficha: base y una mitad del tablero en leather, la otra mitad en marble o ebony wood, detalles metálicos en bronce, Made in Italy y las dos medidas con altura 13 3/8\". Las keywords aparecen de forma natural y ancladas a opciones reales del producto; no hay menciones de envío ni datos inventados.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "coffee table",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/",
     "h1_respaldo_usado": false
    },
-   "intentos": 3,
-   "segundos": 159.5,
+   "intentos": 1,
+   "segundos": 115.5,
    "dfs_sin_presupuesto": false
   },
   {
@@ -2220,24 +2215,22 @@
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Albert Keramik S Coffee Table",
    "h1": "Albert Keramik S Ceramic Coffee Table by Cattelan Italia",
-   "descripcion": "<p>Designed by Giorgio Cattelan for Cattelan Italia, the Albert Keramik S is a square ceramic coffee table with a conical metal base. Two diagonal details suggest rolled steel plates. Made in Italy.</p><h2>CERAMIC TOP</h2><p>The Cattelan Italia Albert Keramik family includes a round version with the same conical base. The ceramic table top comes in marble-effect shades.</p><h2>SIZES AND HEIGHTS</h2><ul><li>22 7/8\" square, 13 3/8\", 17 3/8\" or 21 1/4\" high.</li><li>39 3/8\" and 46 3/8\" square, 11\" to 18 7/8\" high.</li></ul><p>This Italian table comes in three footprints: set the 21 1/4\" one beside an armchair, the 11\" ones in front of a sofa. Cattelan Albert Keramik <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a> can be grouped at different heights.</p>",
+   "descripcion": "<p>The Cattelan Italia Albert Keramik S is a square ceramic coffee table designed by Giorgio Cattelan. The ceramic top rests on a conical metal base whose two diagonal details suggest two overlapping steel plates. Made in Italy.</p>\n<h2>CERAMIC TOP</h2>\n<p>The top has marble-effect veining and comes in a range of shades.</p>\n<h2>SIZES AND HEIGHTS</h2>\n<p>Each top size, 22 7/8\", 39 3/8\" and 46 3/8\", comes at three heights. The 11\" versions sit low in front of a sofa; the 21 1/4\" one works as a side table. Placed side by side, Cattelan Albert Keramik tables step up on several levels. See our <a href=\"https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/\">coffee tables</a> for the round version.</p>",
    "descripcion_original": "<p>The Albert Keramik modern round coffee tables and their square version Albert Keramik S bring style and sophistication to any designer living room. Consisting of two simple shapes placed one on top of the other, these designer coffee tables find their fullest expression when placed side by side at different heights and sizes. The play of tops on several levels lends dynamism to any environment furnished with understated elegance, in which these modern ceramic coffee tables become the stars. The conical metal base designed by Giorgio Cattelan appears to be bulky, but has a slender silhouette thanks to two diagonal details that suggest two rolled and overlapping steel plates. The ceramic top can be customized with a variety of elegant and luxurious shades with marble-effect veining. The balance between simplicity and attention to detail makes the Albert family elegant and essential designer coffee tables. Made in Italy.</p>\n",
    "keywords": [
     "cattelan albert keramik",
-    "cattelan italia albert keramik",
-    "italian table",
-    "ceramic table"
+    "cattelan italia albert keramik"
    ],
    "keywords_detalle": [
     {
      "keyword": "cattelan albert keramik",
      "origen": "gsc",
-     "impresiones": 7,
-     "posicion": 6.9,
+     "impresiones": 6,
+     "posicion": 7,
      "volumen": 10,
-     "por_que": "ya aparece en Google (7 impresiones)",
+     "por_que": "ya aparece en Google (6 impresiones)",
      "volume": 10,
-     "impressions": 7
+     "impressions": 6
     },
     {
      "keyword": "cattelan italia albert keramik",
@@ -2248,36 +2241,21 @@
      "por_que": "ya aparece en Google (3 impresiones)",
      "volume": 10,
      "impressions": 3
-    },
-    {
-     "keyword": "italian table",
-     "origen": "generica",
-     "volumen": 1600,
-     "por_que": "el tipo de producto (1600/mes)",
-     "volume": 1600,
-     "impressions": null
-    },
-    {
-     "keyword": "ceramic table",
-     "origen": "generica",
-     "volumen": 720,
-     "volume": 720,
-     "por_que": "el material del H1 con el tipo"
     }
    ],
-   "seleccion": "elegidas: cattelan albert keramik (gsc, vol 10), cattelan italia albert keramik (gsc, vol 10), italian table (generica, vol 1600) | descartadas: albert keramik (es el nombre recortado); albert keramik cattelan (repite otra elegida); matte pontero albert keramik (la ficha no dice 'matte', 'pontero'); coffee table (no cumple las reglas del SEO); marble coffee table (no cumple las reglas del SEO); coffee table in marble (no cumple las reglas del SEO); marble table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: cattelan albert keramik (gsc, vol 10), cattelan italia albert keramik (gsc, vol 10) | descartadas: albert keramik (es el nombre recortado); albert keramik cattelan (repite otra elegida); matte pontero albert keramik (la ficha no dice 'matte', 'pontero'); coffee table (no cumple las reglas del SEO); marble coffee table (no cumple las reglas del SEO); metal table (no cumple las reglas del SEO); metal coffee table (no cumple las reglas del SEO); contemporary coffee table (no cumple las reglas del SEO)",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos coinciden con la ficha: versión square Albert Keramik S, base metálica cónica con dos detalles diagonales, tapa cerámica con vetas efecto mármol, diseñador Giorgio Cattelan y Made in Italy. Las medidas y alturas están bien copiadas en los tres tamaños (22 7/8\", 39 3/8\", 46 3/8\"). El H1 identifica producto, material y marca. La sugerencia de usar el de 21 1/4\" junto a un sillón y los de 11\" frente a un sofá se apoya en la tipología declarada en la ficha (Coffee Table / Side Table) y no inventa materiales ni acabados. Keywords integradas con sentido.",
+    "razon": "La descripción se ajusta a la ficha: mesa cuadrada con tapa de cerámica (Top Material: Ceramic, Top Shape: Square), base metálica cónica con los dos detalles diagonales que sugieren placas de acero solapadas, diseño de Giorgio Cattelan, Made in Italy y las tres medidas (22 7/8\", 39 3/8\", 46 3/8\") con sus alturas correctas. El H1 identifica producto, material y marca, las keywords aparecen con naturalidad y no hay menciones de envío ni datos inventados relevantes.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "coffee table",
     "url_categoria": "https://cassoni.com/product-category/furniture/living-room/coffee-side-tables/",
     "h1_respaldo_usado": false
    },
-   "intentos": 2,
-   "segundos": 132.3,
+   "intentos": 1,
+   "segundos": 116.6,
    "dfs_sin_presupuesto": false
   },
   {
@@ -2351,13 +2329,13 @@
    "status": "processed",
    "reason": "dry_run (sin tocar WooCommerce)",
    "h1_original": "Ellis Transformable Coffee Table to Dining Table",
-   "h1": "Ellis Transformable Coffee Table to Wood Dining Table by Ozzio Italia",
-   "descripcion": "<p>Designed by Giulio Manzoni, the Ellis is an Italian table that turns from coffee table into dining table. Wing extensions open the top from rectangular to oval in 8 and more positions. Made in Italy.</p>\n<h2>WING EXTENSIONS</h2>\n<p>The wings change the shape as well as the size, so this wood table works at coffee height or opened into a dining surface.</p>\n<h2>BASE AND SIZE</h2>\n<p>The crossing base is solid wood and adjusts to the millimeter to stay in sync with the top. This Ozzio Italia table measures 47 1/4\" W x 31 1/2\" D x 12 5/8\" H. Measure your sofa first, then compare sizes in our <a href=\"https://cassoni.com/product-category/furniture/dining-room/extendable-tables/\">extendable tables</a>.</p>",
+   "h1": "Ellis Wood Transformable Coffee Table to Dining Table by Ozzio Italia",
+   "descripcion": "<p>The Ellis is an Ozzio Italia table designed by Giulio Manzoni. Wing extensions take the top from a low coffee table to a dining table. Made in Italy.</p>\n<h2>WOOD TOP AND BASE</h2>\n<p>Top and base are both wood. The crossing solid wood base adjusts to the millimeter, so it stays level through every opening position. Closed, the rectangular wood dining table shape sits low; open the wings for an oval wood dining table.</p>\n<h2>SIZE AND SHAPE</h2>\n<p>Closed, it measures 47 1/4\" W x 31 1/2\" D x 12 5/8\" H. Check that depth against your sofa and leave room for the wings to open. Compare all <a href=\"https://cassoni.com/product-category/furniture/dining-room/extendable-tables/\">extendable tables</a>.</p>",
    "descripcion_original": "<p class=\"p1\">Ellis is the latest frontier of transformability. Thanks to its “wing” extensions, which allow it to change the shape and functionality from rectangular to oval, this transformable table gives the possibility to enjoy 8 and more opening positions. The “crossing” solid wood base combined with the top, it is adjustable to the millimeter to synchronize with the multiple opening functions of the top. Made in Italy.</p>\n",
    "keywords": [
     "ozzio italia table",
-    "italian table",
-    "wood table"
+    "oval wood dining table",
+    "rectangular wood dining table"
    ],
    "keywords_detalle": [
     {
@@ -2369,34 +2347,35 @@
      "impressions": null
     },
     {
-     "keyword": "italian table",
-     "origen": "generica",
-     "volumen": 1600,
-     "por_que": "el tipo de producto (1600/mes)",
-     "volume": 1600,
+     "keyword": "oval wood dining table",
+     "origen": "variante",
+     "volumen": 3600,
+     "por_que": "variante específica de la ficha (3600/mes en DataForSEO; se mide en Search Console)",
+     "volume": 3600,
      "impressions": null
     },
     {
-     "keyword": "wood table",
-     "origen": "generica",
-     "volumen": 22200,
-     "volume": 22200,
-     "por_que": "el material del H1 con el tipo"
+     "keyword": "rectangular wood dining table",
+     "origen": "variante",
+     "volumen": 390,
+     "por_que": "variante específica de la ficha (390/mes en DataForSEO; se mide en Search Console)",
+     "volume": 390,
+     "impressions": null
     }
    ],
-   "seleccion": "elegidas: ozzio italia table (generica, vol 10), italian table (generica, vol 1600) | descartadas: dining table (no cumple las reglas del SEO); rectangular dining table (no cumple las reglas del SEO); wood table (no cumple las reglas del SEO); wood dining table (no cumple las reglas del SEO); dining table in wood (no cumple las reglas del SEO); rectangular table (no cumple las reglas del SEO); contemporary dining table (no cumple las reglas del SEO); contemporary table (no cumple las reglas del SEO)",
+   "seleccion": "elegidas: ozzio italia table (generica, vol 10), oval wood dining table (variante, vol 3600), rectangular wood dining table (variante, vol 390) | descartadas: dining table (no cumple las reglas del SEO); rectangular dining table (no cumple las reglas del SEO); rectangular table (no cumple las reglas del SEO); contemporary dining table (no cumple las reglas del SEO); contemporary table (no cumple las reglas del SEO); ozzio italia tables (no cumple las reglas del SEO); wood table (genérica que ya usa otra ficha (https://cassoni.com/product/cas-mor-shiny-gogan-coffee-table-01/)); wood dining table (genérica que ya usa otra ficha (https://cassoni.com/product/nami-exclusive-refined-table-miniforms/))",
    "validacion": {
     "aprobado": true,
     "issues": [],
-    "razon": "Todos los datos (diseñador Giulio Manzoni, base de madera maciza 'crossing', alas extensibles, rectangular a oval, 8+ posiciones, medidas exactas, Made in Italy) provienen de la ficha; el H1 identifica el producto y su material, y las keywords 'ozzio italia table' e 'italian table' aparecen de forma natural y con el sentido correcto.",
+    "razon": "Todos los datos (material wood en top y base, forma rectangular/oval, medidas, diseñador Giulio Manzoni, Made in Italy, base solid wood ajustable al milímetro) provienen de la ficha o de la descripción original. El H1 identifica producto, material y función; las keywords se integran con sentido; no hay menciones a envío ni stock.",
     "omitidas": [],
     "mismo_nombre": [],
     "tipo": "dining table",
     "url_categoria": "https://cassoni.com/product-category/furniture/dining-room/extendable-tables/",
     "h1_respaldo_usado": false
    },
-   "intentos": 2,
-   "segundos": 67.1,
+   "intentos": 1,
+   "segundos": 142.0,
    "dfs_sin_presupuesto": false
   },
   {

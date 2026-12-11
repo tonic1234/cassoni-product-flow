@@ -578,3 +578,8 @@ realmente en GSC».
 Las 100 primeras quedaron cargadas tal como están (`--sembrar-genericas`): «italian table»
 figura en 6 de ellas. Pendiente para cuando haya fichas publicadas: a los 60–90 días, la
 variante sin impresiones en Search Console se libera y la ficha prueba otra.
+
+Ajustes tras la tanda 2 (11-dic): el «tipo solo» se mide con el tipo de la ficha, no con sus
+categorías («Round Dining Tables» no hace de «round wood dining table» un tipo), y las palabras
+de forma, función o material no cuentan como modelo («Fang Round Table»). «italian table» quedó
+solo en Sydney (primera en la lista de Alex); las otras 5 de la tanda 1 se rehicieron.

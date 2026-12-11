@@ -124,3 +124,22 @@ def test_modelo_con_palabras_del_tipo_no_libera_la_generica():
     assert TopeGenericas.es_generica("italian table", p)
     assert not TopeGenericas.es_generica("mondial table", p)
     assert not TopeGenericas.es_generica("ozzio table", p)
+
+
+def test_la_categoria_no_convierte_una_variante_en_tipo():
+    """11-dic: «round wood dining table» quedó en Pivot y en Fang (categoría «Round … Tables»)."""
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Fang Table", marca="Giorgetti", tipo="dining table",
+                          categorias=["Round Dining Tables", "Wood Dining Tables"],
+                          atributos=[], descripcion="")
+    assert TopeGenericas.es_generica("round wood dining table", p)
+    assert not TopeGenericas.es_generica("dining table", p)
+
+
+def test_palabra_de_forma_en_el_modelo_no_libera_la_variante():
+    """11-dic: «Fang Round Table» se llevaba «round wood dining table» que ya tenía Pivot."""
+    from cassoni.relacion import Producto, TopeGenericas
+    p = Producto.de_ficha(nombre="Fang Round Table", marca="Giorgetti", tipo="dining table",
+                          categorias=["Fixed Tables"], atributos=[], descripcion="")
+    assert TopeGenericas.es_generica("round wood dining table", p)
+    assert not TopeGenericas.es_generica("fang table", p)
